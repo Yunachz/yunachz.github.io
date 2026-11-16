@@ -1,0 +1,524 @@
+{
+  "sourceIdentity": "deb24a3c33613bd40552a3d6e77c1d788bd32b472a0b5782a88008c6de8f6616",
+  "baselineCommit": "db960ee964392bf909420d1f8e334b9159604fe7",
+  "candidate": ".checkpoints/v8-2026-11-13/implementation/final-candidate-2026-11-16T18-53-17Z",
+  "manifestSha256": "35c10a721e3bfdce696a66cb245f2eb4c3e948829cd360dcd97568975184dc79",
+  "source": [
+    {
+      "path": "package.json",
+      "sha256": "b7f013847c909eb0a1f47dd8f880b4f23e62a0d0b0469879804f471d62c2509e",
+      "bytes": 793
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0e959af7bc3f8eef555f5f49387fd65bddad4ccb6009ae9e39e7bff85398cb7b",
+      "bytes": 180445
+    },
+    {
+      "path": "src/components/AboutLanyard.jsx",
+      "sha256": "74d1ee082dbd1b0fabcbc392e8897e675c5bd39739c83619a4a244749211e08f",
+      "bytes": 6340
+    },
+    {
+      "path": "src/components/AboutEffects.jsx",
+      "sha256": "0f8d65b3b82500c3b30cb3c620c787e9803e35b438ba543695b21999a5b83a58",
+      "bytes": 4740
+    },
+    {
+      "path": "src/components/CompetitionSection.astro",
+      "sha256": "05515673e1e1deae4c375c9e240638d0df453aa6810dafa4cff383dec34b51db",
+      "bytes": 8246
+    },
+    {
+      "path": "src/components/CredentialGlareEnhancement.jsx",
+      "sha256": "c3f10e5fa89eae9c980dd0dff2600165566d4e376980bd49ec9c8dbc998a1d50",
+      "bytes": 1996
+    },
+    {
+      "path": "src/components/HomePageV3.astro",
+      "sha256": "edd7e0932b4b0184dc00ad683a780203810c1096afd8e8b0ebf77c77e9077e35",
+      "bytes": 52708
+    },
+    {
+      "path": "src/components/V8EntryEnhancement.jsx",
+      "sha256": "3a18ab511f02b5973897d2c04a8c3f0fd61fc78b14f458ddfc5b17fe4613ea9c",
+      "bytes": 4609
+    },
+    {
+      "path": "src/components/react-bits/GlareHover.jsx",
+      "sha256": "2bef976c1276b23824a48ece6616929f3d91cd28b6c7fb37e74910b687f7e19d",
+      "bytes": 13720
+    },
+    {
+      "path": "src/components/react-bits/v8/AnimatedContent.jsx",
+      "sha256": "9b6bf8b30de3eb31bdef746934581fb4b9a9a41d1ef8b0abd710f8be2435bdf1",
+      "bytes": 7852
+    },
+    {
+      "path": "src/components/react-bits/v8/DotGrid.css",
+      "sha256": "41da475e62d101909c5f958569214c38cf20441223059d07a3e56b4e9a176a51",
+      "bytes": 197
+    },
+    {
+      "path": "src/components/react-bits/v8/DotGrid.jsx",
+      "sha256": "12a94f02798054e5a5667049672802c371c5b8ac7f7dda62dd016c7e7ddb2370",
+      "bytes": 25011
+    },
+    {
+      "path": "src/components/react-bits/v8/FadeContent.jsx",
+      "sha256": "178861f1f00e6df4f479476794215e8a9452fd20c64daf4e828ded16b79f56e4",
+      "bytes": 14116
+    },
+    {
+      "path": "src/components/react-bits/v8/LICENSE.md",
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "bytes": 2060
+    },
+    {
+      "path": "src/components/react-bits/v8/PROVENANCE.md",
+      "sha256": "8e0199964a8de25975d1d23e3d2fa0a3384a2497fe554ea83afdb4a64785bbde",
+      "bytes": 11798
+    },
+    {
+      "path": "src/components/react-bits/v8/SwarmCursor.css",
+      "sha256": "8f067be244f772c9f0bb329a9204a1ea48a9db903c218d487386d8f276b89613",
+      "bytes": 304
+    },
+    {
+      "path": "src/components/react-bits/v8/SwarmCursor.jsx",
+      "sha256": "0183269ce35fe8ba28e969dc306a9574e726a7ac5cab37bc23f9c2d1f60a579f",
+      "bytes": 35775
+    },
+    {
+      "path": "src/layouts/PortfolioLayoutV3.astro",
+      "sha256": "8eb25a932d3b53a198f75105cbfc64616d278966c9f6b9f89ef8d5649cc06fbb",
+      "bytes": 7786
+    },
+    {
+      "path": "src/lib/experience-caption-state.mjs",
+      "sha256": "f5c5db4ae8f7cb44b97a62b353c2118037c28bf471ffa22371d4baed389afe2a",
+      "bytes": 615
+    },
+    {
+      "path": "src/lib/v8-entry-state.mjs",
+      "sha256": "9ff117a3b6cd5910ea1d511b90bf5d986652b5ef1efea3bc0cfc456ab156dd3f",
+      "bytes": 2399
+    },
+    {
+      "path": "src/pages/projects/[slug].astro",
+      "sha256": "f29ef9f9415c6ed6c95801334e563063d67ddadc7dd28fbe8f2bdc3f312a3462",
+      "bytes": 7075
+    },
+    {
+      "path": "src/pages/projects/index.astro",
+      "sha256": "8ab30b734720c9eac2c0c01f75b9668d777c5cfb6351789b79094baa2187b417",
+      "bytes": 5460
+    },
+    {
+      "path": "src/scripts/v3-ui.ts",
+      "sha256": "74ad8c70180a69ccffca8f911bcc1e321e3e9a582d7848dd481bab03c4b7d9bd",
+      "bytes": 78361
+    },
+    {
+      "path": "src/scripts/v6-entrance.ts",
+      "sha256": "c6b51ef120396247f8ffea5942ed313893ccf306986dbd89456b1f696af6350f",
+      "bytes": 7297
+    },
+    {
+      "path": "src/scripts/v8-entry.ts",
+      "sha256": "ffd71abf757f80075e9d1e0a39dee7ed343d031140a2752200e5b115d419c889",
+      "bytes": 17291
+    },
+    {
+      "path": "src/styles/v3.css",
+      "sha256": "42be469e2b62f3fb4ea2cf82a35efeec81e97c55824911ea31ed5c2c636ed170",
+      "bytes": 99428
+    },
+    {
+      "path": "tests/v8-entry.test.mjs",
+      "sha256": "08481b727b7bc89438ae4056a5cb622994e933fd04bd0fb9cf110e8f8f3fb99e",
+      "bytes": 3074
+    }
+  ],
+  "deleted": [
+    "src/components/AboutMotion.astro",
+    "src/scripts/v7-about-motion.ts"
+  ],
+  "build": [
+    {
+      "path": "_astro/AboutEffects.CuDAv04Y.js",
+      "sha256": "80de999dd1d0bcd60b20078d7db632c7aecf597709f6351b46c86b705658183a",
+      "bytes": 33670
+    },
+    {
+      "path": "_astro/AboutLanyard.CVOU-kb3.js",
+      "sha256": "40e181a4acac210d68b73df0bcfe29522a3fb820e6cb6c002c3bc9b3e0b86d21",
+      "bytes": 4673
+    },
+    {
+      "path": "_astro/CredentialGlareEnhancement.CJsM8igD.js",
+      "sha256": "d7dd2555ec94a6958630384e00e794a1c188937ad1c9659265b4f2261aad33be",
+      "bytes": 8427
+    },
+    {
+      "path": "_astro/HomePageV3.astro_astro_type_script_index_0_lang.hF4-zHgA.js",
+      "sha256": "b3a34f314db9c30ef472836c04d8c38b5fd26295b00ab310e7cb1bb04bd50827",
+      "bytes": 9186
+    },
+    {
+      "path": "_astro/Lanyard.D9boLlyh.js",
+      "sha256": "a5f80cbe8a8249139f92b475234a8a4408ebd48b20691d7bd5daf929d663ad2c",
+      "bytes": 543853
+    },
+    {
+      "path": "_astro/PortfolioLayoutV3.astro_astro_type_script_index_0_lang.Dm3folTk.js",
+      "sha256": "dea07d38e4c7f8a99dc78e9ef1a98730647101a7fbb29079bb542fbd2f664e21",
+      "bytes": 40752
+    },
+    {
+      "path": "_astro/V8EntryEnhancement.DdQbJ3BI.js",
+      "sha256": "2ec21c9f876ca042776df635d7a16d4211241c8778f680dbded6f7f9059d734c",
+      "bytes": 131575
+    },
+    {
+      "path": "_astro/client.B1p1nwqs.js",
+      "sha256": "694b68f691d28a5e4abd40a06bd3f83c7576c705e4086c7f5c8189952a1cbeaa",
+      "bytes": 209132
+    },
+    {
+      "path": "_astro/i18n.CX3twxwD.css",
+      "sha256": "7cc20a6965657fb8c9a22c57d78f79c0aa38f3355abb18cceac682ca57d5206d",
+      "bytes": 80770
+    },
+    {
+      "path": "_astro/i18n.eVMkvfXS.js",
+      "sha256": "f23c3b653d74c5efc806db4165a994c614a3c33b43b561a4c2b837b9cdb22fd1",
+      "bytes": 16723
+    },
+    {
+      "path": "_astro/jsx-runtime.CVFlYIZn.js",
+      "sha256": "7a6c82bbd271092bd8e5347acb7eb4eccbb18621be42ceabaaf2d88770b26db1",
+      "bytes": 435
+    },
+    {
+      "path": "_astro/react-dom.CswuObjd.js",
+      "sha256": "7a981a7645f9713e83e492cc3cfc09c307d79546d6cb228a8d9dc1250726bb33",
+      "bytes": 3897
+    },
+    {
+      "path": "_astro/react.C1eXT9gT.js",
+      "sha256": "cfe26116995b67a2c99ea6005898ad0c5016a91f120a9c2f7540c1cdf0c2048d",
+      "bytes": 7876
+    },
+    {
+      "path": "_astro/rolldown-runtime.DN1TCW_I.js",
+      "sha256": "28ef31b01085d48539eaa460104e6cdeb379f1ff2fb3f66ee3c2bc3e7cbd0409",
+      "bytes": 96
+    },
+    {
+      "path": "_astro/v6-entrance.BKL4DgpF.js",
+      "sha256": "c578bcfaebffe538da3a3e33ad6537ab2577ac8ad230197ca45479009567a8bf",
+      "bytes": 4308
+    },
+    {
+      "path": "assets/documents/cv-muhammad-fajar-sodik-id.pdf",
+      "sha256": "55dcc8b2b7d258dfad9a9bd544d511b97bb2a23e47e0cca01d9bbfba0adedb9b",
+      "bytes": 6484
+    },
+    {
+      "path": "assets/documents/cv-muhammad-fajar-sodik.pdf",
+      "sha256": "91ea5c19fa1e650fcdf16e5cb28438811f39afd1336bf6e9213302921773b6c6",
+      "bytes": 114160
+    },
+    {
+      "path": "assets/education/kemala bhayangkari.png",
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec",
+      "bytes": 103754
+    },
+    {
+      "path": "assets/education/kemala-bhayangkari.png",
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec",
+      "bytes": 103754
+    },
+    {
+      "path": "assets/education/smkn 5 jakarta.png",
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5",
+      "bytes": 214990
+    },
+    {
+      "path": "assets/education/smkn-5-jakarta.png",
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5",
+      "bytes": 214990
+    },
+    {
+      "path": "assets/education/upnvj.png",
+      "sha256": "4a685a74426f65966dc4655ebac438351dd719a516ef46d23a6e8ed1e20ba133",
+      "bytes": 308950
+    },
+    {
+      "path": "assets/lanyard/card-back.svg",
+      "sha256": "107744a19cc003be720942af0e547da6ae0274abddb9da3afba9b061e9142ff4",
+      "bytes": 1088
+    },
+    {
+      "path": "assets/lanyard/strap-weave.svg",
+      "sha256": "c1eb05920a91192545444bd5c7aa8ee72fdfd8ee6b26aaa6ecf7a83723376cf2",
+      "bytes": 699
+    },
+    {
+      "path": "assets/placeholders/certificate-preview.svg",
+      "sha256": "040b24f8f44e588109e42f3485dfaf00480c45af643790c80478ed39c9899852",
+      "bytes": 897
+    },
+    {
+      "path": "assets/placeholders/experience-aston-ojt.svg",
+      "sha256": "31ef54cebe7db913aea12d151eaebaa428b4236c8a468223989176109570445d",
+      "bytes": 897
+    },
+    {
+      "path": "assets/placeholders/experience-electrical-competition.svg",
+      "sha256": "d6ed2bddaab1201856adb1c026a0a3089d32de143de0c62368f4d14c575d94dc",
+      "bytes": 803
+    },
+    {
+      "path": "assets/placeholders/experience-electrician-gathering.svg",
+      "sha256": "48ba3129c8742620b6f286080e1570407f0d3a3f4c50412fe4237b6aa93c3161",
+      "bytes": 888
+    },
+    {
+      "path": "assets/placeholders/experience-hari-listrik-webinar.svg",
+      "sha256": "72f24df47ade3afe64dda49514e822027754f1a9bee38a8e5dba86f6c7e43f17",
+      "bytes": 829
+    },
+    {
+      "path": "assets/placeholders/experience-ksm-iot.svg",
+      "sha256": "09c67b35ec739f14904db5f6f27216f334604f20baa4081662015c9f1a1053cb",
+      "bytes": 1165
+    },
+    {
+      "path": "assets/placeholders/experience-ksm-mekatronika.svg",
+      "sha256": "e939b1116ef7f9cd0b38b13a77df1c9257463fa51c5d6fcad460de69ce8f6752",
+      "bytes": 989
+    },
+    {
+      "path": "assets/placeholders/experience-seminar-mosfet.svg",
+      "sha256": "65397f4646a512009df53b41dff54cef164a1d7abdf8491079b4a9f1d324aa1f",
+      "bytes": 1015
+    },
+    {
+      "path": "assets/placeholders/experience-startup-101.svg",
+      "sha256": "e69c00544a2cf612964533c253a9a6ba211ebbd5665704942f17e7fde9008d79",
+      "bytes": 998
+    },
+    {
+      "path": "assets/placeholders/experience-synergy-fest.svg",
+      "sha256": "abf51e6bbaa4880488ae393dd4552c08eea29c6e5cd81b15ed87a6ac0e836dc2",
+      "bytes": 875
+    },
+    {
+      "path": "assets/placeholders/gggggg.jpg",
+      "sha256": "a5fd8ad2263a55f1bc3f1534bc022078e8b3bd57989895974de412590815c781",
+      "bytes": 1307929
+    },
+    {
+      "path": "assets/placeholders/project-desktop-pos.svg",
+      "sha256": "9a2f1012dbfbcbda71348a63afd6b5d5004e6fb02be1026d028e8f831d361fd5",
+      "bytes": 998
+    },
+    {
+      "path": "assets/placeholders/skill-circuit.svg",
+      "sha256": "dc7136b525f5d525772f20c0aa3b3693ae15648d36f533ae29cdf7ab7ce53bc1",
+      "bytes": 1165
+    },
+    {
+      "path": "assets/placeholders/skill-control.svg",
+      "sha256": "391fbbe88c10acdf9089143c72291b0e0100980d87f865e6e3a45281d2b529f6",
+      "bytes": 803
+    },
+    {
+      "path": "assets/placeholders/skill-diagrams.svg",
+      "sha256": "2b895cdadbed764594d923b6af8dea5004b4de1a469781551bb2ab5eda694fce",
+      "bytes": 1015
+    },
+    {
+      "path": "assets/placeholders/skill-electrical.svg",
+      "sha256": "fc0942c5753c3f07fca91e8959e3538a5c2c325f76a3181c89e4ce0dc9b2ca97",
+      "bytes": 989
+    },
+    {
+      "path": "assets/placeholders/skill-embedded.svg",
+      "sha256": "f023ed6ac9073edce7b222f48d98acea881fdabb1827a8a2951b70e2561ab392",
+      "bytes": 1165
+    },
+    {
+      "path": "assets/placeholders/skill-installation.svg",
+      "sha256": "cebe6bb61f70f86206f4b1759c687979dbdc038fc3ffeffba7dafd9ef477a866",
+      "bytes": 998
+    },
+    {
+      "path": "assets/placeholders/skill-learning.svg",
+      "sha256": "6c1c8d42485a04e938dbfb6a2a0cd22c6c54be26d83b45ded8624197c5f91193",
+      "bytes": 2515
+    },
+    {
+      "path": "assets/placeholders/skill-media.svg",
+      "sha256": "30a064513196e182acc741527aae0967ada985f1ad48072652900861d6c94589",
+      "bytes": 875
+    },
+    {
+      "path": "assets/placeholders/skill-pcb.svg",
+      "sha256": "26e84e3210492bc32e665ccde972a73c346f52362328338d4ee999fa3e880913",
+      "bytes": 1015
+    },
+    {
+      "path": "assets/placeholders/skill-python.svg",
+      "sha256": "d23038cce24e3635ebf9d425e53768c35b0263533e8126108a6f1cc2189e9b1a",
+      "bytes": 998
+    },
+    {
+      "path": "assets/profile/muhammad-fajar-sodik.webp",
+      "sha256": "7f02f1dce947a8d79a2f19d9839a8eda07237180d536ec4e1258b6aff609caa5",
+      "bytes": 116312
+    },
+    {
+      "path": "assets/projects/aquasync-ph-stabilizer.webp",
+      "sha256": "3af04ad12eb95b13cad1774c8643e9f6b7e96dbb1fd543f853fed0c7c196114a",
+      "bytes": 127668
+    },
+    {
+      "path": "assets/projects/fuzzy-fire-suppression.webp",
+      "sha256": "957603ae9bd6f8d0c1745a7854b1b3431b02e7d1802d2a6059a3e8ad2c6da6a7",
+      "bytes": 40134
+    },
+    {
+      "path": "assets/projects/lora-sentinel.webp",
+      "sha256": "be835f9c53cf7f1611f1a10433daf83278f2b7c5d2d87364bcf37ea1f4b6d4d9",
+      "bytes": 138336
+    },
+    {
+      "path": "assets/projects/smart-trash-bin.webp",
+      "sha256": "cbe0d26523fe07a91bf7a0ab173aefe784501d5803df635f1dc3e1739ff55ea2",
+      "bytes": 21590
+    },
+    {
+      "path": "assets/software/altium.svg",
+      "sha256": "b895fa5134049582560500ae209db288a7690b7ac1bc752c515e7c9a1fc11caa",
+      "bytes": 402
+    },
+    {
+      "path": "assets/software/arduino-ide.svg",
+      "sha256": "ef3e9e26c7c1a31d471a0b43142809ab643fd6c168e182a2d136ae52e3a02ab5",
+      "bytes": 401
+    },
+    {
+      "path": "assets/software/brands/altium.svg",
+      "sha256": "6339e6beb3cfd78e2901e8b43878a6549c57ba7058409c5fe2ed79207e4b444a",
+      "bytes": 2477
+    },
+    {
+      "path": "assets/software/brands/arduino-ide.svg",
+      "sha256": "2de41370c533e70d338c79452b59e18b49db7a0d6b4d96319ab9bfe3904b15d5",
+      "bytes": 1304
+    },
+    {
+      "path": "assets/software/brands/fusion.svg",
+      "sha256": "2f443919ed818c7d6ba471a6019603d6f49ac84dda3a5aca36737e21727f0206",
+      "bytes": 1360
+    },
+    {
+      "path": "assets/software/brands/matlab.svg",
+      "sha256": "03f162fa2d349019b1fad920206b27246e5f5b48e6f7c15fb890fc3e8d3c82e0",
+      "bytes": 1878
+    },
+    {
+      "path": "assets/software/brands/proteus.png",
+      "sha256": "3f30e7736c062bd913fffc9b0e67a9b5ce162e459fc0d52de55aba0e4b56724b",
+      "bytes": 188604
+    },
+    {
+      "path": "assets/software/brands/stm32cube.svg",
+      "sha256": "4478977425494d41ed77625d575988104b688f2b9578699196754e559aab984a",
+      "bytes": 4015
+    },
+    {
+      "path": "assets/software/brands/tia-portal.svg",
+      "sha256": "1693ea2d895352fc1dece78971eb7345424b622cea00bb99f3da551e23ec5a09",
+      "bytes": 1427
+    },
+    {
+      "path": "assets/software/fusion.svg",
+      "sha256": "7ff0d3e5897559738d8fbdd5bd3c7d58ed094f785427ebba1e721dbf89abd8b1",
+      "bytes": 401
+    },
+    {
+      "path": "assets/software/matlab.svg",
+      "sha256": "14b2db5d06d47a86efe1c74854ba74c7a6f7dbc55e47a573b3d522e021cfb8dd",
+      "bytes": 401
+    },
+    {
+      "path": "assets/software/proteus.svg",
+      "sha256": "632329f7f228758c4d0ef885869e348d6ef8b238d690bf43d38f3e9f9bd51eea",
+      "bytes": 401
+    },
+    {
+      "path": "assets/software/stm32cube.svg",
+      "sha256": "a2dd692b4c824fc3d85b62d17f7d527189e7f46b6ad66f763d5e5ace641992b4",
+      "bytes": 402
+    },
+    {
+      "path": "assets/software/tia-portal.svg",
+      "sha256": "20ea4f1d6ce1c5921b4285c8fe680f9b64abfc48dc77047f441d84ee669d6a1e",
+      "bytes": 403
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "27751f0d82c76af5a33e9acacc4e312417cd78016e83c9f9c4c5d1d658b4bdb3",
+      "bytes": 249
+    },
+    {
+      "path": "index.html",
+      "sha256": "18e156bce92ecda3de2a862e93482050a115a7f68e257b7df11235e8ae7871c0",
+      "bytes": 159747
+    },
+    {
+      "path": "projects/aquasync-ph-stabilizer/index.html",
+      "sha256": "39810830b8756937f5b3e7ae97a7929cf90d7bd085577b6e98478d5c35b66a81",
+      "bytes": 20966
+    },
+    {
+      "path": "projects/fuzzy-fire-suppression/index.html",
+      "sha256": "0e7642fcdf3a43b4180d5c4c53a0f4d637fb2d0530cbf141b5302d69497591c1",
+      "bytes": 21115
+    },
+    {
+      "path": "projects/index.html",
+      "sha256": "ef55ccabebd92c9ae17c2ac77670a1b569b0ca2d3de0704a615d00cf61d0091f",
+      "bytes": 23431
+    },
+    {
+      "path": "projects/kafe-kekinian-pos/index.html",
+      "sha256": "eefe208b9b07da4e32cf1722353acfd5861bfcabbf361fb88e2aa2a74ea1516f",
+      "bytes": 20357
+    },
+    {
+      "path": "projects/lora-sentinel/index.html",
+      "sha256": "8267aeffd0e42f44feca5bd303716416e2a4f87051d0062acd494ba9b96523cd",
+      "bytes": 20233
+    },
+    {
+      "path": "projects/smart-trash-bin/index.html",
+      "sha256": "06d1ec054276ae3ad369e8153570e20da497695e8735379cd50118538d5f20a1",
+      "bytes": 20732
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "aaccfb800415fffa79ab8d34216bd5c350fbca8d0194f52b6c5e591f4d10827d",
+      "bytes": 70
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "d3396782cd1dadb6b10b681372e2f4dafd50be36755733a7d81cc08cd2fcff7e",
+      "bytes": 614
+    }
+  ]
+}

@@ -293,15 +293,19 @@ function labelDialogHeading(): void {
 function openDialog(trigger: HTMLElement, content: Node): boolean {
   if (!dialog || !dialogContent || typeof dialog.showModal !== 'function') return false;
   try {
+    finishConstructedEntries(dialogContent);
     dialogContent.replaceChildren(content);
     labelDialogHeading();
     lastDialogTrigger = trigger;
     document.body.classList.add('dialog-open');
     dialog.showModal();
     dialogClose?.focus();
+    document.dispatchEvent(new Event('portfolio:dialog-statechange'));
+    scheduleV6EntranceScan();
     return true;
   } catch {
     document.body.classList.remove('dialog-open');
+    finishConstructedEntries(dialogContent);
     dialogContent.replaceChildren();
     return false;
   }
@@ -318,7 +322,10 @@ dialog?.addEventListener('pointerup', (event) => {
 });
 dialog?.addEventListener('pointercancel', () => { backdropPointerStartedOutsideContent = false; });
 dialog?.addEventListener('close', () => {
+  if (dialogContent) finishConstructedEntries(dialogContent);
   document.body.classList.remove('dialog-open');
+  document.dispatchEvent(new Event('portfolio:dialog-statechange'));
+  scheduleV6EntranceScan();
   const trigger = lastDialogTrigger;
   lastDialogTrigger = null;
   window.requestAnimationFrame(() => {
@@ -374,6 +381,32 @@ function localizeNode<T extends HTMLElement>(node: T, idText: string, enText: st
   return node;
 }
 
+function bindConstructedEntry(node: HTMLElement, key: string, motion: 'immediate' | 'fade' = 'fade'): void {
+  node.dataset.v8Motion = motion;
+  if (node.dataset.v8Entry === key) return;
+  if (node.dataset.v8Entry) {
+    finishV6Entrance(node.dataset.v8Entry);
+    node.dataset.v8Entry = key;
+    delete node.dataset.v8Phase;
+    delete node.dataset.v8Generation;
+    return;
+  }
+  if (motion === 'immediate') {
+    node.dataset.v8Entry = key;
+    return;
+  }
+  // The complete constructed visual unit owns its surface and contents. The
+  // caller binds media shells, never the iframe or dialog scrolling root.
+  node.dataset.v8Entry = key;
+  node.dataset.v8FadeTarget = '';
+}
+
+function finishConstructedEntries(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('[data-v8-entry]').forEach(node => {
+    if (node.dataset.v8Phase && node.dataset.v8Phase !== 'unseen') finishV6Entrance(node.dataset.v8Entry!);
+  });
+}
+
 function createProjectDialog(payload: ProjectPayload): HTMLElement {
   const article = document.createElement('article');
   article.className = 'project-detail';
@@ -420,6 +453,7 @@ function createProjectDialog(payload: ProjectPayload): HTMLElement {
   payload.copy.id.paragraphs.forEach((idText, index) => {
     const paragraph = document.createElement('p');
     localizeNode(paragraph, idText, payload.copy.en.paragraphs[index] ?? idText);
+    bindConstructedEntry(paragraph, `dialog:project:${payload.slug}:prose:${index}`);
     prose.append(paragraph);
   });
   const aside = document.createElement('aside');
@@ -463,6 +497,8 @@ function createProjectDialog(payload: ProjectPayload): HTMLElement {
   aside.append(actions);
   body.append(prose, aside);
   article.append(header, figure, body);
+  [category, title, summary, tagHeading, tags, figure, aside].forEach((node, index) =>
+    bindConstructedEntry(node, `dialog:project:${payload.slug}:${['category', 'title', 'summary', 'tag-label', 'tags', 'media', 'resources'][index]}`));
   article.dataset.dialogAriaId = translate('id', 'dialog.projectLabel', { title: payload.title });
   article.dataset.dialogAriaEn = translate('en', 'dialog.projectLabel', { title: payload.title });
   article.setAttribute('aria-label', translate(locale, 'dialog.projectLabel', { title: payload.title }));
@@ -470,6 +506,7 @@ function createProjectDialog(payload: ProjectPayload): HTMLElement {
 }
 
 type CredentialPayload = {
+  key: string;
   sample: boolean;
   title: Record<Locale, string>;
   media: { src: string; width: number; height: number };
@@ -514,6 +551,9 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
   download.textContent = messages[locale]['credentials.downloadImage'];
   actions.append(download);
   article.append(title, actions, figure, error);
+  const identity = payload.key;
+  [title, actions, figure, error].forEach((node, index) => bindConstructedEntry(node,
+    `dialog:credential:${identity}:${['title', 'actions', 'media', 'error'][index]}`));
   article.dataset.dialogAriaId = payload.sample ? payload.title.id : translate('id', 'dialog.credentialLabel', { title: payload.title.id });
   article.dataset.dialogAriaEn = payload.sample ? payload.title.en : translate('en', 'dialog.credentialLabel', { title: payload.title.en });
   article.setAttribute('aria-label', payload.sample ? payload.title[locale] : translate(locale, 'dialog.credentialLabel', { title: payload.title[locale] }));
@@ -666,9 +706,18 @@ function makeProjectCopy(source: HTMLElement, sourceIndex: number, repeat: numbe
   copy.removeAttribute('data-project-payload');
   copy.removeAttribute('data-position');
   copy.removeAttribute('data-active');
-  copy.removeAttribute('data-v6-enter');
-  copy.removeAttribute('data-v6-enter-target');
-  copy.removeAttribute('data-v6-delay');
+  const entryKey = source.dataset.v8Entry;
+  [copy, ...copy.querySelectorAll<HTMLElement>('*')].forEach((node) => {
+    [...node.attributes].forEach(({ name }) => {
+      if (/^data-v[68]-(?:enter|entry|phase|generation|state|typing|heading)/.test(name)) node.removeAttribute(name);
+    });
+    // Clones are created before enhancement, but strip transitional styles defensively.
+    if (node.matches('[data-v8-animated-target], [data-v8-fade-target]')) {
+      ['transform', 'translate', 'filter', 'opacity', 'visibility'].forEach(name => node.style.removeProperty(name));
+    }
+  });
+  if (entryKey) copy.dataset.v8Entry = entryKey;
+  copy.dataset.v8Alias = '';
   copy.dataset.projectCloneIndex = String(sourceIndex);
   copy.dataset.projectCloneRepeat = String(repeat);
   copy.dataset.projectInstance = '';
@@ -772,6 +821,7 @@ function renderProjectPositions(): void {
     projectStage.dataset.pitch = '0';
   }
   updateProjectHighlight();
+  scheduleV6EntranceScan();
 }
 
 let projectPointer: { x: number; y: number } | undefined;
@@ -1308,6 +1358,7 @@ function updateSkillState(): void {
   activeSkillId = resolveSkillSelection(skillSelection) ?? '';
   skillCards.forEach((card) => {
     const active = card.dataset.skillId === activeSkillId;
+    if (active && card.dataset.active !== 'true' && card.dataset.v8Entry) finishV6Entrance(card.dataset.v8Entry);
     card.dataset.active = String(active);
     const button = card.querySelector<HTMLButtonElement>('[data-skill-activate]');
     const detail = card.querySelector<HTMLElement>('.skill-card__detail');
@@ -1326,6 +1377,7 @@ function updateSkillState(): void {
     button.dataset.ariaEn = enLabel;
     button.setAttribute('aria-label', locale === 'id' ? idLabel : enLabel);
   });
+  scheduleV6EntranceScan();
 }
 
 skillCards.forEach((card) => {
@@ -1485,6 +1537,8 @@ function showCvChoice(content: HTMLElement): void {
   const preview = content.querySelector<HTMLElement>('[data-cv-preview]');
   if (choice) choice.hidden = false;
   if (preview) preview.hidden = true;
+  choice?.querySelectorAll<HTMLElement>(':scope > h2, :scope > p, :scope > .cv-language-choices').forEach((node, index) => bindConstructedEntry(node, `cv:choice:${index}`));
+  scheduleV6EntranceScan();
   labelDialogHeading();
   content.querySelector<HTMLButtonElement>('[data-cv-language="id"]')?.focus();
 }
@@ -1534,9 +1588,20 @@ function showCvLanguage(content: HTMLElement, documentLocale: Locale): void {
     download.setAttribute('aria-label', messages[locale][downloadKey]);
   }
   if (openPdf) openPdf.href = url;
-  if (textPreview && textTemplate) textPreview.replaceChildren(textTemplate.content.cloneNode(true));
+  if (textPreview && textTemplate) {
+    finishConstructedEntries(textPreview);
+    textPreview.replaceChildren(textTemplate.content.cloneNode(true));
+  }
   const textDetails = preview.querySelector<HTMLDetailsElement>('[data-cv-text-details]');
   if (textDetails) textDetails.open = window.matchMedia('(max-width: 40rem)').matches;
+  preview.querySelectorAll<HTMLElement>(':scope > h2, :scope > .cv-dialog__actions, :scope > .cv-dialog__note, :scope > [data-cv-frame-shell]').forEach((node, index) => {
+    // The document shares its persistent toolbar; reuse its existing shells across language changes.
+    bindConstructedEntry(node, `cv:preview:${documentLocale}:${['title', 'actions', 'note', 'media'][index]}`);
+  });
+  const textSummary = textDetails?.querySelector<HTMLElement>('summary');
+  if (textSummary) bindConstructedEntry(textSummary, `cv:preview:${documentLocale}:text-summary`);
+  textPreview?.querySelectorAll<HTMLElement>('.cv-text-document > header, .cv-text-document > section').forEach((node, index) => bindConstructedEntry(node, `cv:text:${documentLocale}:${index}`));
+  scheduleV6EntranceScan();
   labelDialogHeading();
   const heading = preview.querySelector<HTMLElement>('[data-dialog-title]');
   heading?.setAttribute('tabindex', '-1');

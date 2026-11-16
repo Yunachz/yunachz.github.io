@@ -90,6 +90,8 @@ const GlareHover = ({
 
     const eligible = () => {
       if (!root.isConnected || document.hidden || root.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+      const entry = root.closest('[data-v8-entry]');
+      if (entry && document.documentElement.dataset.v8EntriesReady === 'true' && entry.dataset.v8Phase !== 'done') return false;
       const page = root.closest('[data-credential-page]');
       if (page && (page.inert || page.getAttribute('aria-hidden') === 'true')) return false;
       const style = window.getComputedStyle(root);

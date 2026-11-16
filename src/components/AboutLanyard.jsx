@@ -21,6 +21,11 @@ export default function AboutLanyard({ frontImage, backImage, strapImage, settin
     if (nextStatus === 'error' || nextStatus === 'reduced') generationRef.current += 1;
     const figure = hostRef.current?.closest('figure.hero-portrait');
     if (figure) {
+      // Bind only the rendered visual, never its physics/layout or polygon hit
+      // owners. The document controller prepares Fade before revealing it.
+      if (nextStatus === 'ready') {
+        hostRef.current?.querySelector('.lanyard-canvas')?.setAttribute('data-v8-fade-target', '');
+      }
       figure.dataset.lanyardState = nextStatus;
       figure.dispatchEvent(new CustomEvent('v6:lanyard-statechange', {
         bubbles: true,
@@ -39,13 +44,10 @@ export default function AboutLanyard({ frontImage, backImage, strapImage, settin
     const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let active = true;
     let importFrame;
-    let headingObserver;
 
     const cancelScheduledImport = () => {
       if (importFrame !== undefined) window.cancelAnimationFrame(importFrame);
       importFrame = undefined;
-      headingObserver?.disconnect();
-      headingObserver = undefined;
     };
 
     const updateSceneSize = () => {
@@ -113,18 +115,9 @@ export default function AboutLanyard({ frontImage, backImage, strapImage, settin
           loadLanyard();
         });
       };
-      const heading = document.querySelector('#page-title');
-      if (!heading || heading.dataset.v6HeadingState === 'done') {
-        scheduleLanyardImport();
-      } else {
-        headingObserver = new MutationObserver(() => {
-          if (heading.dataset.v6HeadingState !== 'done') return;
-          headingObserver?.disconnect();
-          headingObserver = undefined;
-          scheduleLanyardImport();
-        });
-        headingObserver.observe(heading, { attributes: true, attributeFilter: ['data-v6-heading-state'] });
-      }
+      // The native scene's visibility, preference and ready/error owners control
+      // initialization. A decorative heading entrance must not delay its import.
+      scheduleLanyardImport();
     };
 
     updateMotionPreference();

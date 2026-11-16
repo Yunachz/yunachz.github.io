@@ -19,10 +19,12 @@ export default function CredentialGlareEnhancement() {
     document.addEventListener('portfolio:credentialpagechange', notify);
     document.addEventListener('portfolio:localechange', notify);
     document.addEventListener('visibilitychange', notify);
+    document.addEventListener('portfolio:v8-entry-phase', notify);
     return () => {
       document.removeEventListener('portfolio:credentialpagechange', notify);
       document.removeEventListener('portfolio:localechange', notify);
       document.removeEventListener('visibilitychange', notify);
+      document.removeEventListener('portfolio:v8-entry-phase', notify);
     };
   }, []);
 
