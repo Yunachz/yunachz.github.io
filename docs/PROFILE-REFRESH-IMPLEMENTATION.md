@@ -1,10 +1,10 @@
 # Profile refresh implementation — 18 November 2026
 
-## Latest instruction — resumed with coordinator release gate
+## Latest result — released and publicly verified
 
 The user explicitly resumed this task on 19 November 2026. Coordinator message `msg_f84f85bf560a` grants release of the saved exact 163-path candidate after source/build/remote verification, refreshed documentation hashes and staged inspection. The completed designer acceptance (`msg_6d6d56ac4f99`, `ctx_753fc99b4f4d`) covers this exact source/build and all final ASTON/skills images; planner work is complete. The earlier pause was respected: no staging, commit, push or deployment occurred before this resume. Application changes are unnecessary; existing QA is reused at its documented scope.
 
-Status: **local implementation, bounded final QA and final designer/coordinator gates complete; release preflight active.** No staging, commit, push or deployment has occurred at this entry. Earlier hold notes remain in `implementation/handover-before-final-images.md` and the coordinator checkpoint as history.
+Status: **released and publicly verified.** Source commit `f9e61fa5ef498086e5c77d1feea1b063634bdacb` completed Pages run 44367653549; all 146 public files match its artifact and six focused public cases pass. Earlier hold notes remain in `implementation/handover-before-final-images.md` and the coordinator checkpoint as history.
 
 ## Final result
 
@@ -49,3 +49,7 @@ Local and remote main were verified at `d69169d7ba86a9a409ecc5babc976539fbfff9ed
 ## Authorized whitespace normalization
 
 Coordinator `msg_cf09111e9695` approved removal of trailing EOF blank lines only in the certificate design review, certificate inventory and PLC project Markdown. Release source identity is `d585ada7727dd5fe798131a4754f4d610c5677ed173df89d787659ce010046f0` (276 files); accepted visual source identity remains `60a4adba177ef7887e5cc34fd65adaa554f22ae316fec8dc02d8cb60c5b2174f`. All 146 rendered build files remain byte-identical to accepted build `f090e775923ed3360068a7d2641ce395fbc2e49764fab31833d7949004255cf3`. The original candidate is retained; exact before/after hashes and the one-source-file projection are in `release/whitespace-projection.json`. No substantive copy, history or runtime behavior changed.
+
+## Release completion
+
+Source commit `f9e61fa5ef498086e5c77d1feea1b063634bdacb` is deployed by successful Pages run `44367653549`. All 146 public files match the emitted artifact; seven HTML differences from accepted local build are exclusively generated island UIDs, and all 139 non-HTML files match exactly. Six focused public cases pass, including the unchanged original CV download hash, gallery, white logo in mobile dark mode, four illustrated skills groups, 14 certificates/21 pages and three competitions/nine images. Full artifact digests, paths, controls and limitations are in [PROFILE-REFRESH-RELEASE.md](PROFILE-REFRESH-RELEASE.md). No app work remains; the scoped documentation follow-up is verified separately in `release/documentation-followup-verification.json`.
