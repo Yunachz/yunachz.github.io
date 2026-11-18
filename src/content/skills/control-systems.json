@@ -1,0 +1,32 @@
+{
+  "categoryId": "control",
+  "copy": {
+    "id": {
+      "title": "Sistem kendali",
+      "shortLabel": "Kendali",
+      "summary": "Menerapkan logika fuzzy Mamdani, pulse dosing, hysteresis, dan interlock pada prototipe kendali berbasis sensor.",
+      "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
+    },
+    "en": {
+      "title": "Control systems",
+      "shortLabel": "Control",
+      "summary": "Applying Mamdani fuzzy logic, pulse dosing, hysteresis, and interlocks in sensor-based control prototypes.",
+      "imageAlt": "Temporary anime-style character illustration in abstract lighting."
+    }
+  },
+  "media": {
+    "src": "/assets/placeholders/gggggg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "kind": "placeholder"
+  },
+  "projectSlugs": [
+    "fuzzy-fire-suppression",
+    "aquasync-ph-stabilizer"
+  ],
+  "sourcePages": [
+    1
+  ],
+  "order": 50,
+  "draft": false
+}

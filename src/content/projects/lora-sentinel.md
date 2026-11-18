@@ -45,13 +45,16 @@ tags:
 repositoryUrl: 'https://github.com/Yunachz/LoRaSentinel'
 sourceLinks:
   - labelKey: readme
-    url: 'https://github.com/Yunachz/LoRaSentinel/blob/main/README.md'
+    url: >-
+      https://github.com/Yunachz/LoRaSentinel/blob/8686f46bbd05c6c3d43c15f3c1e8e3ede4fc5686/README.md
   - labelKey: prototype
     url: >-
-      https://raw.githubusercontent.com/Yunachz/LoRaSentinel/main/docs/hardware-implementation-gateway.png
+      https://raw.githubusercontent.com/Yunachz/LoRaSentinel/8686f46bbd05c6c3d43c15f3c1e8e3ede4fc5686/docs/hardware-implementation-gateway.png
   - labelKey: gateway-firmware
     url: >-
-      https://github.com/Yunachz/LoRaSentinel/blob/main/firmware/gateway/gateway_esp32.ino
+      https://github.com/Yunachz/LoRaSentinel/blob/8686f46bbd05c6c3d43c15f3c1e8e3ede4fc5686/firmware/gateway/gateway_esp32.ino
   - labelKey: server
-    url: 'https://github.com/Yunachz/LoRaSentinel/blob/main/server/app.py'
+    url: >-
+      https://github.com/Yunachz/LoRaSentinel/blob/8686f46bbd05c6c3d43c15f3c1e8e3ede4fc5686/server/app.py
+sourceCommit: 8686f46bbd05c6c3d43c15f3c1e8e3ede4fc5686
 ---

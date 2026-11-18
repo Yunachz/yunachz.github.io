@@ -10,31 +10,31 @@
     "id": {
       "category": "Organisasi mahasiswa",
       "role": "Staf Divisi Elektronik",
-      "summary": "Belajar desain PCB, pemasangan sensor dan aktuator, serta praktik komponen elektronik.",
+      "summary": "Praktik desain skematik PCB dengan Altium, perakitan rangkaian, serta penggunaan mikrokontroler, sensor, dan aktuator.",
       "details": [
-        "Belajar membuat desain rangkaian PCB menggunakan Proteus.",
-        "Belajar memasang sensor dan aktuator pada mikrokontroler.",
-        "Belajar teknik soldering dan perancangan komponen."
+        "Mempraktikkan desain skematik PCB dan rangkaian menggunakan Altium.",
+        "Menggunakan mikrokontroler, sensor, dan aktuator untuk aplikasi elektronika.",
+        "Mengembangkan keterampilan soldering dan perakitan rangkaian elektronik."
       ],
-      "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
+      "imageAlt": "Tiga anggota KSM Mekatronika berfoto di dekat panel latihan kelistrikan."
     },
     "en": {
       "category": "Student organization",
       "role": "Electronic Division Staff",
-      "summary": "Learning PCB design, sensor and actuator connections, and practical work with electronic components.",
+      "summary": "Practical work in Altium PCB schematics, circuit assembly, microcontrollers, sensors, and actuators.",
       "details": [
-        "Learned to create PCB circuit designs using Proteus.",
-        "Learned to connect sensors and actuators to a microcontroller.",
-        "Learned soldering techniques and component design."
+        "Practiced PCB schematic and circuit design using Altium.",
+        "Worked with microcontrollers, sensors, and actuators for electronics applications.",
+        "Developed practical soldering and electronic circuit assembly skills."
       ],
-      "imageAlt": "Temporary illustration; not activity documentation."
+      "imageAlt": "Three KSM Mekatronika members beside electrical training panels."
     }
   },
   "media": {
-    "src": "/assets/placeholders/gggggg.jpg",
-    "width": 1920,
-    "height": 1080,
-    "kind": "placeholder"
+    "src": "/assets/experience/ksm-mekatronika.webp",
+    "width": 1280,
+    "height": 670,
+    "kind": "photo"
   },
   "sourcePages": [
     1

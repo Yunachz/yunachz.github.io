@@ -3,22 +3,75 @@
     "id": {
       "title": "Embedded & Elektronika",
       "shortLabel": "Embedded Sistem",
-      "summary": "Mengembangkan pemahaman mikrokontroler, sensor, aktuator, dan PCB lewat latihan serta prototipe."
+      "summary": "Mikrokontroler, sensor, aktuator, komunikasi IoT, dan desain skematik PCB dengan Altium."
     },
     "en": {
       "title": "Embedded & Electronics",
       "shortLabel": "Embedded Systems",
-      "summary": "Building understanding of microcontrollers, sensors, actuators, and PCBs through practice and prototypes."
+      "summary": "Microcontrollers, sensors, actuators, IoT communication, and Altium PCB schematic design."
     }
   },
-  "skillIds": ["embedded-learning", "proteus-pcb-learning"],
+  "skillIds": [
+    "embedded-learning",
+    "altium-pcb-design"
+  ],
   "chips": [
-    { "label": { "id": "Sensor & aktuator", "en": "Sensors & actuators" }, "skillIds": ["embedded-learning"] },
-    { "label": { "id": "Mikrokontroler", "en": "Microcontrollers" }, "skillIds": ["embedded-learning"] },
-    { "label": { "id": "Soldering", "en": "Soldering" }, "skillIds": ["embedded-learning"] },
-    { "label": { "id": "Protokol komunikasi", "en": "Communication protocols" }, "skillIds": ["embedded-learning"] },
-    { "label": { "id": "PCB dengan Proteus", "en": "PCB with Proteus" }, "skillIds": ["proteus-pcb-learning"] }
+    {
+      "label": {
+        "id": "Mikrokontroler",
+        "en": "Microcontrollers"
+      },
+      "skillIds": [
+        "embedded-learning"
+      ]
+    },
+    {
+      "label": {
+        "id": "Sensor & aktuator",
+        "en": "Sensors & actuators"
+      },
+      "skillIds": [
+        "embedded-learning"
+      ]
+    },
+    {
+      "label": {
+        "id": "MQTT & LoRa",
+        "en": "MQTT & LoRa"
+      },
+      "skillIds": [
+        "embedded-learning"
+      ]
+    },
+    {
+      "label": {
+        "id": "Soldering",
+        "en": "Soldering"
+      },
+      "skillIds": [
+        "embedded-learning"
+      ]
+    },
+    {
+      "label": {
+        "id": "Skematik PCB · Altium",
+        "en": "PCB schematics · Altium"
+      },
+      "skillIds": [
+        "altium-pcb-design"
+      ]
+    }
   ],
   "order": 20,
-  "draft": false
+  "draft": false,
+  "media": {
+    "src": "/assets/skills/group-embedded-electronics.webp",
+    "width": 678,
+    "height": 452,
+    "kind": "photo",
+    "alt": {
+      "id": "Ilustrasi papan sirkuit untuk kategori embedded dan elektronika.",
+      "en": "Illustrative circuit board for the embedded and electronics category."
+    }
+  }
 }

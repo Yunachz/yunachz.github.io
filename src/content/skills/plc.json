@@ -4,13 +4,13 @@
     "id": {
       "title": "Pemrograman PLC",
       "shortLabel": "PLC",
-      "summary": "Menyusun program PLC untuk kebutuhan kendali.",
+      "summary": "Menyusun logika LAD untuk simulasi satu elevator tiga lantai memakai Siemens S7-1200, TIA Portal V21, S7-PLCSIM, dan Factory I/O.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
       "title": "PLC programming",
       "shortLabel": "PLC",
-      "summary": "Writing PLC programs for control applications.",
+      "summary": "Writing LAD logic for a single three-floor elevator simulation using Siemens S7-1200, TIA Portal V21, S7-PLCSIM, and Factory I/O.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,12 +20,12 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "cvOrder": 3,
-  "projectSlugs": [],
-  "sourcePages": [
-    1,
-    3
+  "projectSlugs": [
+    "plc-multi-elevator"
   ],
-  "order": 50,
+  "sourcePages": [
+    1
+  ],
+  "order": 40,
   "draft": false
 }

@@ -1,0 +1,2742 @@
+{
+  "capturedAt": "2026-11-18T16:17:59.306Z",
+  "candidate": ".checkpoints/profile-refresh-2026-11-18/implementation/final-candidate-2026-11-18T16-17-59-225Z",
+  "sourceIdentity": "d585ada7727dd5fe798131a4754f4d610c5677ed173df89d787659ce010046f0",
+  "buildIdentity": "f090e775923ed3360068a7d2641ce395fbc2e49764fab31833d7949004255cf3",
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/deploy.yml",
+      "bytes": 728,
+      "sha256": "1b3461b9724252ee47dc7916f8b2f77c04031ac71fd09f836920555482d21a6b"
+    },
+    {
+      "path": "astro.config.mjs",
+      "bytes": 240,
+      "sha256": "37cefbb97395022daee71e4f4e36f5158401c477cd92aba4646b5fc13d7813c4"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 180445,
+      "sha256": "0e959af7bc3f8eef555f5f49387fd65bddad4ccb6009ae9e39e7bff85398cb7b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 793,
+      "sha256": "b7f013847c909eb0a1f47dd8f880b4f23e62a0d0b0469879804f471d62c2509e"
+    },
+    {
+      "path": "public/assets/certificates/aston-ojt-page-1.webp",
+      "bytes": 127772,
+      "sha256": "f6f3e70cc8c252f24e74293ad82dd773777f3e78fca0c7ac0a824d3701177b10"
+    },
+    {
+      "path": "public/assets/certificates/aston-ojt-page-2.webp",
+      "bytes": 165312,
+      "sha256": "dfe63cd084b6c5e14f92e4a209578c3c756a206f3a69597b477f85282763a638"
+    },
+    {
+      "path": "public/assets/certificates/aston-ojt-preview.webp",
+      "bytes": 52666,
+      "sha256": "1ca4fa782fd116a1ef212acf43398da763dd81ec1435a333d813c1f4fedfb186"
+    },
+    {
+      "path": "public/assets/certificates/aston-ojt.pdf",
+      "bytes": 687342,
+      "sha256": "46403932b965574e5a65809c093fa35d8720a93491a9ff9ed8269f1f9a8ca040"
+    },
+    {
+      "path": "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-page-1.webp",
+      "bytes": 194234,
+      "sha256": "632a1ee384beaab1d27362f7e026d6ecbbc9b0a8e8fe84a91508c0810a791548"
+    },
+    {
+      "path": "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-preview.webp",
+      "bytes": 93456,
+      "sha256": "3c7f458790aae281167854b5c06605e119460f77c52f6856bc4c3bc2089eb4f9"
+    },
+    {
+      "path": "public/assets/certificates/astra-honda-sdgs-future-leaders-2026.pdf",
+      "bytes": 363142,
+      "sha256": "0abe8cc9f183c141c275cd11ed3ff336600d80602ae6f33e9b02e674d2228760"
+    },
+    {
+      "path": "public/assets/certificates/autocad-electrical-2025-page-1.webp",
+      "bytes": 161084,
+      "sha256": "c3bcf81a49fcf8ccb50c69d9bad674bc4a266de31a0fe981b1369959bf40c689"
+    },
+    {
+      "path": "public/assets/certificates/autocad-electrical-2025-page-2.webp",
+      "bytes": 187890,
+      "sha256": "737d8db7307b8b2db7546abd2f981077567965d4a5321a34af480e8e3ad3a09b"
+    },
+    {
+      "path": "public/assets/certificates/autocad-electrical-2025-preview.webp",
+      "bytes": 86040,
+      "sha256": "97f128574d3a52028879a9321dbb01f1d45848856120eba9c90c5b976edd3e01"
+    },
+    {
+      "path": "public/assets/certificates/autocad-electrical-2025.pdf",
+      "bytes": 2626156,
+      "sha256": "75298749c1390906b90b4685dbabefcc5f0b48fd6a93ff198397b9652a8f83df"
+    },
+    {
+      "path": "public/assets/certificates/autocad-industrial-2026-page-1.webp",
+      "bytes": 113004,
+      "sha256": "0f344413db70a433bbe22a6a95aeb02d9bc2b8b45724ec450cdae1bc9e60d7d2"
+    },
+    {
+      "path": "public/assets/certificates/autocad-industrial-2026-page-2.webp",
+      "bytes": 127144,
+      "sha256": "a044d09600236317b1e42c2bf84961b21cdf06b4c87f768a67378674a847221e"
+    },
+    {
+      "path": "public/assets/certificates/autocad-industrial-2026-preview.webp",
+      "bytes": 67834,
+      "sha256": "4a29c52018bec0f3e5d01d002a2fe9c5062cd759f218cc8dea306c69236dd099"
+    },
+    {
+      "path": "public/assets/certificates/autocad-industrial-2026.pdf",
+      "bytes": 192188,
+      "sha256": "5bfc7798b3e40a7f55aed20d137b9c0e21900050f9dbbc20b5e4980722c68d2c"
+    },
+    {
+      "path": "public/assets/certificates/data-analytics-page-1.webp",
+      "bytes": 136170,
+      "sha256": "adbd9a7f3a2c5bf87394fce47f27ea46863f25c61834e48af88d39b46840cf9f"
+    },
+    {
+      "path": "public/assets/certificates/data-analytics-preview.webp",
+      "bytes": 73456,
+      "sha256": "a4361b513eb9690366674577d3942fb43027ad8cf9bf58201fd353ce6f4db6fb"
+    },
+    {
+      "path": "public/assets/certificates/data-analytics.pdf",
+      "bytes": 270016,
+      "sha256": "3524f0d8f4c92cd86e6996f37b2ba9ada5edae53d88d5ab620f35d952013bc9f"
+    },
+    {
+      "path": "public/assets/certificates/electrical-training-2023-page-1.webp",
+      "bytes": 156586,
+      "sha256": "e20984be260774bef86cef56c68a6c939f99b0fe978d360cd16ca0c77ea1fe46"
+    },
+    {
+      "path": "public/assets/certificates/electrical-training-2023-page-2.webp",
+      "bytes": 86332,
+      "sha256": "25a03049c0adcd909b8f8b80299d367705f50174d0f4d59c1713042ea75b8368"
+    },
+    {
+      "path": "public/assets/certificates/electrical-training-2023-preview.webp",
+      "bytes": 82308,
+      "sha256": "1e9f8681bdb735c73cc92ba3321ff9e14e684d8d54f177a54c732c20046ae6e6"
+    },
+    {
+      "path": "public/assets/certificates/electrical-training-2023.pdf",
+      "bytes": 241114,
+      "sha256": "7c85e2497b5d5ee0d2ea77caf6555939aa507f42a80365ef8c960566d0d184e0"
+    },
+    {
+      "path": "public/assets/certificates/fnc-robot-transporter-2026-page-1.webp",
+      "bytes": 302698,
+      "sha256": "43c98b8e31b5f442f83c83feea62f92ca9e0f9d68258a60f9e0c287c5f3a83d6"
+    },
+    {
+      "path": "public/assets/certificates/fnc-robot-transporter-2026-preview.webp",
+      "bytes": 149128,
+      "sha256": "962ade746b3a52d74e09ca412e0542bc920adc1305582ad2e5aa9d9d73802a7d"
+    },
+    {
+      "path": "public/assets/certificates/fnc-robot-transporter-2026.pdf",
+      "bytes": 7584496,
+      "sha256": "d9e6590317d98c58f62dcea327f64fc6754083f620facb005912829ca7838f68"
+    },
+    {
+      "path": "public/assets/certificates/ic3-digital-literacy-page-1.webp",
+      "bytes": 235260,
+      "sha256": "cab6640655ae5dac65d170bbc4e2a505c89ea5f7416842b7893f6532b081aeb6"
+    },
+    {
+      "path": "public/assets/certificates/ic3-digital-literacy-preview.webp",
+      "bytes": 113592,
+      "sha256": "f6d6c6e73fee30b6b4a9756090fc1b397fc05e2f456be9f2ce2d3bcb0c0ac965"
+    },
+    {
+      "path": "public/assets/certificates/ic3-digital-literacy.pdf",
+      "bytes": 413877,
+      "sha256": "5d04a391625a4436a0db7537a5928dfb30a5a5aa8efe559a4b623acdbf923f5a"
+    },
+    {
+      "path": "public/assets/certificates/lsk-kebtke-page-1.webp",
+      "bytes": 251350,
+      "sha256": "2816ebe7e3fd41c02e10694c6ad2624166546f6de8c7e36bed12d5c16354d1e8"
+    },
+    {
+      "path": "public/assets/certificates/lsk-kebtke-page-2.webp",
+      "bytes": 97414,
+      "sha256": "903f3ebfd121dd03ab0c212960b9c92553603e1913666639850a363c7e6cf2c1"
+    },
+    {
+      "path": "public/assets/certificates/lsk-kebtke-preview.webp",
+      "bytes": 110600,
+      "sha256": "7466c2540fcb3b63866f2ebfd591f733b87600dc98e1604472a81ab5e353e2f9"
+    },
+    {
+      "path": "public/assets/certificates/lsk-kebtke.pdf",
+      "bytes": 613194,
+      "sha256": "5d3c1d096139c1ddd3e3ed2c871decce38ce4704be72ad7603cdc4f6ae4e8fe9"
+    },
+    {
+      "path": "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-page-1.webp",
+      "bytes": 89010,
+      "sha256": "26c171d4f62d26fd8d5dc068fbdf132665a4ff49c8e21898d4c8e4b343278886"
+    },
+    {
+      "path": "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-preview.webp",
+      "bytes": 42064,
+      "sha256": "985d5c90030a795416d6eb69c049d8c8254113a1fb78661e6ebf8d8373f49fb4"
+    },
+    {
+      "path": "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022.pdf",
+      "bytes": 58565,
+      "sha256": "9e28655f98f785531b814a4f83b4933eaf0016ad0a4fccfc3c30d7437d6dbff6"
+    },
+    {
+      "path": "public/assets/certificates/plc-maintenance-page-1.webp",
+      "bytes": 387708,
+      "sha256": "bf51287990fb2248f86b64b35aadc8dd08b842ebef057a9a7ec8f707a3d80ba1"
+    },
+    {
+      "path": "public/assets/certificates/plc-maintenance-page-2.webp",
+      "bytes": 253988,
+      "sha256": "5a982098351bd0f4081b9f32696eb8474a17fd085ded3c194be15826c318d836"
+    },
+    {
+      "path": "public/assets/certificates/plc-maintenance-preview.webp",
+      "bytes": 170770,
+      "sha256": "421e8acb1bc706158100fe2c2b075bc3f177bcdfcc31700be24cdc05f9087097"
+    },
+    {
+      "path": "public/assets/certificates/plc-maintenance.pdf",
+      "bytes": 879223,
+      "sha256": "721cda9f9e8eab57d50ed7d6596bf0d0e9f6e5ca914e201da756d732be844a04"
+    },
+    {
+      "path": "public/assets/certificates/samsung-code-kickstart-2026-page-1.webp",
+      "bytes": 225350,
+      "sha256": "fb1688bd176a76c53d6d49f992094b24a91c0d6062d47f3b6b9d1c46e0fa6955"
+    },
+    {
+      "path": "public/assets/certificates/samsung-code-kickstart-2026-page-2.webp",
+      "bytes": 134764,
+      "sha256": "11e5d1b30803c7a62c69f05964fac0db83e1af13ffbb0ddf65ea8353f90a3385"
+    },
+    {
+      "path": "public/assets/certificates/samsung-code-kickstart-2026-preview.webp",
+      "bytes": 111632,
+      "sha256": "520b87d629854eb68f61e124fbaee36c5b1bb15b0efc6f478abe5b9e6b5a8de3"
+    },
+    {
+      "path": "public/assets/certificates/samsung-code-kickstart-2026.pdf",
+      "bytes": 5304815,
+      "sha256": "154c3c48b26d349267ebd60cdccf2d51cd2c63dad6f027ff62c7d6597088a9b0"
+    },
+    {
+      "path": "public/assets/certificates/startup-101-panitia-2025-page-1.webp",
+      "bytes": 178364,
+      "sha256": "b5296dc25baed4a197b4036920e4f1763b0d66c047342249f9380a2e80e56e51"
+    },
+    {
+      "path": "public/assets/certificates/startup-101-panitia-2025-preview.webp",
+      "bytes": 97060,
+      "sha256": "47960d5aa90545924c3801ff857af80a4d0fa87846aaf1aefa2086f965bc8966"
+    },
+    {
+      "path": "public/assets/certificates/startup-101-panitia-2025.pdf",
+      "bytes": 215294,
+      "sha256": "9f11dd01c8e4060ef1a6145d4dabcc9dbd245007a806264ed8cc1685b661bf98"
+    },
+    {
+      "path": "public/assets/certificates/technocorner-transporter-2025-page-1.webp",
+      "bytes": 162632,
+      "sha256": "597094e0c16e640e0ded9dba4740cf925c361bc11bd3803df25797e624ea60ea"
+    },
+    {
+      "path": "public/assets/certificates/technocorner-transporter-2025-preview.webp",
+      "bytes": 84440,
+      "sha256": "f9691cfeb096c5c8cbde5185d9bf2df07e44f5ba5705583c3843016cd3ba7c73"
+    },
+    {
+      "path": "public/assets/certificates/technocorner-transporter-2025.pdf",
+      "bytes": 1723962,
+      "sha256": "71f8736041a159e255630c8e97793d5f4bf67651d3948d865849baeb7269a03e"
+    },
+    {
+      "path": "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+      "bytes": 184818,
+      "sha256": "6556158a5cad73ff4d47484168d3765a4ad3e5eff0ca63c5a2f3338477ddb5d3"
+    },
+    {
+      "path": "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+      "bytes": 122624,
+      "sha256": "54b4c125d52be8efb29c8e69eade966ed11742253f66aa1a21cd8ae3f4dffbe8"
+    },
+    {
+      "path": "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+      "bytes": 404486,
+      "sha256": "1af6ed25e5c0cda3abd5f6f8dd90b77e9d6b78b0e6162ca7acdd4f0d41d643d6"
+    },
+    {
+      "path": "public/assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+      "bytes": 140528,
+      "sha256": "03d06b78a6e3704e93d65cd65c4b8296b1c39d51fb67dbb39872ab6c0c1549df"
+    },
+    {
+      "path": "public/assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+      "bytes": 253496,
+      "sha256": "56c3f89495eeb6b69b0fa64569ea568bcb9c0192ce44e1e9a479e5a70bc3a44e"
+    },
+    {
+      "path": "public/assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+      "bytes": 580724,
+      "sha256": "c90bec7abdf5fc7f3f87f79cded48d46dbc596569e0968b94edbf6179a4fcb51"
+    },
+    {
+      "path": "public/assets/competitions/technocorner-transporter-2025-1-arena.webp",
+      "bytes": 118224,
+      "sha256": "d34ac08afc21584c11d350b9998a942349f0f8758b4b4e4c5e7ea04c1322951e"
+    },
+    {
+      "path": "public/assets/competitions/technocorner-transporter-2025-2-team.webp",
+      "bytes": 117698,
+      "sha256": "d882e4de31a29b4dce8dfa1d1e5132d35cddc86be1f163040de0ee1d32cbdd13"
+    },
+    {
+      "path": "public/assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+      "bytes": 218206,
+      "sha256": "9af09354cbf846162f1b55da2965308f759aa9c982166469c5ead11b0655816f"
+    },
+    {
+      "path": "public/assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
+      "bytes": 106215,
+      "sha256": "6de6b2b9c53c01a59183b34b5c01a0bd669d09199c679ce2ab9e8d7fd233330f"
+    },
+    {
+      "path": "public/assets/documents/cv-muhammad-fajar-sodik-id.pdf",
+      "bytes": 6484,
+      "sha256": "55dcc8b2b7d258dfad9a9bd544d511b97bb2a23e47e0cca01d9bbfba0adedb9b"
+    },
+    {
+      "path": "public/assets/documents/cv-muhammad-fajar-sodik.pdf",
+      "bytes": 114160,
+      "sha256": "91ea5c19fa1e650fcdf16e5cb28438811f39afd1336bf6e9213302921773b6c6"
+    },
+    {
+      "path": "public/assets/education/kemala bhayangkari.png",
+      "bytes": 103754,
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec"
+    },
+    {
+      "path": "public/assets/education/kemala-bhayangkari.png",
+      "bytes": 103754,
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec"
+    },
+    {
+      "path": "public/assets/education/smkn 5 jakarta.png",
+      "bytes": 214990,
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5"
+    },
+    {
+      "path": "public/assets/education/smkn-5-jakarta.png",
+      "bytes": 214990,
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5"
+    },
+    {
+      "path": "public/assets/education/upnvj.png",
+      "bytes": 308950,
+      "sha256": "4a685a74426f65966dc4655ebac438351dd719a516ef46d23a6e8ed1e20ba133"
+    },
+    {
+      "path": "public/assets/experience/aston-ojt-credential.webp",
+      "bytes": 52666,
+      "sha256": "1ca4fa782fd116a1ef212acf43398da763dd81ec1435a333d813c1f4fedfb186"
+    },
+    {
+      "path": "public/assets/experience/aston-ojt-photo.webp",
+      "bytes": 97136,
+      "sha256": "9e7ee9393e3ba2626eb4a1181172944a4e50bdd8b1268253ef98471a286624c9"
+    },
+    {
+      "path": "public/assets/experience/hari-listrik-webinar.webp",
+      "bytes": 257810,
+      "sha256": "8a2c5f916e308a6191142f80c7c29147f85253e964fd4793dcf084d376a63688"
+    },
+    {
+      "path": "public/assets/experience/intelligent-control-research.png",
+      "bytes": 42183,
+      "sha256": "7882a031d3bb34ba87d4379423a072b5c74b645928af9887448fe983da19fc76"
+    },
+    {
+      "path": "public/assets/experience/ksm-iot.webp",
+      "bytes": 243920,
+      "sha256": "8a4068e5cbfbbf26a75af3ffa4718dd68b0245ca2cd8ee279d360ab15c8105d5"
+    },
+    {
+      "path": "public/assets/experience/ksm-mekatronika.webp",
+      "bytes": 73990,
+      "sha256": "3071c88cac4627bf6e3bab7aef780efb3698ef63cc3285a510c06e29e4be4928"
+    },
+    {
+      "path": "public/assets/experience/synergy-fest.webp",
+      "bytes": 150644,
+      "sha256": "e313cbf001ece3607b368318f67185686cd1500a7c735b72c2eb78ff6862f5ed"
+    },
+    {
+      "path": "public/assets/lanyard/card-back.svg",
+      "bytes": 1088,
+      "sha256": "107744a19cc003be720942af0e547da6ae0274abddb9da3afba9b061e9142ff4"
+    },
+    {
+      "path": "public/assets/lanyard/strap-weave.svg",
+      "bytes": 699,
+      "sha256": "c1eb05920a91192545444bd5c7aa8ee72fdfd8ee6b26aaa6ecf7a83723376cf2"
+    },
+    {
+      "path": "public/assets/placeholders/certificate-preview.svg",
+      "bytes": 897,
+      "sha256": "040b24f8f44e588109e42f3485dfaf00480c45af643790c80478ed39c9899852"
+    },
+    {
+      "path": "public/assets/placeholders/experience-aston-ojt.svg",
+      "bytes": 897,
+      "sha256": "31ef54cebe7db913aea12d151eaebaa428b4236c8a468223989176109570445d"
+    },
+    {
+      "path": "public/assets/placeholders/experience-electrical-competition.svg",
+      "bytes": 803,
+      "sha256": "d6ed2bddaab1201856adb1c026a0a3089d32de143de0c62368f4d14c575d94dc"
+    },
+    {
+      "path": "public/assets/placeholders/experience-electrician-gathering.svg",
+      "bytes": 888,
+      "sha256": "48ba3129c8742620b6f286080e1570407f0d3a3f4c50412fe4237b6aa93c3161"
+    },
+    {
+      "path": "public/assets/placeholders/experience-hari-listrik-webinar.svg",
+      "bytes": 829,
+      "sha256": "72f24df47ade3afe64dda49514e822027754f1a9bee38a8e5dba86f6c7e43f17"
+    },
+    {
+      "path": "public/assets/placeholders/experience-ksm-iot.svg",
+      "bytes": 1165,
+      "sha256": "09c67b35ec739f14904db5f6f27216f334604f20baa4081662015c9f1a1053cb"
+    },
+    {
+      "path": "public/assets/placeholders/experience-ksm-mekatronika.svg",
+      "bytes": 989,
+      "sha256": "e939b1116ef7f9cd0b38b13a77df1c9257463fa51c5d6fcad460de69ce8f6752"
+    },
+    {
+      "path": "public/assets/placeholders/experience-seminar-mosfet.svg",
+      "bytes": 1015,
+      "sha256": "65397f4646a512009df53b41dff54cef164a1d7abdf8491079b4a9f1d324aa1f"
+    },
+    {
+      "path": "public/assets/placeholders/experience-startup-101.svg",
+      "bytes": 998,
+      "sha256": "e69c00544a2cf612964533c253a9a6ba211ebbd5665704942f17e7fde9008d79"
+    },
+    {
+      "path": "public/assets/placeholders/experience-synergy-fest.svg",
+      "bytes": 875,
+      "sha256": "abf51e6bbaa4880488ae393dd4552c08eea29c6e5cd81b15ed87a6ac0e836dc2"
+    },
+    {
+      "path": "public/assets/placeholders/gggggg.jpg",
+      "bytes": 1307929,
+      "sha256": "a5fd8ad2263a55f1bc3f1534bc022078e8b3bd57989895974de412590815c781"
+    },
+    {
+      "path": "public/assets/placeholders/project-desktop-pos.svg",
+      "bytes": 998,
+      "sha256": "9a2f1012dbfbcbda71348a63afd6b5d5004e6fb02be1026d028e8f831d361fd5"
+    },
+    {
+      "path": "public/assets/placeholders/skill-circuit.svg",
+      "bytes": 1165,
+      "sha256": "dc7136b525f5d525772f20c0aa3b3693ae15648d36f533ae29cdf7ab7ce53bc1"
+    },
+    {
+      "path": "public/assets/placeholders/skill-control.svg",
+      "bytes": 803,
+      "sha256": "391fbbe88c10acdf9089143c72291b0e0100980d87f865e6e3a45281d2b529f6"
+    },
+    {
+      "path": "public/assets/placeholders/skill-diagrams.svg",
+      "bytes": 1015,
+      "sha256": "2b895cdadbed764594d923b6af8dea5004b4de1a469781551bb2ab5eda694fce"
+    },
+    {
+      "path": "public/assets/placeholders/skill-electrical.svg",
+      "bytes": 989,
+      "sha256": "fc0942c5753c3f07fca91e8959e3538a5c2c325f76a3181c89e4ce0dc9b2ca97"
+    },
+    {
+      "path": "public/assets/placeholders/skill-embedded.svg",
+      "bytes": 1165,
+      "sha256": "f023ed6ac9073edce7b222f48d98acea881fdabb1827a8a2951b70e2561ab392"
+    },
+    {
+      "path": "public/assets/placeholders/skill-installation.svg",
+      "bytes": 998,
+      "sha256": "cebe6bb61f70f86206f4b1759c687979dbdc038fc3ffeffba7dafd9ef477a866"
+    },
+    {
+      "path": "public/assets/placeholders/skill-learning.svg",
+      "bytes": 2515,
+      "sha256": "6c1c8d42485a04e938dbfb6a2a0cd22c6c54be26d83b45ded8624197c5f91193"
+    },
+    {
+      "path": "public/assets/placeholders/skill-media.svg",
+      "bytes": 875,
+      "sha256": "30a064513196e182acc741527aae0967ada985f1ad48072652900861d6c94589"
+    },
+    {
+      "path": "public/assets/placeholders/skill-pcb.svg",
+      "bytes": 1015,
+      "sha256": "26e84e3210492bc32e665ccde972a73c346f52362328338d4ee999fa3e880913"
+    },
+    {
+      "path": "public/assets/placeholders/skill-python.svg",
+      "bytes": 998,
+      "sha256": "d23038cce24e3635ebf9d425e53768c35b0263533e8126108a6f1cc2189e9b1a"
+    },
+    {
+      "path": "public/assets/profile/muhammad-fajar-sodik.webp",
+      "bytes": 116312,
+      "sha256": "7f02f1dce947a8d79a2f19d9839a8eda07237180d536ec4e1258b6aff609caa5"
+    },
+    {
+      "path": "public/assets/projects/aquasync-ph-stabilizer.webp",
+      "bytes": 127668,
+      "sha256": "3af04ad12eb95b13cad1774c8643e9f6b7e96dbb1fd543f853fed0c7c196114a"
+    },
+    {
+      "path": "public/assets/projects/fuzzy-fire-suppression.webp",
+      "bytes": 40134,
+      "sha256": "957603ae9bd6f8d0c1745a7854b1b3431b02e7d1802d2a6059a3e8ad2c6da6a7"
+    },
+    {
+      "path": "public/assets/projects/lora-sentinel.webp",
+      "bytes": 138336,
+      "sha256": "be835f9c53cf7f1611f1a10433daf83278f2b7c5d2d87364bcf37ea1f4b6d4d9"
+    },
+    {
+      "path": "public/assets/projects/plc-multi-elevator.webp",
+      "bytes": 308048,
+      "sha256": "33a784f9a18a4c7165a78a5bd27e8e5663626b4c55b86cdaf282757154831b31"
+    },
+    {
+      "path": "public/assets/projects/smart-trash-bin.webp",
+      "bytes": 21590,
+      "sha256": "cbe0d26523fe07a91bf7a0ab173aefe784501d5803df635f1dc3e1739ff55ea2"
+    },
+    {
+      "path": "public/assets/skills/group-automation-instrumentation.webp",
+      "bytes": 148434,
+      "sha256": "15b95f72f107040af16323ab6ed7f784a50e229def61bd25c39b2aac5455eb71"
+    },
+    {
+      "path": "public/assets/skills/group-electrical-control.webp",
+      "bytes": 113066,
+      "sha256": "b1c06bb0decba81c82137637b37aa659b3d281fedaa7af38daf743813ce09a40"
+    },
+    {
+      "path": "public/assets/skills/group-embedded-electronics.webp",
+      "bytes": 112936,
+      "sha256": "f87f092089138c0c0615493714244b663bd0aa07f84e26ceff7aa7ac148d3f06"
+    },
+    {
+      "path": "public/assets/skills/group-programming-data.webp",
+      "bytes": 45494,
+      "sha256": "56cbba31afc8f4fab3750bb6012bd81bd8ec27d698a32dccd73a00bf13416fae"
+    },
+    {
+      "path": "public/assets/software/altium.svg",
+      "bytes": 402,
+      "sha256": "b895fa5134049582560500ae209db288a7690b7ac1bc752c515e7c9a1fc11caa"
+    },
+    {
+      "path": "public/assets/software/arduino-ide.svg",
+      "bytes": 401,
+      "sha256": "ef3e9e26c7c1a31d471a0b43142809ab643fd6c168e182a2d136ae52e3a02ab5"
+    },
+    {
+      "path": "public/assets/software/brands/altium.svg",
+      "bytes": 2477,
+      "sha256": "6339e6beb3cfd78e2901e8b43878a6549c57ba7058409c5fe2ed79207e4b444a"
+    },
+    {
+      "path": "public/assets/software/brands/arduino-ide.svg",
+      "bytes": 1304,
+      "sha256": "2de41370c533e70d338c79452b59e18b49db7a0d6b4d96319ab9bfe3904b15d5"
+    },
+    {
+      "path": "public/assets/software/brands/fusion.svg",
+      "bytes": 1360,
+      "sha256": "2f443919ed818c7d6ba471a6019603d6f49ac84dda3a5aca36737e21727f0206"
+    },
+    {
+      "path": "public/assets/software/brands/matlab.svg",
+      "bytes": 1878,
+      "sha256": "03f162fa2d349019b1fad920206b27246e5f5b48e6f7c15fb890fc3e8d3c82e0"
+    },
+    {
+      "path": "public/assets/software/brands/proteus.png",
+      "bytes": 188604,
+      "sha256": "3f30e7736c062bd913fffc9b0e67a9b5ce162e459fc0d52de55aba0e4b56724b"
+    },
+    {
+      "path": "public/assets/software/brands/stm32cube.svg",
+      "bytes": 4015,
+      "sha256": "4478977425494d41ed77625d575988104b688f2b9578699196754e559aab984a"
+    },
+    {
+      "path": "public/assets/software/brands/tia-portal.svg",
+      "bytes": 1427,
+      "sha256": "1693ea2d895352fc1dece78971eb7345424b622cea00bb99f3da551e23ec5a09"
+    },
+    {
+      "path": "public/assets/software/fusion.svg",
+      "bytes": 401,
+      "sha256": "7ff0d3e5897559738d8fbdd5bd3c7d58ed094f785427ebba1e721dbf89abd8b1"
+    },
+    {
+      "path": "public/assets/software/matlab.svg",
+      "bytes": 401,
+      "sha256": "14b2db5d06d47a86efe1c74854ba74c7a6f7dbc55e47a573b3d522e021cfb8dd"
+    },
+    {
+      "path": "public/assets/software/proteus.svg",
+      "bytes": 401,
+      "sha256": "632329f7f228758c4d0ef885869e348d6ef8b238d690bf43d38f3e9f9bd51eea"
+    },
+    {
+      "path": "public/assets/software/stm32cube.svg",
+      "bytes": 402,
+      "sha256": "a2dd692b4c824fc3d85b62d17f7d527189e7f46b6ad66f763d5e5ace641992b4"
+    },
+    {
+      "path": "public/assets/software/tia-portal.svg",
+      "bytes": 403,
+      "sha256": "20ea4f1d6ce1c5921b4285c8fe680f9b64abfc48dc77047f441d84ee669d6a1e"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 249,
+      "sha256": "27751f0d82c76af5a33e9acacc4e312417cd78016e83c9f9c4c5d1d658b4bdb3"
+    },
+    {
+      "path": "scripts/content-validation.mjs",
+      "bytes": 7960,
+      "sha256": "d728f523951f63e2e8e59c12b05b0cc3702a77d40d829160c097d1a04beb61a3"
+    },
+    {
+      "path": "scripts/v3-content-validation.mjs",
+      "bytes": 23038,
+      "sha256": "b189f9e3f2f470c1f111fb613b05f437cb2463973450094ffbca40ee76f7675f"
+    },
+    {
+      "path": "scripts/validate-content.mjs",
+      "bytes": 4724,
+      "sha256": "1e3c7a8ff12d7cdc59454fe3284015c2b9da67b75de15ca98ec24424f0caba62"
+    },
+    {
+      "path": "scripts/validate-v3-content.mjs",
+      "bytes": 459,
+      "sha256": "a6b10008b97b32f4c2118e875bac80f1d3fc1ce9df9e7f9f49718390404f5988"
+    },
+    {
+      "path": "src/components/AboutEffects.jsx",
+      "bytes": 4740,
+      "sha256": "0f8d65b3b82500c3b30cb3c620c787e9803e35b438ba543695b21999a5b83a58"
+    },
+    {
+      "path": "src/components/AboutLanyard.jsx",
+      "bytes": 6340,
+      "sha256": "74d1ee082dbd1b0fabcbc392e8897e675c5bd39739c83619a4a244749211e08f"
+    },
+    {
+      "path": "src/components/CompetitionSection.astro",
+      "bytes": 8343,
+      "sha256": "0885424e166205b67b1c5a2580c44d4727c0114b1646c2981eb2bc364f89e49b"
+    },
+    {
+      "path": "src/components/CredentialGlareEnhancement.jsx",
+      "bytes": 1996,
+      "sha256": "c3f10e5fa89eae9c980dd0dff2600165566d4e376980bd49ec9c8dbc998a1d50"
+    },
+    {
+      "path": "src/components/HomePageV3.astro",
+      "bytes": 53191,
+      "sha256": "2f64822eb4362e0ccc0fc1ec8a6227bb61240b5671aa410fa0079e27f1634c68"
+    },
+    {
+      "path": "src/components/ProjectCard.astro",
+      "bytes": 1888,
+      "sha256": "81ff373c39f3fede2f5209397eda69ed448aa267bb21433763bc723e8c4f497b"
+    },
+    {
+      "path": "src/components/ProjectDetail.astro",
+      "bytes": 2375,
+      "sha256": "3f7b665fa5ae82c4277ee70386fd3973ebbdf25fa71e7d5da3f38e50e4be73f5"
+    },
+    {
+      "path": "src/components/RecordCard.astro",
+      "bytes": 888,
+      "sha256": "da21f972975e7b663bdaf99b9844537dcdacbd5eccfd9318c56d9c155a4a7b63"
+    },
+    {
+      "path": "src/components/V8EntryEnhancement.jsx",
+      "bytes": 4609,
+      "sha256": "3a18ab511f02b5973897d2c04a8c3f0fd61fc78b14f458ddfc5b17fe4613ea9c"
+    },
+    {
+      "path": "src/components/lanyard/LICENSE.md",
+      "bytes": 2104,
+      "sha256": "1099235cff6bc7dfda32e9af13aa6d15a889b998929c63b8082d7750dc6ecaba"
+    },
+    {
+      "path": "src/components/lanyard/Lanyard.css",
+      "bytes": 585,
+      "sha256": "4c8e96e8db9def75d36c45a3a841d229bc47167b33f1913b63af8a0763337579"
+    },
+    {
+      "path": "src/components/lanyard/Lanyard.jsx",
+      "bytes": 55171,
+      "sha256": "e7958e689050db26a2b8795de920b60c3b65466cebed8ffd73b959e040297f09"
+    },
+    {
+      "path": "src/components/react-bits/GlareHover.css",
+      "bytes": 1045,
+      "sha256": "556debf36792dd1a774b27f96c120494b7d2a1ed19c188f2b30faf5df31f2b35"
+    },
+    {
+      "path": "src/components/react-bits/GlareHover.jsx",
+      "bytes": 13720,
+      "sha256": "2bef976c1276b23824a48ece6616929f3d91cd28b6c7fb37e74910b687f7e19d"
+    },
+    {
+      "path": "src/components/react-bits/LICENSE.md",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    },
+    {
+      "path": "src/components/react-bits/PROVENANCE.md",
+      "bytes": 2761,
+      "sha256": "5bae84ce08f657061bb8c53eae1b2e7cdb07ade7878282e3767e09fc159a8376"
+    },
+    {
+      "path": "src/components/react-bits/v8/AnimatedContent.jsx",
+      "bytes": 7852,
+      "sha256": "9b6bf8b30de3eb31bdef746934581fb4b9a9a41d1ef8b0abd710f8be2435bdf1"
+    },
+    {
+      "path": "src/components/react-bits/v8/DotGrid.css",
+      "bytes": 197,
+      "sha256": "41da475e62d101909c5f958569214c38cf20441223059d07a3e56b4e9a176a51"
+    },
+    {
+      "path": "src/components/react-bits/v8/DotGrid.jsx",
+      "bytes": 25011,
+      "sha256": "12a94f02798054e5a5667049672802c371c5b8ac7f7dda62dd016c7e7ddb2370"
+    },
+    {
+      "path": "src/components/react-bits/v8/FadeContent.jsx",
+      "bytes": 14116,
+      "sha256": "178861f1f00e6df4f479476794215e8a9452fd20c64daf4e828ded16b79f56e4"
+    },
+    {
+      "path": "src/components/react-bits/v8/LICENSE.md",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    },
+    {
+      "path": "src/components/react-bits/v8/PROVENANCE.md",
+      "bytes": 11798,
+      "sha256": "8e0199964a8de25975d1d23e3d2fa0a3384a2497fe554ea83afdb4a64785bbde"
+    },
+    {
+      "path": "src/components/react-bits/v8/SwarmCursor.css",
+      "bytes": 304,
+      "sha256": "8f067be244f772c9f0bb329a9204a1ea48a9db903c218d487386d8f276b89613"
+    },
+    {
+      "path": "src/components/react-bits/v8/SwarmCursor.jsx",
+      "bytes": 35775,
+      "sha256": "0183269ce35fe8ba28e969dc306a9574e726a7ac5cab37bc23f9c2d1f60a579f"
+    },
+    {
+      "path": "src/content.config.ts",
+      "bytes": 11171,
+      "sha256": "814ec1fc25432551cab453c343fd7ea191ea11a52599dc748648e0870f756ab1"
+    },
+    {
+      "path": "src/content/competitions/astra-honda-sdgs-future-leaders-2026.json",
+      "bytes": 2080,
+      "sha256": "cc0e74ba11b4244586206c43bf105da123e1795003f46876cd3cb710e92d518a"
+    },
+    {
+      "path": "src/content/competitions/example-automation.json",
+      "bytes": 1257,
+      "sha256": "77d2fa7da221dbb93210efd1e4366efd9e5642dbe3b37bf52971934a19a8c8c1"
+    },
+    {
+      "path": "src/content/competitions/example-control.json",
+      "bytes": 1390,
+      "sha256": "1e0c225a2f7335e9b3354bb5af78cbd536d6a61943960bb826eb7588ea320bde"
+    },
+    {
+      "path": "src/content/competitions/example-iot.json",
+      "bytes": 1243,
+      "sha256": "fc8bb2cf33ec3964b7cebc6bb74f2e6e4aa6312928a3a00df0f2f0f81f05afda"
+    },
+    {
+      "path": "src/content/competitions/example-robotics.json",
+      "bytes": 1350,
+      "sha256": "060916a1eac9a7483694a80ae150546494d4d5d0b6e8311714bbc493f0293d3a"
+    },
+    {
+      "path": "src/content/competitions/fnc-robot-transporter-2026.json",
+      "bytes": 2142,
+      "sha256": "74280691f6267d971c2527a56f85bebe00c7dd685382f3d4ea19eb696b2e9ce2"
+    },
+    {
+      "path": "src/content/competitions/technocorner-transporter-2025.json",
+      "bytes": 2111,
+      "sha256": "8612cbc1ebd829a4bf7c947cb60d43524609d7309495968b1d0382ed40391df2"
+    },
+    {
+      "path": "src/content/credential-samples/sample-layout-1.json",
+      "bytes": 337,
+      "sha256": "178774e70ab7a36286273feedae275f4787cb1e19cd1adac8f348bef7c1ff3cb"
+    },
+    {
+      "path": "src/content/credential-samples/sample-layout-2.json",
+      "bytes": 337,
+      "sha256": "891d71e0aab61e9f6baf775a505e694bff51163b217b897a45d35fbd1de4b7c8"
+    },
+    {
+      "path": "src/content/credentials/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "src/content/credentials/aston-ojt.json",
+      "bytes": 1217,
+      "sha256": "c061a5f4ef327f997eef8be999d52785e83cddd9b9b1ccf410bae1a17204067a"
+    },
+    {
+      "path": "src/content/credentials/astra-honda-sdgs-future-leaders-2026.json",
+      "bytes": 1003,
+      "sha256": "94b5bce0897c31198885f5c3901f108e15118d8e23059ab0a98fb6d4bbe34448"
+    },
+    {
+      "path": "src/content/credentials/autocad-electrical-2025.json",
+      "bytes": 1231,
+      "sha256": "e5c2429dd9dd7b78a65c82782e52a852410c6f40fec30aa57c361628e8d290a2"
+    },
+    {
+      "path": "src/content/credentials/autocad-industrial-2026.json",
+      "bytes": 1478,
+      "sha256": "357daba159d185d629280eadbe1d6b2622824d74e91444a174138ce4fe4e7fb8"
+    },
+    {
+      "path": "src/content/credentials/data-analytics.json",
+      "bytes": 869,
+      "sha256": "cc5df2d0e68f92e1444d20434b01c8d136a0846f5f1a80a5f437a17a5976188a"
+    },
+    {
+      "path": "src/content/credentials/electrical-training-2023.json",
+      "bytes": 1754,
+      "sha256": "a5b612191f2d1fe547077082efc2bff5f8ffddcf3b3fdbbc72d130e30db4dfaf"
+    },
+    {
+      "path": "src/content/credentials/fnc-robot-transporter-2026.json",
+      "bytes": 1145,
+      "sha256": "e19461f760ba6e37e2a6ee9a9fcfcb547149eb1db79d5be2d1abff112596f38f"
+    },
+    {
+      "path": "src/content/credentials/ic3-digital-literacy.json",
+      "bytes": 927,
+      "sha256": "236a0e7a4dcc9c60f2421fc75c03a260cbfc09555ec6dd69ec2f6d323244cb3a"
+    },
+    {
+      "path": "src/content/credentials/lsk-kebtke.json",
+      "bytes": 1182,
+      "sha256": "df283346b96649ab8a13c25166e0e29c000dcbee213dcdd24ca3f2bf0d73a321"
+    },
+    {
+      "path": "src/content/credentials/pijar-olimpiade-siswa-cerdas-2022.json",
+      "bytes": 1130,
+      "sha256": "8053e54810b71a84184150bdd3484d4a6c3e3fe85f3dd071c60a59661934d4db"
+    },
+    {
+      "path": "src/content/credentials/plc-maintenance.json",
+      "bytes": 1471,
+      "sha256": "1c1ecf519a758ad826bc6aa80066755f0a0ef99caf221a8450ea85e0247661d2"
+    },
+    {
+      "path": "src/content/credentials/samsung-code-kickstart-2026.json",
+      "bytes": 1458,
+      "sha256": "92a0a8f0d72c368403f24d691cda90dedaa154a7efa63a3d1c12002a625c9a10"
+    },
+    {
+      "path": "src/content/credentials/startup-101-panitia-2025.json",
+      "bytes": 903,
+      "sha256": "43236752860507a8529d41e98f1bffedf89b3ad45bd0feaeea047bd6ec9da69b"
+    },
+    {
+      "path": "src/content/credentials/technocorner-transporter-2025.json",
+      "bytes": 997,
+      "sha256": "40f828cbfd0d57cbdfeddf4a795ba020b06e5fead3595f05dd7aef076aef4243"
+    },
+    {
+      "path": "src/content/education/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "src/content/education/electrical-training-2023.json",
+      "bytes": 559,
+      "sha256": "105fc71945689244531131806bb85e7f253cb610775488a58e34f378323eeba7"
+    },
+    {
+      "path": "src/content/education/kemala-bhayangkari.json",
+      "bytes": 525,
+      "sha256": "8596ebfd98da6c62f7bd8d08d9eda75d8148b0d64304f24274815fb3ec70fadc"
+    },
+    {
+      "path": "src/content/education/smkn-5-jakarta.json",
+      "bytes": 479,
+      "sha256": "04decb002dd4d26118d974e85a941279589f5ac09c3c28992719599e16c6a557"
+    },
+    {
+      "path": "src/content/education/upnvj.json",
+      "bytes": 466,
+      "sha256": "62fc64dfae59b574aaab34003b40738831ec855b8d0fd80834670af3278d37f7"
+    },
+    {
+      "path": "src/content/experience/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "src/content/experience/aston-ojt.json",
+      "bytes": 2013,
+      "sha256": "2346d400e7cc7fe61ecf5943781ae099e0cd874cb278ed75eb98fe4a76845cdb"
+    },
+    {
+      "path": "src/content/experience/electrical-competition.json",
+      "bytes": 1330,
+      "sha256": "4acc7fc6b9a4de56dc5ac42a46627f2556a9178a08e7d4bf7e3d143335baa28d"
+    },
+    {
+      "path": "src/content/experience/electrician-gathering.json",
+      "bytes": 1217,
+      "sha256": "e0f0300315f4e83f837a711728e025ffdb7d820d7017d94651a165136dfb79d1"
+    },
+    {
+      "path": "src/content/experience/hari-listrik-webinar.json",
+      "bytes": 1230,
+      "sha256": "239c4642e48cf3b1cd96de4ae889dab85729aca739314badcb3ca025c41bbeeb"
+    },
+    {
+      "path": "src/content/experience/intelligent-control-research.json",
+      "bytes": 1015,
+      "sha256": "1bdf3aa7346c32ae65a995ffb6cf70e2d00c56a86245624ddc3c7a8791151926"
+    },
+    {
+      "path": "src/content/experience/ksm-iot.json",
+      "bytes": 1565,
+      "sha256": "724f5830063f862ff900a4be3c63bf5ce39953549eaad3ee929b1b477bc6f098"
+    },
+    {
+      "path": "src/content/experience/ksm-mekatronika.json",
+      "bytes": 1556,
+      "sha256": "d9f6a1437b99f3601d1bf9c17cf9ba79c9a359939e1801e2bc752fd0eed47fcc"
+    },
+    {
+      "path": "src/content/experience/seminar-mosfet.json",
+      "bytes": 1076,
+      "sha256": "6cc6f1b830a90e007595fe782270b60f63b6abfb0f4241f982cb53c585443444"
+    },
+    {
+      "path": "src/content/experience/startup-101.json",
+      "bytes": 1055,
+      "sha256": "41c1fe135cfe340c84e8abfce2a5447eadb298624b73924c3caf5978d2b9e1b8"
+    },
+    {
+      "path": "src/content/experience/synergy-fest.json",
+      "bytes": 1247,
+      "sha256": "7a13b2a73d4d4af3123a4785707d90c5f636634c3d1b8a455fa225fa8245940a"
+    },
+    {
+      "path": "src/content/projects/aquasync-ph-stabilizer.md",
+      "bytes": 2186,
+      "sha256": "b460d0c1179b39717ec4632a7138202aca8ed5faef4ff07f774828c1d6805116"
+    },
+    {
+      "path": "src/content/projects/fuzzy-fire-suppression.md",
+      "bytes": 2322,
+      "sha256": "0fb5d9f0d8d5691fac4a31712e0cf4b52f716b2c68faf1ff58c5c434a6e5f0a0"
+    },
+    {
+      "path": "src/content/projects/kafe-kekinian-pos.md",
+      "bytes": 1720,
+      "sha256": "7039906b767395b8a0f2555aa8c57e3b33e126adcceef73eae012d865ab7b8bb"
+    },
+    {
+      "path": "src/content/projects/lora-sentinel.md",
+      "bytes": 2076,
+      "sha256": "7b2188f6ab7db056d7e8fcc618d406ee3f878420b3dd408491d72d8717287131"
+    },
+    {
+      "path": "src/content/projects/plc-multi-elevator.md",
+      "bytes": 2651,
+      "sha256": "faf055e3e5e8dc0d723d2c5b2a782a72f2f02db402e0d1a26ff5305c2c7c5430"
+    },
+    {
+      "path": "src/content/projects/smart-trash-bin.md",
+      "bytes": 2269,
+      "sha256": "9c21f15fd2ba566e6d3ef86b063901ed1465331c94fa631c187b16a2de76354c"
+    },
+    {
+      "path": "src/content/sections/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "src/content/sections/about.md",
+      "bytes": 696,
+      "sha256": "0156785ae43595cf9ebd2848665e196e081c389a6a0ed199615193c04149b8b8"
+    },
+    {
+      "path": "src/content/site/contact.json",
+      "bytes": 245,
+      "sha256": "061ac29a7d75e391e42f2f407475914364673f64d13d8ad83082a87ba4d3bfbb"
+    },
+    {
+      "path": "src/content/site/profile.json",
+      "bytes": 2491,
+      "sha256": "7645ed8613d41bba72f3feca3a14c008f66c3626b4ad6f1c858288839c2a9d75"
+    },
+    {
+      "path": "src/content/site/settings.json",
+      "bytes": 108,
+      "sha256": "93b5cf13f7d5280330d5638a01e59123274df7e61c548288f808c50fa29294db"
+    },
+    {
+      "path": "src/content/skill-groups/automation-instrumentation.json",
+      "bytes": 1104,
+      "sha256": "475a680c00a12ef1eb48cfff9ea98045cbfe30fc53a07306788fc6733097e4ef"
+    },
+    {
+      "path": "src/content/skill-groups/electrical-control.json",
+      "bytes": 1559,
+      "sha256": "b1cf660aa83b849366db4b2ff0a653041af496f39d9642aa87eefa59d3cef6ae"
+    },
+    {
+      "path": "src/content/skill-groups/embedded-electronics.json",
+      "bytes": 1677,
+      "sha256": "07d46698993e27a9d673f9cb049315825cd6edc8e64006813d2f1ac3b84d196b"
+    },
+    {
+      "path": "src/content/skill-groups/media-documentation.json",
+      "bytes": 953,
+      "sha256": "63cbd7078a0461614da92f66927cc648ee76f5bbef8b7ef03fee4d29dfe43db5"
+    },
+    {
+      "path": "src/content/skill-groups/programming-data.json",
+      "bytes": 1297,
+      "sha256": "0432d15484bc8757785582cbefc615ae4a24f320dec89ef1a3789bf8319f0a0f"
+    },
+    {
+      "path": "src/content/skills/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "src/content/skills/altium-pcb-design.json",
+      "bytes": 825,
+      "sha256": "aa2ddecea98fd8f168ff240cc9e08e0b14458e80c53373c6249a43701e37596a"
+    },
+    {
+      "path": "src/content/skills/circuit-analysis.json",
+      "bytes": 833,
+      "sha256": "dd1a9307800ba3edfa69685d3196f3cf3e7218e2ccc59c7f565c49b1da77f3b6"
+    },
+    {
+      "path": "src/content/skills/control-systems.json",
+      "bytes": 933,
+      "sha256": "32e14eace79e823a8428bcc8cf2022032650cd9b6a5cf87adf1818e33ffce568"
+    },
+    {
+      "path": "src/content/skills/cpp.json",
+      "bytes": 934,
+      "sha256": "4a98eedb72b864be08f48d761e38bd220b2598643f36716f757a71d21097972f"
+    },
+    {
+      "path": "src/content/skills/editing.json",
+      "bytes": 917,
+      "sha256": "ffc0cc62165bb94ee27723333c16d3f45c4b98954c1455f5d83f42e066bee37b"
+    },
+    {
+      "path": "src/content/skills/electrical-diagrams.json",
+      "bytes": 847,
+      "sha256": "a198b1b15f86cbab94e8dcf400d328ee671e0cff7b1d7276aec85851d59d607e"
+    },
+    {
+      "path": "src/content/skills/electrical-engineering.json",
+      "bytes": 881,
+      "sha256": "3cc89979ef670ea24bf82f5e6e23eca6c03e69bfea613b6f7b068ea94e9a85d9"
+    },
+    {
+      "path": "src/content/skills/electrical-installations.json",
+      "bytes": 839,
+      "sha256": "945348a739ed1cca4594c85a74a4b419a2a4fdd20005ae86b1dac9cb51e913a7"
+    },
+    {
+      "path": "src/content/skills/electrical-maintenance.json",
+      "bytes": 883,
+      "sha256": "d8196cc07bda64d3f4ddad925fc3d7ca4a584ea589568c4c6f2004e2a1491dc7"
+    },
+    {
+      "path": "src/content/skills/embedded-learning.json",
+      "bytes": 1078,
+      "sha256": "153aa8c9e8fb7588718ebce06056581522a56c4d3679a31d3cee888ccd92d638"
+    },
+    {
+      "path": "src/content/skills/machine-learning-learning.json",
+      "bytes": 976,
+      "sha256": "6a3383e14910ea81d7171910a65d3a20d478d21892ec5c6110e934ea8ad88b8f"
+    },
+    {
+      "path": "src/content/skills/plc.json",
+      "bytes": 932,
+      "sha256": "55ab9b8733d342b83beafd14c211d734684e72f022c98338e5d78d6e28d7be99"
+    },
+    {
+      "path": "src/content/skills/proteus-pcb-learning.json",
+      "bytes": 832,
+      "sha256": "d755035b1cdb2fad9a1c1e7d42d341e415fa04fa2a3afce2a02caf2ff785f4de"
+    },
+    {
+      "path": "src/content/skills/python.json",
+      "bytes": 934,
+      "sha256": "27a46223f63effcc6d77e616f7d7428df92539acd01f5d77ed41cca3283848e7"
+    },
+    {
+      "path": "src/content/software/altium.json",
+      "bytes": 123,
+      "sha256": "68fb4bc15bc92654da8a3342b10bf662dd5ce8fdfdfdf9962906139f13ed9570"
+    },
+    {
+      "path": "src/content/software/arduino-ide.json",
+      "bytes": 132,
+      "sha256": "5a8eb394fa6489c97d68e35daf56b3a5b36c39a7873fd8f2d73aeec12afe4022"
+    },
+    {
+      "path": "src/content/software/fusion.json",
+      "bytes": 122,
+      "sha256": "052cc9f8b7a552b90dd9514affb5868ba4a8992d9db93223fad8e3b89bf2ca75"
+    },
+    {
+      "path": "src/content/software/matlab.json",
+      "bytes": 122,
+      "sha256": "4bd8b9a096713f4c153a88be1e34f0f4a3d978b7602f55fad0569112ff48a8e9"
+    },
+    {
+      "path": "src/content/software/proteus.json",
+      "bytes": 124,
+      "sha256": "3e38e6eceb190e287bcbafc556c586849df7a9242e52a8ac932599c170dbb7db"
+    },
+    {
+      "path": "src/content/software/stm32cube.json",
+      "bytes": 129,
+      "sha256": "8e3a2cfd7742ba9530191f74d8f489191eed4a0c3e696919498849bb081a3aad"
+    },
+    {
+      "path": "src/content/software/tia-portal.json",
+      "bytes": 132,
+      "sha256": "37f7b0aad03c23543117e81036bdeb6c4f042ba322516288ebdb7f0046865113"
+    },
+    {
+      "path": "src/data/lanyard.ts",
+      "bytes": 512,
+      "sha256": "aa74d8418bd36db2534885040a9a68cd6ea4b5a38759353b044f2c56be4ec749"
+    },
+    {
+      "path": "src/layouts/PortfolioLayout.astro",
+      "bytes": 5198,
+      "sha256": "8ef3c1d3c348b4fa0c4e5e2c1c051715a17a2e8c705c7d5764fd919c3b167cc5"
+    },
+    {
+      "path": "src/layouts/PortfolioLayoutV3.astro",
+      "bytes": 7786,
+      "sha256": "8eb25a932d3b53a198f75105cbfc64616d278966c9f6b9f89ef8d5649cc06fbb"
+    },
+    {
+      "path": "src/lib/ambient-gradient.ts",
+      "bytes": 960,
+      "sha256": "e5e93be3b55d52c6a2a52ae20081f81ce56ee86f5b3c1ccff9ed5e9844fffcc9"
+    },
+    {
+      "path": "src/lib/competition-state.mjs",
+      "bytes": 2656,
+      "sha256": "5a4ae6e5824098b5d8904707e4973b094a9dbd9bb03b1a6f837183df3134f6e1"
+    },
+    {
+      "path": "src/lib/credential-pagination.ts",
+      "bytes": 1948,
+      "sha256": "e721b46552390b852729324ca93a3316589932742a3181adff5835a199492b17"
+    },
+    {
+      "path": "src/lib/experience-caption-state.mjs",
+      "bytes": 615,
+      "sha256": "f5c5db4ae8f7cb44b97a62b353c2118037c28bf471ffa22371d4baed389afe2a"
+    },
+    {
+      "path": "src/lib/experience-coverflow.ts",
+      "bytes": 4128,
+      "sha256": "ab584e5ed488c421ec2c91aaeab6b8121e5bd4dfe6849ec239c79bbfb35c7fb1"
+    },
+    {
+      "path": "src/lib/i18n.ts",
+      "bytes": 18937,
+      "sha256": "5680dfb447985edca6646db2ba8a00700e586e58bcbe8f3490ab58565d4c5f2c"
+    },
+    {
+      "path": "src/lib/lanyard-startup-state.mjs",
+      "bytes": 406,
+      "sha256": "383d266ed9de979a02cb913c30f4f8a5916315d1481bdfd589438946bd27a29f"
+    },
+    {
+      "path": "src/lib/project-categories.json",
+      "bytes": 608,
+      "sha256": "7c4abbd1028a7517b114d869e82aef1a4727f3c92772fc0c7c5dfdcd0376c16f"
+    },
+    {
+      "path": "src/lib/project-categories.ts",
+      "bytes": 964,
+      "sha256": "c2ac632b0d7013ce0aa76527db0c1b6be1afe752ee68b2b4efcd0659b59434c5"
+    },
+    {
+      "path": "src/lib/project-motion.ts",
+      "bytes": 3446,
+      "sha256": "b9eeb8e59e80eb24225b3453c4fb6ab07918bec24545691e886c40c4b8b05578"
+    },
+    {
+      "path": "src/lib/projects.ts",
+      "bytes": 1297,
+      "sha256": "550844b8676383d772c0261340366196e858c00f41c8de8453d1c501f78c602d"
+    },
+    {
+      "path": "src/lib/raf-owner.ts",
+      "bytes": 747,
+      "sha256": "0ec1910dda8f39459d873794c8692121721d83b02f88fb133bf65faf2333ffc1"
+    },
+    {
+      "path": "src/lib/skills-state.ts",
+      "bytes": 486,
+      "sha256": "0badea8662ffed662d61a11117bd308d0b3cfbf5f0607d29185659dab3db62be"
+    },
+    {
+      "path": "src/lib/urls.ts",
+      "bytes": 223,
+      "sha256": "caa50a3434b8de80fd22c6eace2e88970fedd3caae798b2bec583b08f2eb6bd6"
+    },
+    {
+      "path": "src/lib/v6-entrance-state.mjs",
+      "bytes": 2475,
+      "sha256": "0b802a79f51210566286065de6aa7ad0176bc7f85e21f0d61aa3edac2ba6d63c"
+    },
+    {
+      "path": "src/lib/v8-entry-state.mjs",
+      "bytes": 2399,
+      "sha256": "9ff117a3b6cd5910ea1d511b90bf5d986652b5ef1efea3bc0cfc456ab156dd3f"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "bytes": 80,
+      "sha256": "880804b7f1b9c8b12b9ffcac5f5ded4f5d219fea93889ce2b1e0926958862ae6"
+    },
+    {
+      "path": "src/pages/projects/[slug].astro",
+      "bytes": 7075,
+      "sha256": "f29ef9f9415c6ed6c95801334e563063d67ddadc7dd28fbe8f2bdc3f312a3462"
+    },
+    {
+      "path": "src/pages/projects/index.astro",
+      "bytes": 5460,
+      "sha256": "8ab30b734720c9eac2c0c01f75b9668d777c5cfb6351789b79094baa2187b417"
+    },
+    {
+      "path": "src/pages/robots.txt.ts",
+      "bytes": 615,
+      "sha256": "2194f0f7c1259e802a109f57be03df050c26b68503c8d83fb37674120480690f"
+    },
+    {
+      "path": "src/pages/sitemap.xml.ts",
+      "bytes": 934,
+      "sha256": "7cec3f57c25aa9d0d17b3170134a00d7483dc9476a585b928a58dec9c6f32c1e"
+    },
+    {
+      "path": "src/scripts/site-ui.ts",
+      "bytes": 9255,
+      "sha256": "ec9b1f9711ad7dfe1b3b4f68ce051f15871ec3cc66f6bb65e51f390d2bbc6484"
+    },
+    {
+      "path": "src/scripts/v3-ui.ts",
+      "bytes": 81339,
+      "sha256": "7414a7f7348c7b52b7aaa0bade20ffa1ca5ecafda2a279ce603d9b4727876aa7"
+    },
+    {
+      "path": "src/scripts/v6-entrance.ts",
+      "bytes": 7297,
+      "sha256": "c6b51ef120396247f8ffea5942ed313893ccf306986dbd89456b1f696af6350f"
+    },
+    {
+      "path": "src/scripts/v7-competitions.ts",
+      "bytes": 17141,
+      "sha256": "76f46be126954e334007159993dcca4ccad4463834dc2f4a54730fae4af39a03"
+    },
+    {
+      "path": "src/scripts/v8-entry.ts",
+      "bytes": 17291,
+      "sha256": "ffd71abf757f80075e9d1e0a39dee7ed343d031140a2752200e5b115d419c889"
+    },
+    {
+      "path": "src/styles/global.css",
+      "bytes": 36302,
+      "sha256": "610b8f7217789e2c7ba188e805151a462ec020e0aeba28e1b8c5b821a1407e04"
+    },
+    {
+      "path": "src/styles/v3.css",
+      "bytes": 100407,
+      "sha256": "23326a458413372a3af5c767ef9a38aa00c997a8a26dff69725e3dd5fc4057a6"
+    },
+    {
+      "path": "tests/certificate-import.test.mjs",
+      "bytes": 3349,
+      "sha256": "2e062515cbb87c96f21ae589e773a5eb3eb4cb5f65e0b33e081506f677b25276"
+    },
+    {
+      "path": "tests/competition-import.test.mjs",
+      "bytes": 2424,
+      "sha256": "95b3748eedaf76b62f19f62fc6525e8627657c609c09d5910459419ff6595e0a"
+    },
+    {
+      "path": "tests/competition-state.test.mjs",
+      "bytes": 3355,
+      "sha256": "4dbf1f59b3ba03153ca75142c06a6a799a78518d39a31df683426f8507c96526"
+    },
+    {
+      "path": "tests/content-validation.test.mjs",
+      "bytes": 4174,
+      "sha256": "306c90103e1bb85e2bb62dd69f86859b6d9df62e3a480dc073ea6f04f474b00b"
+    },
+    {
+      "path": "tests/credential-pagination.test.mjs",
+      "bytes": 3043,
+      "sha256": "4f10eb2096d630c185e986465a5f4c40679a85e74abab5e28d518a2f3acb5561"
+    },
+    {
+      "path": "tests/cv-content.test.mjs",
+      "bytes": 8177,
+      "sha256": "1a2aded1167fd00f7bf8107042112f89163002980b0014641cf808a0ee833fab"
+    },
+    {
+      "path": "tests/profile-refresh.test.mjs",
+      "bytes": 5591,
+      "sha256": "611f8bf8767ae9aef3830abd69b0199f51f6d5d4523584b03e73f07bcca60cfe"
+    },
+    {
+      "path": "tests/v3-content-validation.test.mjs",
+      "bytes": 11983,
+      "sha256": "2d9d5068eb7bb9b8e0d461566f63f1d9aa0bf556b8dc3bee532300ecb7865b07"
+    },
+    {
+      "path": "tests/v5-interactions.test.mjs",
+      "bytes": 12158,
+      "sha256": "34cfa874c067d55ec3175653cf55afa181b1e725d454cd66e0f65adcc5fa1097"
+    },
+    {
+      "path": "tests/v6-entrance.test.mjs",
+      "bytes": 4242,
+      "sha256": "cd8b1df43d03956bf400e50a6e607636d573ade26aa691eb61fb9ec455d9d8fe"
+    },
+    {
+      "path": "tests/v8-entry.test.mjs",
+      "bytes": 3074,
+      "sha256": "08481b727b7bc89438ae4056a5cb622994e933fd04bd0fb9cf110e8f8f3fb99e"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 211,
+      "sha256": "d913ba308aa100eff28c07ab4b1cf16c1349fb9cbe856a7eff898104767b9472"
+    }
+  ],
+  "buildFiles": [
+    {
+      "path": "_astro/AboutEffects.CuDAv04Y.js",
+      "bytes": 33670,
+      "sha256": "80de999dd1d0bcd60b20078d7db632c7aecf597709f6351b46c86b705658183a"
+    },
+    {
+      "path": "_astro/AboutLanyard.CVOU-kb3.js",
+      "bytes": 4673,
+      "sha256": "40e181a4acac210d68b73df0bcfe29522a3fb820e6cb6c002c3bc9b3e0b86d21"
+    },
+    {
+      "path": "_astro/client.B1p1nwqs.js",
+      "bytes": 209132,
+      "sha256": "694b68f691d28a5e4abd40a06bd3f83c7576c705e4086c7f5c8189952a1cbeaa"
+    },
+    {
+      "path": "_astro/CredentialGlareEnhancement.CJsM8igD.js",
+      "bytes": 8427,
+      "sha256": "d7dd2555ec94a6958630384e00e794a1c188937ad1c9659265b4f2261aad33be"
+    },
+    {
+      "path": "_astro/HomePageV3.astro_astro_type_script_index_0_lang.eL2U49xx.js",
+      "bytes": 9187,
+      "sha256": "2cca16e43ba4b95a1d92e0eb3dd8b06dbdbe10f67e79cec0f6600e37f4747112"
+    },
+    {
+      "path": "_astro/i18n.5PiTBxtN.css",
+      "bytes": 81652,
+      "sha256": "5b2fbc92071c16e968e0e06c672c4b407fd703a74b8be86b2eaff7972bd207b9"
+    },
+    {
+      "path": "_astro/i18n.CZu23Abg.js",
+      "bytes": 17742,
+      "sha256": "a0497903fbb0dfe8026778776adc0f917e87f88020c98670f006da59f3b9a92e"
+    },
+    {
+      "path": "_astro/jsx-runtime.CVFlYIZn.js",
+      "bytes": 435,
+      "sha256": "7a6c82bbd271092bd8e5347acb7eb4eccbb18621be42ceabaaf2d88770b26db1"
+    },
+    {
+      "path": "_astro/Lanyard.D9boLlyh.js",
+      "bytes": 543853,
+      "sha256": "a5f80cbe8a8249139f92b475234a8a4408ebd48b20691d7bd5daf929d663ad2c"
+    },
+    {
+      "path": "_astro/PortfolioLayoutV3.astro_astro_type_script_index_0_lang.B3LBI46a.js",
+      "bytes": 42551,
+      "sha256": "a38f790a32d970b9cd16aefc8f9c9fd78eb064064b9004ee920d5f072e121c5f"
+    },
+    {
+      "path": "_astro/react-dom.CswuObjd.js",
+      "bytes": 3897,
+      "sha256": "7a981a7645f9713e83e492cc3cfc09c307d79546d6cb228a8d9dc1250726bb33"
+    },
+    {
+      "path": "_astro/react.C1eXT9gT.js",
+      "bytes": 7876,
+      "sha256": "cfe26116995b67a2c99ea6005898ad0c5016a91f120a9c2f7540c1cdf0c2048d"
+    },
+    {
+      "path": "_astro/rolldown-runtime.DN1TCW_I.js",
+      "bytes": 96,
+      "sha256": "28ef31b01085d48539eaa460104e6cdeb379f1ff2fb3f66ee3c2bc3e7cbd0409"
+    },
+    {
+      "path": "_astro/v6-entrance.BKL4DgpF.js",
+      "bytes": 4308,
+      "sha256": "c578bcfaebffe538da3a3e33ad6537ab2577ac8ad230197ca45479009567a8bf"
+    },
+    {
+      "path": "_astro/V8EntryEnhancement.DdQbJ3BI.js",
+      "bytes": 131575,
+      "sha256": "2ec21c9f876ca042776df635d7a16d4211241c8778f680dbded6f7f9059d734c"
+    },
+    {
+      "path": "assets/certificates/aston-ojt-page-1.webp",
+      "bytes": 127772,
+      "sha256": "f6f3e70cc8c252f24e74293ad82dd773777f3e78fca0c7ac0a824d3701177b10"
+    },
+    {
+      "path": "assets/certificates/aston-ojt-page-2.webp",
+      "bytes": 165312,
+      "sha256": "dfe63cd084b6c5e14f92e4a209578c3c756a206f3a69597b477f85282763a638"
+    },
+    {
+      "path": "assets/certificates/aston-ojt-preview.webp",
+      "bytes": 52666,
+      "sha256": "1ca4fa782fd116a1ef212acf43398da763dd81ec1435a333d813c1f4fedfb186"
+    },
+    {
+      "path": "assets/certificates/aston-ojt.pdf",
+      "bytes": 687342,
+      "sha256": "46403932b965574e5a65809c093fa35d8720a93491a9ff9ed8269f1f9a8ca040"
+    },
+    {
+      "path": "assets/certificates/astra-honda-sdgs-future-leaders-2026-page-1.webp",
+      "bytes": 194234,
+      "sha256": "632a1ee384beaab1d27362f7e026d6ecbbc9b0a8e8fe84a91508c0810a791548"
+    },
+    {
+      "path": "assets/certificates/astra-honda-sdgs-future-leaders-2026-preview.webp",
+      "bytes": 93456,
+      "sha256": "3c7f458790aae281167854b5c06605e119460f77c52f6856bc4c3bc2089eb4f9"
+    },
+    {
+      "path": "assets/certificates/astra-honda-sdgs-future-leaders-2026.pdf",
+      "bytes": 363142,
+      "sha256": "0abe8cc9f183c141c275cd11ed3ff336600d80602ae6f33e9b02e674d2228760"
+    },
+    {
+      "path": "assets/certificates/autocad-electrical-2025-page-1.webp",
+      "bytes": 161084,
+      "sha256": "c3bcf81a49fcf8ccb50c69d9bad674bc4a266de31a0fe981b1369959bf40c689"
+    },
+    {
+      "path": "assets/certificates/autocad-electrical-2025-page-2.webp",
+      "bytes": 187890,
+      "sha256": "737d8db7307b8b2db7546abd2f981077567965d4a5321a34af480e8e3ad3a09b"
+    },
+    {
+      "path": "assets/certificates/autocad-electrical-2025-preview.webp",
+      "bytes": 86040,
+      "sha256": "97f128574d3a52028879a9321dbb01f1d45848856120eba9c90c5b976edd3e01"
+    },
+    {
+      "path": "assets/certificates/autocad-electrical-2025.pdf",
+      "bytes": 2626156,
+      "sha256": "75298749c1390906b90b4685dbabefcc5f0b48fd6a93ff198397b9652a8f83df"
+    },
+    {
+      "path": "assets/certificates/autocad-industrial-2026-page-1.webp",
+      "bytes": 113004,
+      "sha256": "0f344413db70a433bbe22a6a95aeb02d9bc2b8b45724ec450cdae1bc9e60d7d2"
+    },
+    {
+      "path": "assets/certificates/autocad-industrial-2026-page-2.webp",
+      "bytes": 127144,
+      "sha256": "a044d09600236317b1e42c2bf84961b21cdf06b4c87f768a67378674a847221e"
+    },
+    {
+      "path": "assets/certificates/autocad-industrial-2026-preview.webp",
+      "bytes": 67834,
+      "sha256": "4a29c52018bec0f3e5d01d002a2fe9c5062cd759f218cc8dea306c69236dd099"
+    },
+    {
+      "path": "assets/certificates/autocad-industrial-2026.pdf",
+      "bytes": 192188,
+      "sha256": "5bfc7798b3e40a7f55aed20d137b9c0e21900050f9dbbc20b5e4980722c68d2c"
+    },
+    {
+      "path": "assets/certificates/data-analytics-page-1.webp",
+      "bytes": 136170,
+      "sha256": "adbd9a7f3a2c5bf87394fce47f27ea46863f25c61834e48af88d39b46840cf9f"
+    },
+    {
+      "path": "assets/certificates/data-analytics-preview.webp",
+      "bytes": 73456,
+      "sha256": "a4361b513eb9690366674577d3942fb43027ad8cf9bf58201fd353ce6f4db6fb"
+    },
+    {
+      "path": "assets/certificates/data-analytics.pdf",
+      "bytes": 270016,
+      "sha256": "3524f0d8f4c92cd86e6996f37b2ba9ada5edae53d88d5ab620f35d952013bc9f"
+    },
+    {
+      "path": "assets/certificates/electrical-training-2023-page-1.webp",
+      "bytes": 156586,
+      "sha256": "e20984be260774bef86cef56c68a6c939f99b0fe978d360cd16ca0c77ea1fe46"
+    },
+    {
+      "path": "assets/certificates/electrical-training-2023-page-2.webp",
+      "bytes": 86332,
+      "sha256": "25a03049c0adcd909b8f8b80299d367705f50174d0f4d59c1713042ea75b8368"
+    },
+    {
+      "path": "assets/certificates/electrical-training-2023-preview.webp",
+      "bytes": 82308,
+      "sha256": "1e9f8681bdb735c73cc92ba3321ff9e14e684d8d54f177a54c732c20046ae6e6"
+    },
+    {
+      "path": "assets/certificates/electrical-training-2023.pdf",
+      "bytes": 241114,
+      "sha256": "7c85e2497b5d5ee0d2ea77caf6555939aa507f42a80365ef8c960566d0d184e0"
+    },
+    {
+      "path": "assets/certificates/fnc-robot-transporter-2026-page-1.webp",
+      "bytes": 302698,
+      "sha256": "43c98b8e31b5f442f83c83feea62f92ca9e0f9d68258a60f9e0c287c5f3a83d6"
+    },
+    {
+      "path": "assets/certificates/fnc-robot-transporter-2026-preview.webp",
+      "bytes": 149128,
+      "sha256": "962ade746b3a52d74e09ca412e0542bc920adc1305582ad2e5aa9d9d73802a7d"
+    },
+    {
+      "path": "assets/certificates/fnc-robot-transporter-2026.pdf",
+      "bytes": 7584496,
+      "sha256": "d9e6590317d98c58f62dcea327f64fc6754083f620facb005912829ca7838f68"
+    },
+    {
+      "path": "assets/certificates/ic3-digital-literacy-page-1.webp",
+      "bytes": 235260,
+      "sha256": "cab6640655ae5dac65d170bbc4e2a505c89ea5f7416842b7893f6532b081aeb6"
+    },
+    {
+      "path": "assets/certificates/ic3-digital-literacy-preview.webp",
+      "bytes": 113592,
+      "sha256": "f6d6c6e73fee30b6b4a9756090fc1b397fc05e2f456be9f2ce2d3bcb0c0ac965"
+    },
+    {
+      "path": "assets/certificates/ic3-digital-literacy.pdf",
+      "bytes": 413877,
+      "sha256": "5d04a391625a4436a0db7537a5928dfb30a5a5aa8efe559a4b623acdbf923f5a"
+    },
+    {
+      "path": "assets/certificates/lsk-kebtke-page-1.webp",
+      "bytes": 251350,
+      "sha256": "2816ebe7e3fd41c02e10694c6ad2624166546f6de8c7e36bed12d5c16354d1e8"
+    },
+    {
+      "path": "assets/certificates/lsk-kebtke-page-2.webp",
+      "bytes": 97414,
+      "sha256": "903f3ebfd121dd03ab0c212960b9c92553603e1913666639850a363c7e6cf2c1"
+    },
+    {
+      "path": "assets/certificates/lsk-kebtke-preview.webp",
+      "bytes": 110600,
+      "sha256": "7466c2540fcb3b63866f2ebfd591f733b87600dc98e1604472a81ab5e353e2f9"
+    },
+    {
+      "path": "assets/certificates/lsk-kebtke.pdf",
+      "bytes": 613194,
+      "sha256": "5d3c1d096139c1ddd3e3ed2c871decce38ce4704be72ad7603cdc4f6ae4e8fe9"
+    },
+    {
+      "path": "assets/certificates/pijar-olimpiade-siswa-cerdas-2022-page-1.webp",
+      "bytes": 89010,
+      "sha256": "26c171d4f62d26fd8d5dc068fbdf132665a4ff49c8e21898d4c8e4b343278886"
+    },
+    {
+      "path": "assets/certificates/pijar-olimpiade-siswa-cerdas-2022-preview.webp",
+      "bytes": 42064,
+      "sha256": "985d5c90030a795416d6eb69c049d8c8254113a1fb78661e6ebf8d8373f49fb4"
+    },
+    {
+      "path": "assets/certificates/pijar-olimpiade-siswa-cerdas-2022.pdf",
+      "bytes": 58565,
+      "sha256": "9e28655f98f785531b814a4f83b4933eaf0016ad0a4fccfc3c30d7437d6dbff6"
+    },
+    {
+      "path": "assets/certificates/plc-maintenance-page-1.webp",
+      "bytes": 387708,
+      "sha256": "bf51287990fb2248f86b64b35aadc8dd08b842ebef057a9a7ec8f707a3d80ba1"
+    },
+    {
+      "path": "assets/certificates/plc-maintenance-page-2.webp",
+      "bytes": 253988,
+      "sha256": "5a982098351bd0f4081b9f32696eb8474a17fd085ded3c194be15826c318d836"
+    },
+    {
+      "path": "assets/certificates/plc-maintenance-preview.webp",
+      "bytes": 170770,
+      "sha256": "421e8acb1bc706158100fe2c2b075bc3f177bcdfcc31700be24cdc05f9087097"
+    },
+    {
+      "path": "assets/certificates/plc-maintenance.pdf",
+      "bytes": 879223,
+      "sha256": "721cda9f9e8eab57d50ed7d6596bf0d0e9f6e5ca914e201da756d732be844a04"
+    },
+    {
+      "path": "assets/certificates/samsung-code-kickstart-2026-page-1.webp",
+      "bytes": 225350,
+      "sha256": "fb1688bd176a76c53d6d49f992094b24a91c0d6062d47f3b6b9d1c46e0fa6955"
+    },
+    {
+      "path": "assets/certificates/samsung-code-kickstart-2026-page-2.webp",
+      "bytes": 134764,
+      "sha256": "11e5d1b30803c7a62c69f05964fac0db83e1af13ffbb0ddf65ea8353f90a3385"
+    },
+    {
+      "path": "assets/certificates/samsung-code-kickstart-2026-preview.webp",
+      "bytes": 111632,
+      "sha256": "520b87d629854eb68f61e124fbaee36c5b1bb15b0efc6f478abe5b9e6b5a8de3"
+    },
+    {
+      "path": "assets/certificates/samsung-code-kickstart-2026.pdf",
+      "bytes": 5304815,
+      "sha256": "154c3c48b26d349267ebd60cdccf2d51cd2c63dad6f027ff62c7d6597088a9b0"
+    },
+    {
+      "path": "assets/certificates/startup-101-panitia-2025-page-1.webp",
+      "bytes": 178364,
+      "sha256": "b5296dc25baed4a197b4036920e4f1763b0d66c047342249f9380a2e80e56e51"
+    },
+    {
+      "path": "assets/certificates/startup-101-panitia-2025-preview.webp",
+      "bytes": 97060,
+      "sha256": "47960d5aa90545924c3801ff857af80a4d0fa87846aaf1aefa2086f965bc8966"
+    },
+    {
+      "path": "assets/certificates/startup-101-panitia-2025.pdf",
+      "bytes": 215294,
+      "sha256": "9f11dd01c8e4060ef1a6145d4dabcc9dbd245007a806264ed8cc1685b661bf98"
+    },
+    {
+      "path": "assets/certificates/technocorner-transporter-2025-page-1.webp",
+      "bytes": 162632,
+      "sha256": "597094e0c16e640e0ded9dba4740cf925c361bc11bd3803df25797e624ea60ea"
+    },
+    {
+      "path": "assets/certificates/technocorner-transporter-2025-preview.webp",
+      "bytes": 84440,
+      "sha256": "f9691cfeb096c5c8cbde5185d9bf2df07e44f5ba5705583c3843016cd3ba7c73"
+    },
+    {
+      "path": "assets/certificates/technocorner-transporter-2025.pdf",
+      "bytes": 1723962,
+      "sha256": "71f8736041a159e255630c8e97793d5f4bf67651d3948d865849baeb7269a03e"
+    },
+    {
+      "path": "assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+      "bytes": 184818,
+      "sha256": "6556158a5cad73ff4d47484168d3765a4ad3e5eff0ca63c5a2f3338477ddb5d3"
+    },
+    {
+      "path": "assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+      "bytes": 122624,
+      "sha256": "54b4c125d52be8efb29c8e69eade966ed11742253f66aa1a21cd8ae3f4dffbe8"
+    },
+    {
+      "path": "assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+      "bytes": 404486,
+      "sha256": "1af6ed25e5c0cda3abd5f6f8dd90b77e9d6b78b0e6162ca7acdd4f0d41d643d6"
+    },
+    {
+      "path": "assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+      "bytes": 140528,
+      "sha256": "03d06b78a6e3704e93d65cd65c4b8296b1c39d51fb67dbb39872ab6c0c1549df"
+    },
+    {
+      "path": "assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+      "bytes": 253496,
+      "sha256": "56c3f89495eeb6b69b0fa64569ea568bcb9c0192ce44e1e9a479e5a70bc3a44e"
+    },
+    {
+      "path": "assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+      "bytes": 580724,
+      "sha256": "c90bec7abdf5fc7f3f87f79cded48d46dbc596569e0968b94edbf6179a4fcb51"
+    },
+    {
+      "path": "assets/competitions/technocorner-transporter-2025-1-arena.webp",
+      "bytes": 118224,
+      "sha256": "d34ac08afc21584c11d350b9998a942349f0f8758b4b4e4c5e7ea04c1322951e"
+    },
+    {
+      "path": "assets/competitions/technocorner-transporter-2025-2-team.webp",
+      "bytes": 117698,
+      "sha256": "d882e4de31a29b4dce8dfa1d1e5132d35cddc86be1f163040de0ee1d32cbdd13"
+    },
+    {
+      "path": "assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+      "bytes": 218206,
+      "sha256": "9af09354cbf846162f1b55da2965308f759aa9c982166469c5ead11b0655816f"
+    },
+    {
+      "path": "assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
+      "bytes": 106215,
+      "sha256": "6de6b2b9c53c01a59183b34b5c01a0bd669d09199c679ce2ab9e8d7fd233330f"
+    },
+    {
+      "path": "assets/documents/cv-muhammad-fajar-sodik-id.pdf",
+      "bytes": 6484,
+      "sha256": "55dcc8b2b7d258dfad9a9bd544d511b97bb2a23e47e0cca01d9bbfba0adedb9b"
+    },
+    {
+      "path": "assets/documents/cv-muhammad-fajar-sodik.pdf",
+      "bytes": 114160,
+      "sha256": "91ea5c19fa1e650fcdf16e5cb28438811f39afd1336bf6e9213302921773b6c6"
+    },
+    {
+      "path": "assets/education/kemala bhayangkari.png",
+      "bytes": 103754,
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec"
+    },
+    {
+      "path": "assets/education/kemala-bhayangkari.png",
+      "bytes": 103754,
+      "sha256": "383d44cf752d77481b6f0883a0b426dae23da7f69f947bc38429b6bd91a047ec"
+    },
+    {
+      "path": "assets/education/smkn 5 jakarta.png",
+      "bytes": 214990,
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5"
+    },
+    {
+      "path": "assets/education/smkn-5-jakarta.png",
+      "bytes": 214990,
+      "sha256": "8ae485346ceda51a20844ded877e6ff0ecaf110c22dd451c29982985a687daa5"
+    },
+    {
+      "path": "assets/education/upnvj.png",
+      "bytes": 308950,
+      "sha256": "4a685a74426f65966dc4655ebac438351dd719a516ef46d23a6e8ed1e20ba133"
+    },
+    {
+      "path": "assets/experience/aston-ojt-credential.webp",
+      "bytes": 52666,
+      "sha256": "1ca4fa782fd116a1ef212acf43398da763dd81ec1435a333d813c1f4fedfb186"
+    },
+    {
+      "path": "assets/experience/aston-ojt-photo.webp",
+      "bytes": 97136,
+      "sha256": "9e7ee9393e3ba2626eb4a1181172944a4e50bdd8b1268253ef98471a286624c9"
+    },
+    {
+      "path": "assets/experience/hari-listrik-webinar.webp",
+      "bytes": 257810,
+      "sha256": "8a2c5f916e308a6191142f80c7c29147f85253e964fd4793dcf084d376a63688"
+    },
+    {
+      "path": "assets/experience/intelligent-control-research.png",
+      "bytes": 42183,
+      "sha256": "7882a031d3bb34ba87d4379423a072b5c74b645928af9887448fe983da19fc76"
+    },
+    {
+      "path": "assets/experience/ksm-iot.webp",
+      "bytes": 243920,
+      "sha256": "8a4068e5cbfbbf26a75af3ffa4718dd68b0245ca2cd8ee279d360ab15c8105d5"
+    },
+    {
+      "path": "assets/experience/ksm-mekatronika.webp",
+      "bytes": 73990,
+      "sha256": "3071c88cac4627bf6e3bab7aef780efb3698ef63cc3285a510c06e29e4be4928"
+    },
+    {
+      "path": "assets/experience/synergy-fest.webp",
+      "bytes": 150644,
+      "sha256": "e313cbf001ece3607b368318f67185686cd1500a7c735b72c2eb78ff6862f5ed"
+    },
+    {
+      "path": "assets/lanyard/card-back.svg",
+      "bytes": 1088,
+      "sha256": "107744a19cc003be720942af0e547da6ae0274abddb9da3afba9b061e9142ff4"
+    },
+    {
+      "path": "assets/lanyard/strap-weave.svg",
+      "bytes": 699,
+      "sha256": "c1eb05920a91192545444bd5c7aa8ee72fdfd8ee6b26aaa6ecf7a83723376cf2"
+    },
+    {
+      "path": "assets/placeholders/certificate-preview.svg",
+      "bytes": 897,
+      "sha256": "040b24f8f44e588109e42f3485dfaf00480c45af643790c80478ed39c9899852"
+    },
+    {
+      "path": "assets/placeholders/experience-aston-ojt.svg",
+      "bytes": 897,
+      "sha256": "31ef54cebe7db913aea12d151eaebaa428b4236c8a468223989176109570445d"
+    },
+    {
+      "path": "assets/placeholders/experience-electrical-competition.svg",
+      "bytes": 803,
+      "sha256": "d6ed2bddaab1201856adb1c026a0a3089d32de143de0c62368f4d14c575d94dc"
+    },
+    {
+      "path": "assets/placeholders/experience-electrician-gathering.svg",
+      "bytes": 888,
+      "sha256": "48ba3129c8742620b6f286080e1570407f0d3a3f4c50412fe4237b6aa93c3161"
+    },
+    {
+      "path": "assets/placeholders/experience-hari-listrik-webinar.svg",
+      "bytes": 829,
+      "sha256": "72f24df47ade3afe64dda49514e822027754f1a9bee38a8e5dba86f6c7e43f17"
+    },
+    {
+      "path": "assets/placeholders/experience-ksm-iot.svg",
+      "bytes": 1165,
+      "sha256": "09c67b35ec739f14904db5f6f27216f334604f20baa4081662015c9f1a1053cb"
+    },
+    {
+      "path": "assets/placeholders/experience-ksm-mekatronika.svg",
+      "bytes": 989,
+      "sha256": "e939b1116ef7f9cd0b38b13a77df1c9257463fa51c5d6fcad460de69ce8f6752"
+    },
+    {
+      "path": "assets/placeholders/experience-seminar-mosfet.svg",
+      "bytes": 1015,
+      "sha256": "65397f4646a512009df53b41dff54cef164a1d7abdf8491079b4a9f1d324aa1f"
+    },
+    {
+      "path": "assets/placeholders/experience-startup-101.svg",
+      "bytes": 998,
+      "sha256": "e69c00544a2cf612964533c253a9a6ba211ebbd5665704942f17e7fde9008d79"
+    },
+    {
+      "path": "assets/placeholders/experience-synergy-fest.svg",
+      "bytes": 875,
+      "sha256": "abf51e6bbaa4880488ae393dd4552c08eea29c6e5cd81b15ed87a6ac0e836dc2"
+    },
+    {
+      "path": "assets/placeholders/gggggg.jpg",
+      "bytes": 1307929,
+      "sha256": "a5fd8ad2263a55f1bc3f1534bc022078e8b3bd57989895974de412590815c781"
+    },
+    {
+      "path": "assets/placeholders/project-desktop-pos.svg",
+      "bytes": 998,
+      "sha256": "9a2f1012dbfbcbda71348a63afd6b5d5004e6fb02be1026d028e8f831d361fd5"
+    },
+    {
+      "path": "assets/placeholders/skill-circuit.svg",
+      "bytes": 1165,
+      "sha256": "dc7136b525f5d525772f20c0aa3b3693ae15648d36f533ae29cdf7ab7ce53bc1"
+    },
+    {
+      "path": "assets/placeholders/skill-control.svg",
+      "bytes": 803,
+      "sha256": "391fbbe88c10acdf9089143c72291b0e0100980d87f865e6e3a45281d2b529f6"
+    },
+    {
+      "path": "assets/placeholders/skill-diagrams.svg",
+      "bytes": 1015,
+      "sha256": "2b895cdadbed764594d923b6af8dea5004b4de1a469781551bb2ab5eda694fce"
+    },
+    {
+      "path": "assets/placeholders/skill-electrical.svg",
+      "bytes": 989,
+      "sha256": "fc0942c5753c3f07fca91e8959e3538a5c2c325f76a3181c89e4ce0dc9b2ca97"
+    },
+    {
+      "path": "assets/placeholders/skill-embedded.svg",
+      "bytes": 1165,
+      "sha256": "f023ed6ac9073edce7b222f48d98acea881fdabb1827a8a2951b70e2561ab392"
+    },
+    {
+      "path": "assets/placeholders/skill-installation.svg",
+      "bytes": 998,
+      "sha256": "cebe6bb61f70f86206f4b1759c687979dbdc038fc3ffeffba7dafd9ef477a866"
+    },
+    {
+      "path": "assets/placeholders/skill-learning.svg",
+      "bytes": 2515,
+      "sha256": "6c1c8d42485a04e938dbfb6a2a0cd22c6c54be26d83b45ded8624197c5f91193"
+    },
+    {
+      "path": "assets/placeholders/skill-media.svg",
+      "bytes": 875,
+      "sha256": "30a064513196e182acc741527aae0967ada985f1ad48072652900861d6c94589"
+    },
+    {
+      "path": "assets/placeholders/skill-pcb.svg",
+      "bytes": 1015,
+      "sha256": "26e84e3210492bc32e665ccde972a73c346f52362328338d4ee999fa3e880913"
+    },
+    {
+      "path": "assets/placeholders/skill-python.svg",
+      "bytes": 998,
+      "sha256": "d23038cce24e3635ebf9d425e53768c35b0263533e8126108a6f1cc2189e9b1a"
+    },
+    {
+      "path": "assets/profile/muhammad-fajar-sodik.webp",
+      "bytes": 116312,
+      "sha256": "7f02f1dce947a8d79a2f19d9839a8eda07237180d536ec4e1258b6aff609caa5"
+    },
+    {
+      "path": "assets/projects/aquasync-ph-stabilizer.webp",
+      "bytes": 127668,
+      "sha256": "3af04ad12eb95b13cad1774c8643e9f6b7e96dbb1fd543f853fed0c7c196114a"
+    },
+    {
+      "path": "assets/projects/fuzzy-fire-suppression.webp",
+      "bytes": 40134,
+      "sha256": "957603ae9bd6f8d0c1745a7854b1b3431b02e7d1802d2a6059a3e8ad2c6da6a7"
+    },
+    {
+      "path": "assets/projects/lora-sentinel.webp",
+      "bytes": 138336,
+      "sha256": "be835f9c53cf7f1611f1a10433daf83278f2b7c5d2d87364bcf37ea1f4b6d4d9"
+    },
+    {
+      "path": "assets/projects/plc-multi-elevator.webp",
+      "bytes": 308048,
+      "sha256": "33a784f9a18a4c7165a78a5bd27e8e5663626b4c55b86cdaf282757154831b31"
+    },
+    {
+      "path": "assets/projects/smart-trash-bin.webp",
+      "bytes": 21590,
+      "sha256": "cbe0d26523fe07a91bf7a0ab173aefe784501d5803df635f1dc3e1739ff55ea2"
+    },
+    {
+      "path": "assets/skills/group-automation-instrumentation.webp",
+      "bytes": 148434,
+      "sha256": "15b95f72f107040af16323ab6ed7f784a50e229def61bd25c39b2aac5455eb71"
+    },
+    {
+      "path": "assets/skills/group-electrical-control.webp",
+      "bytes": 113066,
+      "sha256": "b1c06bb0decba81c82137637b37aa659b3d281fedaa7af38daf743813ce09a40"
+    },
+    {
+      "path": "assets/skills/group-embedded-electronics.webp",
+      "bytes": 112936,
+      "sha256": "f87f092089138c0c0615493714244b663bd0aa07f84e26ceff7aa7ac148d3f06"
+    },
+    {
+      "path": "assets/skills/group-programming-data.webp",
+      "bytes": 45494,
+      "sha256": "56cbba31afc8f4fab3750bb6012bd81bd8ec27d698a32dccd73a00bf13416fae"
+    },
+    {
+      "path": "assets/software/altium.svg",
+      "bytes": 402,
+      "sha256": "b895fa5134049582560500ae209db288a7690b7ac1bc752c515e7c9a1fc11caa"
+    },
+    {
+      "path": "assets/software/arduino-ide.svg",
+      "bytes": 401,
+      "sha256": "ef3e9e26c7c1a31d471a0b43142809ab643fd6c168e182a2d136ae52e3a02ab5"
+    },
+    {
+      "path": "assets/software/brands/altium.svg",
+      "bytes": 2477,
+      "sha256": "6339e6beb3cfd78e2901e8b43878a6549c57ba7058409c5fe2ed79207e4b444a"
+    },
+    {
+      "path": "assets/software/brands/arduino-ide.svg",
+      "bytes": 1304,
+      "sha256": "2de41370c533e70d338c79452b59e18b49db7a0d6b4d96319ab9bfe3904b15d5"
+    },
+    {
+      "path": "assets/software/brands/fusion.svg",
+      "bytes": 1360,
+      "sha256": "2f443919ed818c7d6ba471a6019603d6f49ac84dda3a5aca36737e21727f0206"
+    },
+    {
+      "path": "assets/software/brands/matlab.svg",
+      "bytes": 1878,
+      "sha256": "03f162fa2d349019b1fad920206b27246e5f5b48e6f7c15fb890fc3e8d3c82e0"
+    },
+    {
+      "path": "assets/software/brands/proteus.png",
+      "bytes": 188604,
+      "sha256": "3f30e7736c062bd913fffc9b0e67a9b5ce162e459fc0d52de55aba0e4b56724b"
+    },
+    {
+      "path": "assets/software/brands/stm32cube.svg",
+      "bytes": 4015,
+      "sha256": "4478977425494d41ed77625d575988104b688f2b9578699196754e559aab984a"
+    },
+    {
+      "path": "assets/software/brands/tia-portal.svg",
+      "bytes": 1427,
+      "sha256": "1693ea2d895352fc1dece78971eb7345424b622cea00bb99f3da551e23ec5a09"
+    },
+    {
+      "path": "assets/software/fusion.svg",
+      "bytes": 401,
+      "sha256": "7ff0d3e5897559738d8fbdd5bd3c7d58ed094f785427ebba1e721dbf89abd8b1"
+    },
+    {
+      "path": "assets/software/matlab.svg",
+      "bytes": 401,
+      "sha256": "14b2db5d06d47a86efe1c74854ba74c7a6f7dbc55e47a573b3d522e021cfb8dd"
+    },
+    {
+      "path": "assets/software/proteus.svg",
+      "bytes": 401,
+      "sha256": "632329f7f228758c4d0ef885869e348d6ef8b238d690bf43d38f3e9f9bd51eea"
+    },
+    {
+      "path": "assets/software/stm32cube.svg",
+      "bytes": 402,
+      "sha256": "a2dd692b4c824fc3d85b62d17f7d527189e7f46b6ad66f763d5e5ace641992b4"
+    },
+    {
+      "path": "assets/software/tia-portal.svg",
+      "bytes": 403,
+      "sha256": "20ea4f1d6ce1c5921b4285c8fe680f9b64abfc48dc77047f441d84ee669d6a1e"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 249,
+      "sha256": "27751f0d82c76af5a33e9acacc4e312417cd78016e83c9f9c4c5d1d658b4bdb3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 180724,
+      "sha256": "8022d6f9391d8765f94cf7835717a18c3b627c033034fce6f6adff73a833724f"
+    },
+    {
+      "path": "projects/aquasync-ph-stabilizer/index.html",
+      "bytes": 21110,
+      "sha256": "befc9308c6e5d3b8b19970972ad4f8bea6cd6776d415cf37643e98d046f51977"
+    },
+    {
+      "path": "projects/fuzzy-fire-suppression/index.html",
+      "bytes": 21259,
+      "sha256": "ecb4aaccd8427834d78de7d5b6d4a3f130fddd869f133d845967a62109adf998"
+    },
+    {
+      "path": "projects/index.html",
+      "bytes": 23634,
+      "sha256": "a59653193cd6026ebdade9ee2f67e615f3edf3cdbd9f54e05bde6b5e34c94bed"
+    },
+    {
+      "path": "projects/lora-sentinel/index.html",
+      "bytes": 20377,
+      "sha256": "ed84dbc96a20fd878b00eccbb1e56dc9fce771190e527d1e5a68e0eab7fd0fad"
+    },
+    {
+      "path": "projects/plc-multi-elevator/index.html",
+      "bytes": 22179,
+      "sha256": "6785ea9cc67273ddd2547e5ccdc3977339c9efc9ae24d56f064e385a132abddb"
+    },
+    {
+      "path": "projects/smart-trash-bin/index.html",
+      "bytes": 20876,
+      "sha256": "819f4d73f89f544098cf1cf247bf1b8d70c98df93b7b9bee9f3ba1032e033da6"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 70,
+      "sha256": "aaccfb800415fffa79ab8d34216bd5c350fbca8d0194f52b6c5e591f4d10827d"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 615,
+      "sha256": "efdc4c03f2fe11be4677433bccd34a19c984e266f97dab509ca42deec5cfe885"
+    }
+  ],
+  "preservation": {
+    "baselineIdentity": "f5a1730cad894d08057e7b99cfb022b0a081007bdf86ba873408c0082c73348e",
+    "unchanged": [
+      ".github/workflows/deploy.yml",
+      "astro.config.mjs",
+      "package-lock.json",
+      "package.json",
+      "public/assets/certificates/aston-ojt-page-1.webp",
+      "public/assets/certificates/aston-ojt-page-2.webp",
+      "public/assets/certificates/aston-ojt-preview.webp",
+      "public/assets/certificates/aston-ojt.pdf",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-page-1.webp",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-preview.webp",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026.pdf",
+      "public/assets/certificates/autocad-electrical-2025-page-1.webp",
+      "public/assets/certificates/autocad-electrical-2025-page-2.webp",
+      "public/assets/certificates/autocad-electrical-2025-preview.webp",
+      "public/assets/certificates/autocad-electrical-2025.pdf",
+      "public/assets/certificates/autocad-industrial-2026-page-1.webp",
+      "public/assets/certificates/autocad-industrial-2026-page-2.webp",
+      "public/assets/certificates/autocad-industrial-2026-preview.webp",
+      "public/assets/certificates/autocad-industrial-2026.pdf",
+      "public/assets/certificates/data-analytics-page-1.webp",
+      "public/assets/certificates/data-analytics-preview.webp",
+      "public/assets/certificates/data-analytics.pdf",
+      "public/assets/certificates/electrical-training-2023-page-1.webp",
+      "public/assets/certificates/electrical-training-2023-page-2.webp",
+      "public/assets/certificates/electrical-training-2023-preview.webp",
+      "public/assets/certificates/electrical-training-2023.pdf",
+      "public/assets/certificates/fnc-robot-transporter-2026-page-1.webp",
+      "public/assets/certificates/fnc-robot-transporter-2026-preview.webp",
+      "public/assets/certificates/fnc-robot-transporter-2026.pdf",
+      "public/assets/certificates/ic3-digital-literacy-page-1.webp",
+      "public/assets/certificates/ic3-digital-literacy-preview.webp",
+      "public/assets/certificates/ic3-digital-literacy.pdf",
+      "public/assets/certificates/lsk-kebtke-page-1.webp",
+      "public/assets/certificates/lsk-kebtke-page-2.webp",
+      "public/assets/certificates/lsk-kebtke-preview.webp",
+      "public/assets/certificates/lsk-kebtke.pdf",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-page-1.webp",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-preview.webp",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022.pdf",
+      "public/assets/certificates/plc-maintenance-page-1.webp",
+      "public/assets/certificates/plc-maintenance-page-2.webp",
+      "public/assets/certificates/plc-maintenance-preview.webp",
+      "public/assets/certificates/plc-maintenance.pdf",
+      "public/assets/certificates/samsung-code-kickstart-2026-page-1.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026-page-2.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026-preview.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026.pdf",
+      "public/assets/certificates/startup-101-panitia-2025-page-1.webp",
+      "public/assets/certificates/startup-101-panitia-2025-preview.webp",
+      "public/assets/certificates/startup-101-panitia-2025.pdf",
+      "public/assets/certificates/technocorner-transporter-2025-page-1.webp",
+      "public/assets/certificates/technocorner-transporter-2025-preview.webp",
+      "public/assets/certificates/technocorner-transporter-2025.pdf",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+      "public/assets/competitions/technocorner-transporter-2025-1-arena.webp",
+      "public/assets/competitions/technocorner-transporter-2025-2-team.webp",
+      "public/assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+      "public/assets/documents/cv-muhammad-fajar-sodik-id.pdf",
+      "public/assets/documents/cv-muhammad-fajar-sodik.pdf",
+      "public/assets/education/kemala bhayangkari.png",
+      "public/assets/education/kemala-bhayangkari.png",
+      "public/assets/education/smkn 5 jakarta.png",
+      "public/assets/education/smkn-5-jakarta.png",
+      "public/assets/education/upnvj.png",
+      "public/assets/lanyard/card-back.svg",
+      "public/assets/lanyard/strap-weave.svg",
+      "public/assets/placeholders/certificate-preview.svg",
+      "public/assets/placeholders/experience-aston-ojt.svg",
+      "public/assets/placeholders/experience-electrical-competition.svg",
+      "public/assets/placeholders/experience-electrician-gathering.svg",
+      "public/assets/placeholders/experience-hari-listrik-webinar.svg",
+      "public/assets/placeholders/experience-ksm-iot.svg",
+      "public/assets/placeholders/experience-ksm-mekatronika.svg",
+      "public/assets/placeholders/experience-seminar-mosfet.svg",
+      "public/assets/placeholders/experience-startup-101.svg",
+      "public/assets/placeholders/experience-synergy-fest.svg",
+      "public/assets/placeholders/gggggg.jpg",
+      "public/assets/placeholders/project-desktop-pos.svg",
+      "public/assets/placeholders/skill-circuit.svg",
+      "public/assets/placeholders/skill-control.svg",
+      "public/assets/placeholders/skill-diagrams.svg",
+      "public/assets/placeholders/skill-electrical.svg",
+      "public/assets/placeholders/skill-embedded.svg",
+      "public/assets/placeholders/skill-installation.svg",
+      "public/assets/placeholders/skill-learning.svg",
+      "public/assets/placeholders/skill-media.svg",
+      "public/assets/placeholders/skill-pcb.svg",
+      "public/assets/placeholders/skill-python.svg",
+      "public/assets/profile/muhammad-fajar-sodik.webp",
+      "public/assets/projects/aquasync-ph-stabilizer.webp",
+      "public/assets/projects/fuzzy-fire-suppression.webp",
+      "public/assets/projects/lora-sentinel.webp",
+      "public/assets/projects/smart-trash-bin.webp",
+      "public/assets/software/altium.svg",
+      "public/assets/software/arduino-ide.svg",
+      "public/assets/software/brands/altium.svg",
+      "public/assets/software/brands/arduino-ide.svg",
+      "public/assets/software/brands/fusion.svg",
+      "public/assets/software/brands/matlab.svg",
+      "public/assets/software/brands/proteus.png",
+      "public/assets/software/brands/stm32cube.svg",
+      "public/assets/software/brands/tia-portal.svg",
+      "public/assets/software/fusion.svg",
+      "public/assets/software/matlab.svg",
+      "public/assets/software/proteus.svg",
+      "public/assets/software/stm32cube.svg",
+      "public/assets/software/tia-portal.svg",
+      "public/favicon.svg",
+      "scripts/content-validation.mjs",
+      "scripts/validate-content.mjs",
+      "scripts/validate-v3-content.mjs",
+      "src/components/AboutEffects.jsx",
+      "src/components/AboutLanyard.jsx",
+      "src/components/CompetitionSection.astro",
+      "src/components/CredentialGlareEnhancement.jsx",
+      "src/components/ProjectCard.astro",
+      "src/components/ProjectDetail.astro",
+      "src/components/RecordCard.astro",
+      "src/components/V8EntryEnhancement.jsx",
+      "src/components/lanyard/LICENSE.md",
+      "src/components/lanyard/Lanyard.css",
+      "src/components/lanyard/Lanyard.jsx",
+      "src/components/react-bits/GlareHover.css",
+      "src/components/react-bits/GlareHover.jsx",
+      "src/components/react-bits/LICENSE.md",
+      "src/components/react-bits/PROVENANCE.md",
+      "src/components/react-bits/v8/AnimatedContent.jsx",
+      "src/components/react-bits/v8/DotGrid.css",
+      "src/components/react-bits/v8/DotGrid.jsx",
+      "src/components/react-bits/v8/FadeContent.jsx",
+      "src/components/react-bits/v8/LICENSE.md",
+      "src/components/react-bits/v8/PROVENANCE.md",
+      "src/components/react-bits/v8/SwarmCursor.css",
+      "src/components/react-bits/v8/SwarmCursor.jsx",
+      "src/content/competitions/astra-honda-sdgs-future-leaders-2026.json",
+      "src/content/competitions/example-automation.json",
+      "src/content/competitions/example-control.json",
+      "src/content/competitions/example-iot.json",
+      "src/content/competitions/example-robotics.json",
+      "src/content/competitions/fnc-robot-transporter-2026.json",
+      "src/content/competitions/technocorner-transporter-2025.json",
+      "src/content/credential-samples/sample-layout-1.json",
+      "src/content/credential-samples/sample-layout-2.json",
+      "src/content/credentials/.gitkeep",
+      "src/content/credentials/aston-ojt.json",
+      "src/content/credentials/astra-honda-sdgs-future-leaders-2026.json",
+      "src/content/credentials/autocad-electrical-2025.json",
+      "src/content/credentials/autocad-industrial-2026.json",
+      "src/content/credentials/data-analytics.json",
+      "src/content/credentials/electrical-training-2023.json",
+      "src/content/credentials/fnc-robot-transporter-2026.json",
+      "src/content/credentials/ic3-digital-literacy.json",
+      "src/content/credentials/lsk-kebtke.json",
+      "src/content/credentials/pijar-olimpiade-siswa-cerdas-2022.json",
+      "src/content/credentials/plc-maintenance.json",
+      "src/content/credentials/samsung-code-kickstart-2026.json",
+      "src/content/credentials/startup-101-panitia-2025.json",
+      "src/content/credentials/technocorner-transporter-2025.json",
+      "src/content/education/.gitkeep",
+      "src/content/education/electrical-training-2023.json",
+      "src/content/education/kemala-bhayangkari.json",
+      "src/content/education/smkn-5-jakarta.json",
+      "src/content/education/upnvj.json",
+      "src/content/experience/.gitkeep",
+      "src/content/sections/.gitkeep",
+      "src/content/sections/about.md",
+      "src/content/site/contact.json",
+      "src/content/site/settings.json",
+      "src/content/skills/.gitkeep",
+      "src/content/software/altium.json",
+      "src/content/software/arduino-ide.json",
+      "src/content/software/fusion.json",
+      "src/content/software/matlab.json",
+      "src/content/software/proteus.json",
+      "src/content/software/stm32cube.json",
+      "src/content/software/tia-portal.json",
+      "src/data/lanyard.ts",
+      "src/layouts/PortfolioLayout.astro",
+      "src/layouts/PortfolioLayoutV3.astro",
+      "src/lib/ambient-gradient.ts",
+      "src/lib/competition-state.mjs",
+      "src/lib/credential-pagination.ts",
+      "src/lib/experience-caption-state.mjs",
+      "src/lib/experience-coverflow.ts",
+      "src/lib/lanyard-startup-state.mjs",
+      "src/lib/project-categories.ts",
+      "src/lib/project-motion.ts",
+      "src/lib/projects.ts",
+      "src/lib/raf-owner.ts",
+      "src/lib/skills-state.ts",
+      "src/lib/urls.ts",
+      "src/lib/v6-entrance-state.mjs",
+      "src/lib/v8-entry-state.mjs",
+      "src/pages/index.astro",
+      "src/pages/projects/[slug].astro",
+      "src/pages/projects/index.astro",
+      "src/pages/robots.txt.ts",
+      "src/pages/sitemap.xml.ts",
+      "src/scripts/site-ui.ts",
+      "src/scripts/v6-entrance.ts",
+      "src/scripts/v7-competitions.ts",
+      "src/scripts/v8-entry.ts",
+      "src/styles/global.css",
+      "tests/certificate-import.test.mjs",
+      "tests/competition-import.test.mjs",
+      "tests/competition-state.test.mjs",
+      "tests/content-validation.test.mjs",
+      "tests/credential-pagination.test.mjs",
+      "tests/v6-entrance.test.mjs",
+      "tests/v8-entry.test.mjs",
+      "tsconfig.json"
+    ],
+    "changed": [
+      "scripts/v3-content-validation.mjs",
+      "src/components/HomePageV3.astro",
+      "src/content.config.ts",
+      "src/content/experience/aston-ojt.json",
+      "src/content/experience/electrical-competition.json",
+      "src/content/experience/electrician-gathering.json",
+      "src/content/experience/hari-listrik-webinar.json",
+      "src/content/experience/ksm-iot.json",
+      "src/content/experience/ksm-mekatronika.json",
+      "src/content/experience/seminar-mosfet.json",
+      "src/content/experience/startup-101.json",
+      "src/content/experience/synergy-fest.json",
+      "src/content/projects/aquasync-ph-stabilizer.md",
+      "src/content/projects/fuzzy-fire-suppression.md",
+      "src/content/projects/kafe-kekinian-pos.md",
+      "src/content/projects/lora-sentinel.md",
+      "src/content/projects/smart-trash-bin.md",
+      "src/content/site/profile.json",
+      "src/content/skill-groups/electrical-control.json",
+      "src/content/skill-groups/embedded-electronics.json",
+      "src/content/skill-groups/media-documentation.json",
+      "src/content/skill-groups/programming-data.json",
+      "src/content/skills/circuit-analysis.json",
+      "src/content/skills/editing.json",
+      "src/content/skills/electrical-diagrams.json",
+      "src/content/skills/electrical-engineering.json",
+      "src/content/skills/electrical-installations.json",
+      "src/content/skills/embedded-learning.json",
+      "src/content/skills/machine-learning-learning.json",
+      "src/content/skills/plc.json",
+      "src/content/skills/proteus-pcb-learning.json",
+      "src/content/skills/python.json",
+      "src/lib/i18n.ts",
+      "src/lib/project-categories.json",
+      "src/scripts/v3-ui.ts",
+      "src/styles/v3.css",
+      "tests/cv-content.test.mjs",
+      "tests/v3-content-validation.test.mjs",
+      "tests/v5-interactions.test.mjs"
+    ],
+    "added": [
+      "public/assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
+      "public/assets/experience/aston-ojt-credential.webp",
+      "public/assets/experience/aston-ojt-photo.webp",
+      "public/assets/experience/hari-listrik-webinar.webp",
+      "public/assets/experience/intelligent-control-research.png",
+      "public/assets/experience/ksm-iot.webp",
+      "public/assets/experience/ksm-mekatronika.webp",
+      "public/assets/experience/synergy-fest.webp",
+      "public/assets/projects/plc-multi-elevator.webp",
+      "public/assets/skills/group-automation-instrumentation.webp",
+      "public/assets/skills/group-electrical-control.webp",
+      "public/assets/skills/group-embedded-electronics.webp",
+      "public/assets/skills/group-programming-data.webp",
+      "src/content/experience/intelligent-control-research.json",
+      "src/content/projects/plc-multi-elevator.md",
+      "src/content/skill-groups/automation-instrumentation.json",
+      "src/content/skills/altium-pcb-design.json",
+      "src/content/skills/control-systems.json",
+      "src/content/skills/cpp.json",
+      "src/content/skills/electrical-maintenance.json",
+      "tests/profile-refresh.test.mjs"
+    ],
+    "protectedPaths": [
+      "public/assets/certificates/aston-ojt-page-1.webp",
+      "public/assets/certificates/aston-ojt-page-2.webp",
+      "public/assets/certificates/aston-ojt-preview.webp",
+      "public/assets/certificates/aston-ojt.pdf",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-page-1.webp",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-preview.webp",
+      "public/assets/certificates/astra-honda-sdgs-future-leaders-2026.pdf",
+      "public/assets/certificates/autocad-electrical-2025-page-1.webp",
+      "public/assets/certificates/autocad-electrical-2025-page-2.webp",
+      "public/assets/certificates/autocad-electrical-2025-preview.webp",
+      "public/assets/certificates/autocad-electrical-2025.pdf",
+      "public/assets/certificates/autocad-industrial-2026-page-1.webp",
+      "public/assets/certificates/autocad-industrial-2026-page-2.webp",
+      "public/assets/certificates/autocad-industrial-2026-preview.webp",
+      "public/assets/certificates/autocad-industrial-2026.pdf",
+      "public/assets/certificates/data-analytics-page-1.webp",
+      "public/assets/certificates/data-analytics-preview.webp",
+      "public/assets/certificates/data-analytics.pdf",
+      "public/assets/certificates/electrical-training-2023-page-1.webp",
+      "public/assets/certificates/electrical-training-2023-page-2.webp",
+      "public/assets/certificates/electrical-training-2023-preview.webp",
+      "public/assets/certificates/electrical-training-2023.pdf",
+      "public/assets/certificates/fnc-robot-transporter-2026-page-1.webp",
+      "public/assets/certificates/fnc-robot-transporter-2026-preview.webp",
+      "public/assets/certificates/fnc-robot-transporter-2026.pdf",
+      "public/assets/certificates/ic3-digital-literacy-page-1.webp",
+      "public/assets/certificates/ic3-digital-literacy-preview.webp",
+      "public/assets/certificates/ic3-digital-literacy.pdf",
+      "public/assets/certificates/lsk-kebtke-page-1.webp",
+      "public/assets/certificates/lsk-kebtke-page-2.webp",
+      "public/assets/certificates/lsk-kebtke-preview.webp",
+      "public/assets/certificates/lsk-kebtke.pdf",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-page-1.webp",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-preview.webp",
+      "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022.pdf",
+      "public/assets/certificates/plc-maintenance-page-1.webp",
+      "public/assets/certificates/plc-maintenance-page-2.webp",
+      "public/assets/certificates/plc-maintenance-preview.webp",
+      "public/assets/certificates/plc-maintenance.pdf",
+      "public/assets/certificates/samsung-code-kickstart-2026-page-1.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026-page-2.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026-preview.webp",
+      "public/assets/certificates/samsung-code-kickstart-2026.pdf",
+      "public/assets/certificates/startup-101-panitia-2025-page-1.webp",
+      "public/assets/certificates/startup-101-panitia-2025-preview.webp",
+      "public/assets/certificates/startup-101-panitia-2025.pdf",
+      "public/assets/certificates/technocorner-transporter-2025-page-1.webp",
+      "public/assets/certificates/technocorner-transporter-2025-preview.webp",
+      "public/assets/certificates/technocorner-transporter-2025.pdf",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+      "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+      "public/assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+      "public/assets/competitions/technocorner-transporter-2025-1-arena.webp",
+      "public/assets/competitions/technocorner-transporter-2025-2-team.webp",
+      "public/assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+      "public/assets/documents/cv-muhammad-fajar-sodik-id.pdf",
+      "public/assets/documents/cv-muhammad-fajar-sodik.pdf",
+      "src/components/AboutEffects.jsx",
+      "src/components/AboutLanyard.jsx",
+      "src/components/CompetitionSection.astro",
+      "src/content/competitions/astra-honda-sdgs-future-leaders-2026.json",
+      "src/content/competitions/example-automation.json",
+      "src/content/competitions/example-control.json",
+      "src/content/competitions/example-iot.json",
+      "src/content/competitions/example-robotics.json",
+      "src/content/competitions/fnc-robot-transporter-2026.json",
+      "src/content/competitions/technocorner-transporter-2025.json",
+      "src/content/credentials/.gitkeep",
+      "src/content/credentials/aston-ojt.json",
+      "src/content/credentials/astra-honda-sdgs-future-leaders-2026.json",
+      "src/content/credentials/autocad-electrical-2025.json",
+      "src/content/credentials/autocad-industrial-2026.json",
+      "src/content/credentials/data-analytics.json",
+      "src/content/credentials/electrical-training-2023.json",
+      "src/content/credentials/fnc-robot-transporter-2026.json",
+      "src/content/credentials/ic3-digital-literacy.json",
+      "src/content/credentials/lsk-kebtke.json",
+      "src/content/credentials/pijar-olimpiade-siswa-cerdas-2022.json",
+      "src/content/credentials/plc-maintenance.json",
+      "src/content/credentials/samsung-code-kickstart-2026.json",
+      "src/content/credentials/startup-101-panitia-2025.json",
+      "src/content/credentials/technocorner-transporter-2025.json",
+      "src/content/education/.gitkeep",
+      "src/content/education/electrical-training-2023.json",
+      "src/content/education/kemala-bhayangkari.json",
+      "src/content/education/smkn-5-jakarta.json",
+      "src/content/education/upnvj.json",
+      "src/content/software/altium.json",
+      "src/content/software/arduino-ide.json",
+      "src/content/software/fusion.json",
+      "src/content/software/matlab.json",
+      "src/content/software/proteus.json",
+      "src/content/software/stm32cube.json",
+      "src/content/software/tia-portal.json",
+      "src/lib/v8-entry-state.mjs",
+      "src/scripts/v7-competitions.ts",
+      "src/scripts/v8-entry.ts",
+      "tests/v8-entry.test.mjs"
+    ]
+  },
+  "stagePaths": [
+    "docs/CERTIFICATE-DESIGN-REVIEW.md",
+    "docs/CERTIFICATE-IMPLEMENTATION.md",
+    "docs/CERTIFICATE-INVENTORY.md",
+    "docs/CERTIFICATES-2026-11-18-BRIEF.md",
+    "docs/CHECKPOINT-CERTIFICATES.md",
+    "docs/CHECKPOINT-COMPETITIONS.md",
+    "docs/CHECKPOINT-PROFILE-REFRESH.md",
+    "docs/COMPETITION-DESIGN-REVIEW.md",
+    "docs/COMPETITION-IMPLEMENTATION.md",
+    "docs/COMPETITION-INVENTORY.md",
+    "docs/COMPETITIONS-2026-11-18-BRIEF.md",
+    "docs/CONTENT-GUIDE.md",
+    "docs/PROFILE-REFRESH-2026-11-18-BRIEF.md",
+    "docs/PROFILE-REFRESH-DESIGN-REVIEW.md",
+    "docs/PROFILE-REFRESH-IMPLEMENTATION.md",
+    "docs/PROFILE-REFRESH-INVENTORY.md",
+    "docs/PROFILE-REFRESH-RELEASE.md",
+    "docs/PROFILE-REFRESH-SOURCE-INDEX.json",
+    "public/assets/certificates/aston-ojt-page-1.webp",
+    "public/assets/certificates/aston-ojt-page-2.webp",
+    "public/assets/certificates/aston-ojt-preview.webp",
+    "public/assets/certificates/aston-ojt.pdf",
+    "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-page-1.webp",
+    "public/assets/certificates/astra-honda-sdgs-future-leaders-2026-preview.webp",
+    "public/assets/certificates/astra-honda-sdgs-future-leaders-2026.pdf",
+    "public/assets/certificates/autocad-electrical-2025-page-1.webp",
+    "public/assets/certificates/autocad-electrical-2025-page-2.webp",
+    "public/assets/certificates/autocad-electrical-2025-preview.webp",
+    "public/assets/certificates/autocad-electrical-2025.pdf",
+    "public/assets/certificates/autocad-industrial-2026-page-1.webp",
+    "public/assets/certificates/autocad-industrial-2026-page-2.webp",
+    "public/assets/certificates/autocad-industrial-2026-preview.webp",
+    "public/assets/certificates/autocad-industrial-2026.pdf",
+    "public/assets/certificates/data-analytics-page-1.webp",
+    "public/assets/certificates/data-analytics-preview.webp",
+    "public/assets/certificates/data-analytics.pdf",
+    "public/assets/certificates/electrical-training-2023-page-1.webp",
+    "public/assets/certificates/electrical-training-2023-page-2.webp",
+    "public/assets/certificates/electrical-training-2023-preview.webp",
+    "public/assets/certificates/electrical-training-2023.pdf",
+    "public/assets/certificates/fnc-robot-transporter-2026-page-1.webp",
+    "public/assets/certificates/fnc-robot-transporter-2026-preview.webp",
+    "public/assets/certificates/fnc-robot-transporter-2026.pdf",
+    "public/assets/certificates/ic3-digital-literacy-page-1.webp",
+    "public/assets/certificates/ic3-digital-literacy-preview.webp",
+    "public/assets/certificates/ic3-digital-literacy.pdf",
+    "public/assets/certificates/lsk-kebtke-page-1.webp",
+    "public/assets/certificates/lsk-kebtke-page-2.webp",
+    "public/assets/certificates/lsk-kebtke-preview.webp",
+    "public/assets/certificates/lsk-kebtke.pdf",
+    "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-page-1.webp",
+    "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022-preview.webp",
+    "public/assets/certificates/pijar-olimpiade-siswa-cerdas-2022.pdf",
+    "public/assets/certificates/plc-maintenance-page-1.webp",
+    "public/assets/certificates/plc-maintenance-page-2.webp",
+    "public/assets/certificates/plc-maintenance-preview.webp",
+    "public/assets/certificates/plc-maintenance.pdf",
+    "public/assets/certificates/samsung-code-kickstart-2026-page-1.webp",
+    "public/assets/certificates/samsung-code-kickstart-2026-page-2.webp",
+    "public/assets/certificates/samsung-code-kickstart-2026-preview.webp",
+    "public/assets/certificates/samsung-code-kickstart-2026.pdf",
+    "public/assets/certificates/startup-101-panitia-2025-page-1.webp",
+    "public/assets/certificates/startup-101-panitia-2025-preview.webp",
+    "public/assets/certificates/startup-101-panitia-2025.pdf",
+    "public/assets/certificates/technocorner-transporter-2025-page-1.webp",
+    "public/assets/certificates/technocorner-transporter-2025-preview.webp",
+    "public/assets/certificates/technocorner-transporter-2025.pdf",
+    "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+    "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+    "public/assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+    "public/assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+    "public/assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+    "public/assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+    "public/assets/competitions/technocorner-transporter-2025-1-arena.webp",
+    "public/assets/competitions/technocorner-transporter-2025-2-team.webp",
+    "public/assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+    "public/assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
+    "public/assets/experience/aston-ojt-credential.webp",
+    "public/assets/experience/aston-ojt-photo.webp",
+    "public/assets/experience/hari-listrik-webinar.webp",
+    "public/assets/experience/intelligent-control-research.png",
+    "public/assets/experience/ksm-iot.webp",
+    "public/assets/experience/ksm-mekatronika.webp",
+    "public/assets/experience/synergy-fest.webp",
+    "public/assets/projects/plc-multi-elevator.webp",
+    "public/assets/skills/group-automation-instrumentation.webp",
+    "public/assets/skills/group-electrical-control.webp",
+    "public/assets/skills/group-embedded-electronics.webp",
+    "public/assets/skills/group-programming-data.webp",
+    "scripts/v3-content-validation.mjs",
+    "src/components/CompetitionSection.astro",
+    "src/components/HomePageV3.astro",
+    "src/content.config.ts",
+    "src/content/competitions/astra-honda-sdgs-future-leaders-2026.json",
+    "src/content/competitions/example-automation.json",
+    "src/content/competitions/example-control.json",
+    "src/content/competitions/example-iot.json",
+    "src/content/competitions/example-robotics.json",
+    "src/content/competitions/fnc-robot-transporter-2026.json",
+    "src/content/competitions/technocorner-transporter-2025.json",
+    "src/content/credential-samples/sample-layout-1.json",
+    "src/content/credential-samples/sample-layout-2.json",
+    "src/content/credentials/aston-ojt.json",
+    "src/content/credentials/astra-honda-sdgs-future-leaders-2026.json",
+    "src/content/credentials/autocad-electrical-2025.json",
+    "src/content/credentials/autocad-industrial-2026.json",
+    "src/content/credentials/data-analytics.json",
+    "src/content/credentials/electrical-training-2023.json",
+    "src/content/credentials/fnc-robot-transporter-2026.json",
+    "src/content/credentials/ic3-digital-literacy.json",
+    "src/content/credentials/lsk-kebtke.json",
+    "src/content/credentials/pijar-olimpiade-siswa-cerdas-2022.json",
+    "src/content/credentials/plc-maintenance.json",
+    "src/content/credentials/samsung-code-kickstart-2026.json",
+    "src/content/credentials/startup-101-panitia-2025.json",
+    "src/content/credentials/technocorner-transporter-2025.json",
+    "src/content/experience/aston-ojt.json",
+    "src/content/experience/electrical-competition.json",
+    "src/content/experience/electrician-gathering.json",
+    "src/content/experience/hari-listrik-webinar.json",
+    "src/content/experience/intelligent-control-research.json",
+    "src/content/experience/ksm-iot.json",
+    "src/content/experience/ksm-mekatronika.json",
+    "src/content/experience/seminar-mosfet.json",
+    "src/content/experience/startup-101.json",
+    "src/content/experience/synergy-fest.json",
+    "src/content/projects/aquasync-ph-stabilizer.md",
+    "src/content/projects/fuzzy-fire-suppression.md",
+    "src/content/projects/kafe-kekinian-pos.md",
+    "src/content/projects/lora-sentinel.md",
+    "src/content/projects/plc-multi-elevator.md",
+    "src/content/projects/smart-trash-bin.md",
+    "src/content/site/profile.json",
+    "src/content/skill-groups/automation-instrumentation.json",
+    "src/content/skill-groups/electrical-control.json",
+    "src/content/skill-groups/embedded-electronics.json",
+    "src/content/skill-groups/media-documentation.json",
+    "src/content/skill-groups/programming-data.json",
+    "src/content/skills/altium-pcb-design.json",
+    "src/content/skills/circuit-analysis.json",
+    "src/content/skills/control-systems.json",
+    "src/content/skills/cpp.json",
+    "src/content/skills/editing.json",
+    "src/content/skills/electrical-diagrams.json",
+    "src/content/skills/electrical-engineering.json",
+    "src/content/skills/electrical-installations.json",
+    "src/content/skills/electrical-maintenance.json",
+    "src/content/skills/embedded-learning.json",
+    "src/content/skills/machine-learning-learning.json",
+    "src/content/skills/plc.json",
+    "src/content/skills/proteus-pcb-learning.json",
+    "src/content/skills/python.json",
+    "src/lib/i18n.ts",
+    "src/lib/project-categories.json",
+    "src/scripts/v3-ui.ts",
+    "src/scripts/v7-competitions.ts",
+    "src/styles/v3.css",
+    "tests/certificate-import.test.mjs",
+    "tests/competition-import.test.mjs",
+    "tests/cv-content.test.mjs",
+    "tests/profile-refresh.test.mjs",
+    "tests/v3-content-validation.test.mjs",
+    "tests/v5-interactions.test.mjs"
+  ],
+  "historicalUntrackedExcluded": [
+    "docs/CHECKPOINT-V3.md",
+    "docs/CHECKPOINT-V4.md",
+    "docs/CHECKPOINT-V5.md",
+    "docs/CHECKPOINT-V6.md",
+    "docs/CHECKPOINT-V8.md",
+    "docs/CONTENT-AUDIT.md",
+    "docs/CONTENT-CV-AUDIT.md",
+    "docs/CONTENT-V2-REVIEW.md",
+    "docs/DEPLOY-PLAN.md",
+    "docs/DESIGN-UI-V2.md",
+    "docs/DESIGN-UI.md",
+    "docs/IMPLEMENTATION-V2.md",
+    "docs/PLANNER.md",
+    "docs/QA-UI.md",
+    "docs/QA-V2.md",
+    "docs/REVISION-PLAN.md",
+    "docs/V3-CONTENT-REVIEW.md",
+    "docs/V3-CV-REVIEW.md",
+    "docs/V3-QA-FINAL.md",
+    "docs/V3-RESUME-ACCEPTANCE.md",
+    "docs/V3-RESUME-DESIGN-REVIEW.md",
+    "docs/V4-DESIGN.md",
+    "docs/V4-PLAN.md",
+    "docs/V4-REVISION-BRIEF.md",
+    "docs/V4-VISUAL-REVIEW.md",
+    "docs/V5-BUGFIX-BRIEF.md",
+    "docs/V5-DESIGN.md",
+    "docs/V5-LATEST-USER-REVISIONS.md",
+    "docs/V5-PLAN.md",
+    "docs/V5-RESUME-DECISIONS.md",
+    "docs/V5-SKILL-GROUPING.md",
+    "docs/V5-VISUAL-REVIEW.md",
+    "docs/V6-ACCOUNT-DESIGN-AUDIT.md",
+    "docs/V6-ACCOUNT-RESUME-AUDIT.md",
+    "docs/V6-ANIMATION-BRIEF.md",
+    "docs/V6-CURRENT-HANDOVER.md",
+    "docs/V6-DESIGN.md",
+    "docs/V6-FINAL-DESIGN-REVIEW.md",
+    "docs/V6-FOUR-BUGS-CHECKPOINT.md",
+    "docs/V6-FOUR-BUGS-DESIGN.md",
+    "docs/V6-FOUR-BUGS-PLAN.md",
+    "docs/V6-INBOX-REFERENCE.md",
+    "docs/V6-PAUSED-USER-REVISIONS.md",
+    "docs/V6-PLAN.md",
+    "docs/V6-RESUME-BRIEF.md",
+    "docs/V6-RESUME-DESIGN.md",
+    "docs/V6-RESUME-PLAN.md",
+    "docs/V6-VIDEO-DESIGN-REVIEW.md",
+    "docs/V6-VIDEO-ISSUE-ANALYSIS.md",
+    "docs/V6-WORKER-CHECKPOINT.md",
+    "docs/V8-COORDINATOR-DECISIONS.md",
+    "docs/V8-DESIGN.md",
+    "docs/V8-FINAL-REVIEW-READINESS.md",
+    "docs/V8-MOTION-REVISION-DESIGN.md",
+    "docs/V8-MOTION-REVISION-PLAN.md",
+    "docs/V8-PLAN.md",
+    "docs/V8-RECOVERY-DESIGN.md",
+    "docs/V8-RECOVERY-PLANNER.md",
+    "docs/V8-RESUME-DESIGN-2026-11-16.md",
+    "docs/V8-RESUME-PLANNER-2026-11-16.md",
+    "docs/V8-REVISION-BRIEF.md"
+  ],
+  "acceptedVisualSourceIdentity": "60a4adba177ef7887e5cc34fd65adaa554f22ae316fec8dc02d8cb60c5b2174f",
+  "whitespaceProjection": {
+    "approval": "msg_cf09111e9695",
+    "changedSourcePath": "src/content/projects/plc-multi-elevator.md",
+    "operation": "Remove one trailing empty line at EOF; substantive content and build unchanged"
+  }
+}

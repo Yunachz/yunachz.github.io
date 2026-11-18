@@ -1,0 +1,34 @@
+{
+  "categoryId": "programming",
+  "copy": {
+    "id": {
+      "title": "C++",
+      "shortLabel": "C++",
+      "summary": "Menulis firmware C++ untuk ESP32: pembacaan sensor, komunikasi, inferensi fuzzy, dan kendali aktuator.",
+      "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
+    },
+    "en": {
+      "title": "C++",
+      "shortLabel": "C++",
+      "summary": "Writing C++ firmware for ESP32 sensor reading, communication, fuzzy inference, and actuator control.",
+      "imageAlt": "Temporary anime-style character illustration in abstract lighting."
+    }
+  },
+  "media": {
+    "src": "/assets/placeholders/gggggg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "kind": "placeholder"
+  },
+  "projectSlugs": [
+    "fuzzy-fire-suppression",
+    "smart-trash-bin",
+    "lora-sentinel",
+    "aquasync-ph-stabilizer"
+  ],
+  "sourcePages": [
+    1
+  ],
+  "order": 90,
+  "draft": false
+}

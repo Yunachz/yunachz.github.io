@@ -18,7 +18,7 @@
         "Memeriksa kondisi panel hotel, chiller dan freezer, tekanan gas, serta APAR.",
         "Melakukan perawatan area hotel saat terjadi kerusakan."
       ],
-      "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
+      "imageAlt": "Tiga orang berfoto bersama di depan cermin untuk dokumentasi pengalaman OJT ASTON Kemayoran City Hotel."
     },
     "en": {
       "category": "On-the-job training",
@@ -31,18 +31,19 @@
         "Checked hotel panels, chillers and freezers, gas pressure, and fire extinguishers.",
         "Carried out maintenance in hotel areas when damage occurred."
       ],
-      "imageAlt": "Temporary illustration; not activity documentation."
+      "imageAlt": "Three people photographed together in a mirror for the ASTON Kemayoran City Hotel OJT experience."
     }
   },
   "media": {
-    "src": "/assets/placeholders/gggggg.jpg",
-    "width": 1920,
-    "height": 1080,
-    "kind": "placeholder"
+    "src": "/assets/experience/aston-ojt-photo.webp",
+    "width": 1200,
+    "height": 885,
+    "kind": "photo"
   },
   "sourcePages": [
     1
   ],
   "order": 10,
-  "draft": false
+  "draft": false,
+  "mediaFit": "cover"
 }

@@ -2,7 +2,7 @@
   "kind": "profile",
   "name": "Muhammad Fajar Sodik",
   "location": "Jakarta, Indonesia",
-  "gpa": 3.72,
+  "gpa": 3.74,
   "languages": [
     {
       "id": "indonesian",
@@ -30,23 +30,25 @@
   "copy": {
     "id": {
       "field": "Mahasiswa Teknik Elektro · UPN Veteran Jakarta",
-      "summary": "Saya mendalami instalasi listrik dan sistem kendali melalui proyek, perkuliahan, kegiatan organisasi, dan pengalaman OJT di ASTON Kemayoran City Hotel.",
-      "cvSummary": "Saya mahasiswa Universitas Pembangunan Nasional Veteran Jakarta pada program S1 Teknik Elektro. Saya memiliki pengalaman praktik kerja di Engineering Department ASTON Kemayoran City Hotel. Saya dapat merangkai instalasi penerangan dan motor listrik, menggunakan programmable logic controller (PLC), serta membaca diagram pengawatan. Saya dapat bekerja dalam tim dan menyelesaikan masalah. Saya berminat pada peluang karier di bidang teknik elektro.",
+      "summary": "Saya mahasiswa Teknik Elektro yang mengembangkan kemampuan perawatan listrik, sistem kendali, dan embedded melalui proyek serta pengalaman OJT di ASTON Kemayoran City Hotel.",
+      "cvSummary": "Saya mahasiswa S1 Teknik Elektro di Universitas Pembangunan Nasional Veteran Jakarta dengan pengalaman praktik perawatan listrik, sistem kendali berbasis PLC, dan aplikasi mikrokontroler. Saya mengembangkan kemampuan analisis rangkaian, skematik listrik, serta pemrograman Python dan C++ melalui proyek dan kegiatan organisasi, dengan minat pada machine learning, kendali, embedded, dan IoT.",
       "photoAlt": "Muhammad Fajar Sodik mengenakan seragam biru di luar ruangan"
     },
     "en": {
       "field": "Electrical Engineering student · UPN Veteran Jakarta",
-      "summary": "I explore electrical installations and control systems through coursework, projects, student organizations, and on-the-job training at ASTON Kemayoran City Hotel.",
-      "cvSummary": "I am an undergraduate Electrical Engineering student at Universitas Pembangunan Nasional Veteran Jakarta. I have on-the-job training experience in the Engineering Department at ASTON Kemayoran City Hotel. I can assemble lighting and electric motor installations, use programmable logic controllers (PLCs), and read wiring diagrams. I work well in a team and can solve problems. I am interested in career opportunities in electrical engineering.",
+      "summary": "I study Electrical Engineering and develop skills in electrical maintenance, control systems, and embedded systems through projects and on-the-job training at ASTON Kemayoran City Hotel.",
+      "cvSummary": "I am an undergraduate Electrical Engineering student at Universitas Pembangunan Nasional Veteran Jakarta with practical experience in electrical maintenance, PLC-based control systems, and microcontroller applications. I develop circuit analysis, electrical schematic, Python and C++ skills through engineering projects and organizational activities, with an interest in machine learning, control, embedded systems, and IoT.",
       "photoAlt": "Muhammad Fajar Sodik wearing a blue uniform outdoors"
     }
   },
   "photo": "assets/profile/muhammad-fajar-sodik.webp",
   "photoWidth": 853,
   "photoHeight": 1600,
-  "cv": "assets/documents/cv-muhammad-fajar-sodik.pdf",
+  "cv": "assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
   "cvByLocale": {
-    "id": "assets/documents/cv-muhammad-fajar-sodik-id.pdf",
-    "en": "assets/documents/cv-muhammad-fajar-sodik.pdf"
-  }
+    "id": "assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf",
+    "en": "assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf"
+  },
+  "gpaScale": 4,
+  "cvLanguage": "en"
 }

@@ -1,0 +1,53 @@
+{
+  "order": 30,
+  "draft": false,
+  "isDummy": false,
+  "outcome": "participant",
+  "copy": {
+    "id": {
+      "title": "Technocorner 2025 — Transporter Competition",
+      "status": "Belum meraih penghargaan — terus belajar dan berkembang.",
+      "description": "Mengikuti Transporter Competition pada Technocorner 2025, 27 Juni 2025. Dokumentasi kegiatan menampilkan suasana arena robot dan kebersamaan tim di luar ruangan."
+    },
+    "en": {
+      "title": "Technocorner 2025 — Transporter Competition",
+      "status": "No award this time — continuing to learn and grow.",
+      "description": "Participated in the Transporter Competition at Technocorner 2025 on 27 June 2025. The event documentation shows a robot arena and the team spending time together outdoors."
+    }
+  },
+  "photos": [
+    {
+      "width": 1280,
+      "height": 999,
+      "kind": "photo",
+      "alt": {
+        "id": "Suasana arena robot berbatas lingkaran putih dengan peserta dan penonton dalam dokumentasi Technocorner 2025.",
+        "en": "Robot arena with a white circular boundary, participants and onlookers in the Technocorner 2025 documentation."
+      },
+      "src": "/assets/competitions/technocorner-transporter-2025-1-arena.webp",
+      "fit": "cover"
+    },
+    {
+      "width": 1280,
+      "height": 1044,
+      "kind": "photo",
+      "alt": {
+        "id": "Foto kebersamaan tim di luar ruangan dalam dokumentasi Technocorner 2025.",
+        "en": "Outdoor team photo in the Technocorner 2025 documentation."
+      },
+      "src": "/assets/competitions/technocorner-transporter-2025-2-team.webp",
+      "fit": "cover"
+    },
+    {
+      "width": 1005,
+      "height": 696,
+      "kind": "photo",
+      "alt": {
+        "id": "Sertifikat partisipasi Muhammad Fajar Sodik pada Transporter Competition, Technocorner 2025, 27 Juni 2025.",
+        "en": "Participation certificate for Muhammad Fajar Sodik in the Transporter Competition at Technocorner 2025 on 27 June 2025."
+      },
+      "src": "/assets/competitions/technocorner-transporter-2025-3-certificate.webp",
+      "fit": "contain"
+    }
+  ]
+}

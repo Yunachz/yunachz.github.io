@@ -27,12 +27,12 @@ const titleId = id('competitions.title');
       </span></span></h2>
       <p data-v8-motion="fade" data-v8-fade-target data-v8-entry="competitions:intro"><span class="v8-entry__animated" data-v8-animated-target><span class="v8-entry__mist" {...copyAttrs(id('competitions.intro'), en('competitions.intro'))}>{id('competitions.intro')}</span></span></p>
     </div>
-    <div class="competition-pagination" data-competition-pagination data-v8-motion="fade" data-v8-fade-target data-v8-entry="competitions:pagination" hidden><div class="v8-entry__animated v8-entry__row" data-v8-animated-target><div class="v8-entry__mist">
+    <div class="competition-pagination" data-competition-pagination data-v8-motion="fade" data-v8-fade-target data-v8-entry="competitions:pagination" hidden={pages.length === 0}><div class="v8-entry__animated v8-entry__row" data-v8-animated-target><div class="v8-entry__mist">
       <span class="competition-pagination__status" data-competition-page-status role="status" aria-live="polite">{id('competitions.page', { index: 1, count: pages.length })}</span>
-      <button class="icon-button" type="button" data-competition-previous aria-label={id('competitions.previousPage')} {...ariaAttrs(id('competitions.previousPage'), en('competitions.previousPage'))}>
+      <button class="icon-button" type="button" data-competition-previous disabled aria-label={id('competitions.previousPage')} {...ariaAttrs(id('competitions.previousPage'), en('competitions.previousPage'))}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </button>
-      <button class="icon-button" type="button" data-competition-next aria-label={id('competitions.nextPage')} {...ariaAttrs(id('competitions.nextPage'), en('competitions.nextPage'))}>
+      <button class="icon-button" type="button" data-competition-next disabled={pages.length <= 1} aria-label={id('competitions.nextPage')} {...ariaAttrs(id('competitions.nextPage'), en('competitions.nextPage'))}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div></div></div>
@@ -65,7 +65,7 @@ const titleId = id('competitions.title');
                             loading={photoIndex === 0 ? 'lazy' : 'lazy'}
                             decoding="async"
                             draggable="false"
-                            style={`--photo-rank: ${photoIndex}`}
+                            style={`--photo-rank: ${photoIndex}; --photo-fit: ${photo.fit ?? 'cover'}`}
                           />
                         ))}
                       </div>

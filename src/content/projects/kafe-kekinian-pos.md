@@ -31,7 +31,7 @@ media:
   width: 1920
   height: 1080
   kind: placeholder
-draft: false
+draft: true
 featured: false
 order: 50
 tags:

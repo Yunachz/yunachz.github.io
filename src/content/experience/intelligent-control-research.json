@@ -1,0 +1,33 @@
+{
+  "categoryId": "research",
+  "organization": "Tim riset intelligent control system",
+  "dates": {
+    "start": "2026-10",
+    "kind": "ongoing"
+  },
+  "copy": {
+    "id": {
+      "category": "Riset",
+      "summary": "Bergabung dengan tim riset intelligent control system sejak Oktober 2026.",
+      "details": [],
+      "imageAlt": "Logo UPN Veteran Jakarta pada latar putih untuk tim riset intelligent control system; bukan foto kegiatan."
+    },
+    "en": {
+      "category": "Research",
+      "summary": "Part of the intelligent control system research team since October 2026.",
+      "details": [],
+      "imageAlt": "UPN Veteran Jakarta logo on a white background for the intelligent control system research team; not an activity photograph."
+    }
+  },
+  "media": {
+    "src": "/assets/experience/intelligent-control-research.png",
+    "width": 300,
+    "height": 169,
+    "kind": "photo"
+  },
+  "mediaFit": "contain",
+  "mediaBackground": "white",
+  "sourcePages": [],
+  "order": 60,
+  "draft": false
+}

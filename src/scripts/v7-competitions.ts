@@ -343,7 +343,7 @@ if (section && viewport && track && pages.length > 0) {
     section.querySelectorAll<HTMLElement>('[data-competition-deck]').forEach(initializeDeck);
     section.dataset.enhanced = 'true';
     updatePage(0, false);
-    if (pagination) pagination.hidden = pages.length <= 1;
+    if (pagination) pagination.hidden = pages.length === 0;
     previousButton?.addEventListener('click', () => updatePage(currentPage - 1));
     nextButton?.addEventListener('click', () => updatePage(currentPage + 1));
     pagination?.addEventListener('keydown', (event) => {

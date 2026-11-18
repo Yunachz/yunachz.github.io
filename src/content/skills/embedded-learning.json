@@ -1,16 +1,16 @@
 {
-  "categoryId": "learning",
+  "categoryId": "embedded",
   "copy": {
     "id": {
-      "title": "Sensor, aktuator, dan mikrokontroler",
+      "title": "Mikrokontroler, sensor & aktuator",
       "shortLabel": "Embedded",
-      "summary": "Belajar memasang sensor dan aktuator, melakukan soldering, merancang komponen, serta memahami protokol komunikasi mikrokontroler.",
+      "summary": "Mengintegrasikan sensor dan aktuator pada ESP32, mengeksplorasi MQTT dan komunikasi LoRa, serta mempraktikkan soldering dan perakitan rangkaian.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
-      "title": "Sensors, actuators, and microcontrollers",
+      "title": "Microcontrollers, sensors & actuators",
       "shortLabel": "Embedded",
-      "summary": "Learning to connect sensors and actuators, solder, design components, and understand microcontroller communication protocols.",
+      "summary": "Integrating sensors and actuators with ESP32, exploring MQTT and LoRa communication, and practicing soldering and circuit assembly.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,11 +20,15 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "projectSlugs": [],
-  "sourcePages": [
-    1,
-    2
+  "projectSlugs": [
+    "lora-sentinel",
+    "smart-trash-bin",
+    "aquasync-ph-stabilizer",
+    "fuzzy-fire-suppression"
   ],
-  "order": 90,
+  "sourcePages": [
+    1
+  ],
+  "order": 60,
   "draft": false
 }

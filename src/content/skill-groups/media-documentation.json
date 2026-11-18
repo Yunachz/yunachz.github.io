@@ -3,20 +3,46 @@
     "id": {
       "title": "Media & Dokumentasi",
       "shortLabel": "Media & Visual",
-      "summary": "Mendukung dokumentasi visual melalui pengeditan, fotografi, dan video."
+      "summary": "Desain materi visual serta dokumentasi webinar dan kegiatan kepanitiaan."
     },
     "en": {
       "title": "Media & Documentation",
       "shortLabel": "Media & Visual",
-      "summary": "Supporting visual documentation through editing, photography, and video."
+      "summary": "Visual materials and documentation for webinars and committee events."
     }
   },
-  "skillIds": ["editing"],
+  "skillIds": [
+    "editing"
+  ],
   "chips": [
-    { "label": { "id": "Editing visual", "en": "Visual editing" }, "skillIds": ["editing"] },
-    { "label": { "id": "Fotografi", "en": "Photography" }, "skillIds": ["editing"] },
-    { "label": { "id": "Video dokumentasi", "en": "Video documentation" }, "skillIds": ["editing"] }
+    {
+      "label": {
+        "id": "Desain visual acara",
+        "en": "Event visual design"
+      },
+      "skillIds": [
+        "editing"
+      ]
+    },
+    {
+      "label": {
+        "id": "Template media sosial",
+        "en": "Social media templates"
+      },
+      "skillIds": [
+        "editing"
+      ]
+    },
+    {
+      "label": {
+        "id": "Dokumentasi acara",
+        "en": "Event documentation"
+      },
+      "skillIds": [
+        "editing"
+      ]
+    }
   ],
   "order": 40,
-  "draft": false
+  "draft": true
 }

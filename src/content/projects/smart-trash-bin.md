@@ -49,13 +49,16 @@ tags:
 repositoryUrl: 'https://github.com/Yunachz/Smart-Trash-Bin'
 sourceLinks:
   - labelKey: readme
-    url: 'https://github.com/Yunachz/Smart-Trash-Bin/blob/main/README.md'
+    url: >-
+      https://github.com/Yunachz/Smart-Trash-Bin/blob/684064c35336bb6a64bfa010042ba934bbb1b561/README.md
   - labelKey: prototype
     url: >-
-      https://raw.githubusercontent.com/Yunachz/Smart-Trash-Bin/main/docs/hardware-implementation.png
+      https://raw.githubusercontent.com/Yunachz/Smart-Trash-Bin/684064c35336bb6a64bfa010042ba934bbb1b561/docs/hardware-implementation.png
   - labelKey: esp32-firmware
     url: >-
-      https://github.com/Yunachz/Smart-Trash-Bin/blob/main/firmware/smart-trash-bin-esp32.ino
+      https://github.com/Yunachz/Smart-Trash-Bin/blob/684064c35336bb6a64bfa010042ba934bbb1b561/firmware/smart-trash-bin-esp32.ino
   - labelKey: python-inference
-    url: 'https://github.com/Yunachz/Smart-Trash-Bin/blob/main/vision/inference.py'
+    url: >-
+      https://github.com/Yunachz/Smart-Trash-Bin/blob/684064c35336bb6a64bfa010042ba934bbb1b561/vision/inference.py
+sourceCommit: 684064c35336bb6a64bfa010042ba934bbb1b561
 ---

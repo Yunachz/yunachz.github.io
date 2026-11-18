@@ -15,7 +15,7 @@
         "Mendesain sertifikat, plakat, dan template live report.",
         "Melakukan dokumentasi acara."
       ],
-      "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
+      "imageAlt": "Foto kelompok panitia Webinar Nasional Hari Listrik 2025 di dalam ruangan."
     },
     "en": {
       "category": "Event committee",
@@ -25,18 +25,18 @@
         "Designed certificates, plaques, and live-report templates.",
         "Documented the event."
       ],
-      "imageAlt": "Temporary illustration; not activity documentation."
+      "imageAlt": "Webinar Nasional Hari Listrik 2025 committee group photograph indoors."
     }
   },
   "media": {
-    "src": "/assets/placeholders/gggggg.jpg",
-    "width": 1920,
-    "height": 1080,
-    "kind": "placeholder"
+    "src": "/assets/experience/hari-listrik-webinar.webp",
+    "width": 1600,
+    "height": 1200,
+    "kind": "photo"
   },
   "sourcePages": [
-    2
+    1
   ],
-  "order": 60,
+  "order": 40,
   "draft": false
 }

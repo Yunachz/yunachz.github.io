@@ -47,13 +47,16 @@ tags:
 repositoryUrl: 'https://github.com/Yunachz/aquasync-ph-stabilizer'
 sourceLinks:
   - labelKey: readme
-    url: 'https://github.com/Yunachz/aquasync-ph-stabilizer/blob/main/README.md'
+    url: >-
+      https://github.com/Yunachz/aquasync-ph-stabilizer/blob/113f7e7fc79d7575dc87a4537dce7e50d1954bdb/README.md
   - labelKey: prototype
     url: >-
-      https://raw.githubusercontent.com/Yunachz/aquasync-ph-stabilizer/main/docs/images/prototype-1.png
+      https://raw.githubusercontent.com/Yunachz/aquasync-ph-stabilizer/113f7e7fc79d7575dc87a4537dce7e50d1954bdb/docs/images/prototype-1.png
   - labelKey: firmware
     url: >-
-      https://github.com/Yunachz/aquasync-ph-stabilizer/blob/main/firmware/aquasync_firmware.ino
+      https://github.com/Yunachz/aquasync-ph-stabilizer/blob/113f7e7fc79d7575dc87a4537dce7e50d1954bdb/firmware/aquasync_firmware.ino
   - labelKey: flask
-    url: 'https://github.com/Yunachz/aquasync-ph-stabilizer/blob/main/server/app.py'
+    url: >-
+      https://github.com/Yunachz/aquasync-ph-stabilizer/blob/113f7e7fc79d7575dc87a4537dce7e50d1954bdb/server/app.py
+sourceCommit: 113f7e7fc79d7575dc87a4537dce7e50d1954bdb
 ---

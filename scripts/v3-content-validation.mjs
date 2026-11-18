@@ -15,7 +15,6 @@ const photoDirectories = {
   credential: 'assets/certificates/',
   competition: 'assets/competitions/',
 };
-const expectedDummyCompetitionIds = new Set(['example-automation', 'example-iot', 'example-robotics', 'example-control']);
 const prohibitedPublicCopy = /tercantum pada CV|telah diverifikasi|batas informasi|audit dokumentasi|verifikasi proyek/i;
 
 function requireCondition(condition, message) {
@@ -154,6 +153,7 @@ export function validateV3Content(snapshot) {
     requireMedia(data.media, source, publicRoot, 'project');
     requireTextList(data.tags ?? [], `${source} tags`);
     requireUrl(data.repositoryUrl, `${source} repositoryUrl`, true);
+    if (data.sourceCommit !== undefined) requireCondition(/^[a-f0-9]{40}$/.test(data.sourceCommit), `${source}: sourceCommit tidak valid`);
     requireUrl(data.demoUrl, `${source} demoUrl`, true);
     requireCondition(Array.isArray(data.sourceLinks ?? []), `${source}: sourceLinks harus berupa daftar`);
     for (const link of data.sourceLinks ?? []) {
@@ -168,6 +168,7 @@ export function validateV3Content(snapshot) {
   requireText(profile.name, 'profile.name');
   if (profile.location !== undefined) requireText(profile.location, 'profile.location');
   if (profile.gpa !== undefined) requireCondition(typeof profile.gpa === 'number' && Number.isFinite(profile.gpa) && profile.gpa > 0, 'profile.gpa harus angka positif');
+  if (profile.gpaScale !== undefined) requireCondition(typeof profile.gpaScale === 'number' && Number.isFinite(profile.gpaScale) && profile.gpaScale >= profile.gpa, 'profile.gpaScale harus mencakup GPA');
   for (const locale of ['id', 'en']) {
     for (const field of ['field', 'summary', 'cvSummary', 'photoAlt']) requireText(profile.copy?.[locale]?.[field], `profile.copy.${locale}.${field}`);
   }
@@ -184,7 +185,12 @@ export function validateV3Content(snapshot) {
     const relative = requireLocalAsset(cvPath, `CV ${locale}`, publicRoot, 'assets/documents/');
     requireCondition(path.posix.extname(relative).toLowerCase() === '.pdf', `CV ${locale} harus PDF`);
   }
-  requireCondition(profile.cvByLocale.id !== profile.cvByLocale.en, 'CV ID dan EN harus mengarah ke berkas berbeda');
+  if (profile.cvLanguage !== undefined) {
+    requireCondition(['id', 'en'].includes(profile.cvLanguage), 'profile.cvLanguage tidak valid');
+    requireCondition(profile.cv === profile.cvByLocale.id && profile.cv === profile.cvByLocale.en, 'CV satu bahasa harus memakai satu berkas canonical');
+  } else {
+    requireCondition(profile.cvByLocale.id !== profile.cvByLocale.en, 'CV bersama memerlukan metadata bahasa dokumen');
+  }
   requireUrl(contact.github, 'contact.github');
   if (contact.linkedin !== undefined) requireUrl(contact.linkedin, 'contact.linkedin');
   if (contact.whatsapp !== undefined) requireUrl(contact.whatsapp, 'contact.whatsapp');
@@ -214,6 +220,10 @@ export function validateV3Content(snapshot) {
     requireCondition(typeof id === 'string' && slugPattern.test(id), `${source}: ID grup skill tidak valid`);
     requireCondition(!seenSkillGroups.has(id), `${source}: ID grup skill duplikat ${id}`);
     seenSkillGroups.add(id);
+    if (data.media !== undefined) {
+      requireMedia(data.media, source, publicRoot, 'skill');
+      requireLocalized(data.media.alt, `${source} media.alt`);
+    }
     for (const locale of ['id', 'en']) {
       for (const field of ['title', 'shortLabel', 'summary']) requireText(data.copy?.[locale]?.[field], `${source} copy.${locale}.${field}`);
     }
@@ -241,12 +251,15 @@ export function validateV3Content(snapshot) {
 
   for (const { source, data } of experience) {
     for (const locale of ['id', 'en']) {
-      for (const field of ['category', 'role', 'summary', 'imageAlt']) requireText(data.copy?.[locale]?.[field], `${source} copy.${locale}.${field}`);
-      requireTextList(data.copy?.[locale]?.details, `${source} copy.${locale}.details`, 1);
+      for (const field of ['category', 'summary', 'imageAlt']) requireText(data.copy?.[locale]?.[field], `${source} copy.${locale}.${field}`);
+      if (data.categoryId !== 'research' || data.copy?.[locale]?.role !== undefined) requireText(data.copy?.[locale]?.role, `${source} copy.${locale}.role`);
+      requireTextList(data.copy?.[locale]?.details, `${source} copy.${locale}.details`, data.categoryId === 'research' ? 0 : 1);
     }
     requireCondition(data.copy.id.details.length === data.copy.en.details.length, `${source}: jumlah detail ID dan EN harus sama`);
     requireDates(data.dates, source);
     requireMedia(data.media, source, publicRoot, 'experience');
+    if (data.mediaFit !== undefined) requireCondition(['cover', 'contain'].includes(data.mediaFit), `${source}: mediaFit tidak valid`);
+    if (data.mediaBackground !== undefined) requireCondition(data.mediaBackground === 'white', `${source}: mediaBackground tidak valid`);
   }
 
   for (const { source, data } of education) {
@@ -270,7 +283,22 @@ export function validateV3Content(snapshot) {
     if (data.issuer !== undefined) requireText(data.issuer, `${source} issuer`);
     if (data.issuedAt !== undefined) requireText(data.issuedAt, `${source} issuedAt`);
     if (data.verifyUrl !== undefined) requireUrl(data.verifyUrl, `${source} verifyUrl`);
-    if (data.document !== undefined) requireLocalAsset(data.document, `${source} document`, publicRoot, 'assets/documents/');
+    if (data.document !== undefined) {
+      const document = requireLocalAsset(data.document, `${source} document`, publicRoot, 'assets/');
+      requireCondition(document.startsWith('assets/certificates/') || document.startsWith('assets/documents/'), `${source}: document harus berada di assets/certificates/ atau assets/documents/`);
+      requireCondition(path.posix.extname(document).toLowerCase() === '.pdf', `${source}: document harus berupa PDF`);
+    }
+    if (data.pages !== undefined) {
+      requireCondition(Array.isArray(data.pages) && data.pages.length > 0, `${source}: pages memerlukan sedikitnya satu halaman`);
+      const pageSources = new Set();
+      data.pages.forEach((page, index) => {
+        requireCondition(page?.kind === 'photo', `${source}: pages[${index}] harus berupa halaman asli`);
+        const pageSource = requireMedia(page, `${source} pages[${index}]`, publicRoot, 'credential');
+        requireCondition(!pageSources.has(pageSource), `${source}: halaman duplikat ${pageSource}`);
+        pageSources.add(pageSource);
+      });
+      requireCondition(data.document !== undefined, `${source}: pages memerlukan document PDF asli`);
+    }
   }
 
   for (const { source, data } of credentialSamples) {
@@ -284,7 +312,6 @@ export function validateV3Content(snapshot) {
   }
 
   const competitionIds = new Set();
-  const dummyCompetitionIds = new Set();
   for (const { source, id, data } of competitions) {
     requireCondition(typeof id === 'string' && slugPattern.test(id), `${source}: ID kompetisi tidak valid`);
     requireCondition(!competitionIds.has(id), `${source}: ID kompetisi duplikat ${id}`);
@@ -301,21 +328,16 @@ export function validateV3Content(snapshot) {
       const photoSource = `${source} photos[${index}]`;
       requireMedia(photo, photoSource, publicRoot, 'competition');
       requireLocalized(photo.alt, `${photoSource} alt`);
+      if (photo.fit !== undefined) requireCondition(['cover', 'contain'].includes(photo.fit), `${photoSource}: fit harus cover atau contain`);
       if (data.isDummy) {
         requireCondition(data.photos.length === 3, `${source}: setiap contoh dummy harus memuat tepat tiga foto`);
         requireCondition(photo.kind === 'placeholder', `${photoSource}: kompetisi dummy hanya boleh memakai placeholder`);
         requireCondition(String(photo.src).replace(/^\/+/, '').startsWith('assets/placeholders/'), `${photoSource}: kompetisi dummy harus memakai aset placeholder`);
+      } else if (!data.draft) {
+        requireCondition(photo.kind === 'photo', `${photoSource}: kompetisi nyata terbit harus memakai foto asli`);
       }
     });
-    if (data.isDummy) {
-      requireCondition(data.draft === false, `${source}: contoh dummy yang ditampilkan harus terbit`);
-      requireCondition(expectedDummyCompetitionIds.has(id), `${source}: ID contoh dummy tidak diizinkan ${id}`);
-      dummyCompetitionIds.add(id);
-    }
   }
-  requireCondition(dummyCompetitionIds.size === expectedDummyCompetitionIds.size
-    && [...expectedDummyCompetitionIds].every((id) => dummyCompetitionIds.has(id)),
-  'Harus ada tepat empat contoh kompetisi dummy yang disetujui');
 
   const softwareIds = new Set();
   const softwareNames = new Set();

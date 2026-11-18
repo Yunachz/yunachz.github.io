@@ -1,0 +1,29 @@
+{
+  "categoryId": "electrical",
+  "copy": {
+    "id": {
+      "title": "Perawatan listrik",
+      "shortLabel": "Perawatan",
+      "summary": "Pengalaman OJT engineering hotel meliputi perawatan preventif kamar serta pemeriksaan panel dan peralatan.",
+      "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
+    },
+    "en": {
+      "title": "Electrical maintenance",
+      "shortLabel": "Maintenance",
+      "summary": "Hotel engineering OJT experience includes preventive room maintenance and checks of panels and equipment.",
+      "imageAlt": "Temporary anime-style character illustration in abstract lighting."
+    }
+  },
+  "media": {
+    "src": "/assets/placeholders/gggggg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "kind": "placeholder"
+  },
+  "projectSlugs": [],
+  "sourcePages": [
+    1
+  ],
+  "order": 30,
+  "draft": false
+}

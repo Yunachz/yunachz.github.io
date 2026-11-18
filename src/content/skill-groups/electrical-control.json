@@ -3,22 +3,68 @@
     "id": {
       "title": "Kelistrikan & Kendali",
       "shortLabel": "Kendali Listrik",
-      "summary": "Dasar kelistrikan, diagram, instalasi, analisis rangkaian, dan kendali PLC."
+      "summary": "Analisis rangkaian, skematik, perawatan listrik, dan kendali prototipe."
     },
     "en": {
       "title": "Electrical & Control",
       "shortLabel": "Electrical Control",
-      "summary": "Electrical fundamentals, diagrams, installations, circuit analysis, and PLC control."
+      "summary": "Circuit analysis, schematics, electrical maintenance, and prototype control."
     }
   },
-  "skillIds": ["electrical-engineering", "electrical-diagrams", "electrical-installations", "circuit-analysis", "plc"],
+  "skillIds": [
+    "circuit-analysis",
+    "electrical-diagrams",
+    "electrical-maintenance",
+    "control-systems"
+  ],
   "chips": [
-    { "label": { "id": "Diagram listrik", "en": "Electrical diagrams" }, "skillIds": ["electrical-diagrams"] },
-    { "label": { "id": "Instalasi penerangan", "en": "Lighting installations" }, "skillIds": ["electrical-installations"] },
-    { "label": { "id": "Motor listrik", "en": "Electric motors" }, "skillIds": ["electrical-engineering"] },
-    { "label": { "id": "Analisis rangkaian", "en": "Circuit analysis" }, "skillIds": ["circuit-analysis"] },
-    { "label": { "id": "PLC", "en": "PLC" }, "skillIds": ["plc"] }
+    {
+      "label": {
+        "id": "Analisis rangkaian",
+        "en": "Circuit analysis"
+      },
+      "skillIds": [
+        "circuit-analysis"
+      ]
+    },
+    {
+      "label": {
+        "id": "Skematik listrik",
+        "en": "Electrical schematics"
+      },
+      "skillIds": [
+        "electrical-diagrams"
+      ]
+    },
+    {
+      "label": {
+        "id": "Perawatan listrik",
+        "en": "Electrical maintenance"
+      },
+      "skillIds": [
+        "electrical-maintenance"
+      ]
+    },
+    {
+      "label": {
+        "id": "Kendali & logika fuzzy",
+        "en": "Control & fuzzy logic"
+      },
+      "skillIds": [
+        "control-systems"
+      ]
+    }
   ],
   "order": 10,
-  "draft": false
+  "draft": false,
+  "media": {
+    "src": "/assets/skills/group-electrical-control.webp",
+    "width": 1200,
+    "height": 675,
+    "kind": "photo",
+    "alt": {
+      "id": "Ilustrasi chip dan jalur pada papan sirkuit hijau.",
+      "en": "Illustrative close-up of a chip and traces on a green circuit board."
+    }
+  }
 }

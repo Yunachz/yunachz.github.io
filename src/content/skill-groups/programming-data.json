@@ -3,19 +3,58 @@
     "id": {
       "title": "Pemrograman & Data",
       "shortLabel": "Pemrograman",
-      "summary": "Menggunakan Python untuk pemrograman sambil mempelajari dasar machine learning."
+      "summary": "Python untuk inferensi dan dashboard, C++ untuk firmware, serta pembelajaran klasifikasi gambar."
     },
     "en": {
       "title": "Programming & Data",
       "shortLabel": "Programming",
-      "summary": "Using Python for programming while learning the basics of machine learning."
+      "summary": "Python for inference and dashboards, C++ for firmware, and practical learning in image classification."
     }
   },
-  "skillIds": ["python", "machine-learning-learning"],
+  "skillIds": [
+    "python",
+    "cpp",
+    "machine-learning-learning"
+  ],
   "chips": [
-    { "label": { "id": "Python", "en": "Python" }, "skillIds": ["python"] },
-    { "label": { "id": "Dasar machine learning", "en": "Machine learning basics" }, "skillIds": ["machine-learning-learning"] }
+    {
+      "label": {
+        "id": "Python",
+        "en": "Python"
+      },
+      "skillIds": [
+        "python"
+      ]
+    },
+    {
+      "label": {
+        "id": "C++",
+        "en": "C++"
+      },
+      "skillIds": [
+        "cpp"
+      ]
+    },
+    {
+      "label": {
+        "id": "Machine learning",
+        "en": "Machine learning"
+      },
+      "skillIds": [
+        "machine-learning-learning"
+      ]
+    }
   ],
   "order": 30,
-  "draft": false
+  "draft": false,
+  "media": {
+    "src": "/assets/skills/group-programming-data.webp",
+    "width": 678,
+    "height": 452,
+    "kind": "photo",
+    "alt": {
+      "id": "Ilustrasi tampilan kode untuk kategori pemrograman dan data.",
+      "en": "Illustrative code display for the programming and data category."
+    }
+  }
 }

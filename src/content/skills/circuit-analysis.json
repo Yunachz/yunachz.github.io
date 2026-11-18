@@ -4,13 +4,13 @@
     "id": {
       "title": "Analisis rangkaian",
       "shortLabel": "Rangkaian",
-      "summary": "Menganalisis rangkaian listrik sebagai bagian dari pembelajaran teknik elektro.",
+      "summary": "Menganalisis rangkaian listrik melalui perkuliahan dan praktik teknik elektro.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
       "title": "Circuit analysis",
       "shortLabel": "Circuits",
-      "summary": "Analyzing electrical circuits as part of my electrical engineering studies.",
+      "summary": "Analyzing electrical circuits through electrical engineering coursework and practical work.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,11 +20,10 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "cvOrder": 5,
   "projectSlugs": [],
   "sourcePages": [
-    3
+    1
   ],
-  "order": 40,
+  "order": 10,
   "draft": false
 }

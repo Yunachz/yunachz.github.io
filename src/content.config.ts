@@ -44,8 +44,8 @@ const skillGroupCopy = z.object({
 }).strict();
 const skillGroupChip = z.object({ label: localizedText, skillIds: z.array(slug).min(1) }).strict();
 const experienceCopy = z.object({
-  id: z.object({ category: z.string().trim().min(1), role: z.string().trim().min(1), summary: z.string().trim().min(1), details: details.min(1), imageAlt: z.string().trim().min(1) }).strict(),
-  en: z.object({ category: z.string().trim().min(1), role: z.string().trim().min(1), summary: z.string().trim().min(1), details: details.min(1), imageAlt: z.string().trim().min(1) }).strict(),
+  id: z.object({ category: z.string().trim().min(1), role: z.string().trim().min(1).optional(), summary: z.string().trim().min(1), details: details, imageAlt: z.string().trim().min(1) }).strict(),
+  en: z.object({ category: z.string().trim().min(1), role: z.string().trim().min(1).optional(), summary: z.string().trim().min(1), details: details, imageAlt: z.string().trim().min(1) }).strict(),
 }).strict().superRefine((copy, context) => {
   if (copy.id.details.length !== copy.en.details.length) {
     context.addIssue({ code: 'custom', path: ['en', 'details'], message: 'Jumlah detail ID dan EN harus sama' });
@@ -68,6 +68,7 @@ const projects = defineCollection({
     order: z.number().int().default(100),
     tags,
     repositoryUrl: httpsUrl.optional(),
+    sourceCommit: z.string().regex(/^[a-f0-9]{40}$/).optional(),
     demoUrl: httpsUrl.optional(),
     sourceLinks: z.array(z.object({ labelKey: slug, url: httpsUrl }).strict()).default([]),
   }).strict(),
@@ -81,6 +82,7 @@ const site = defineCollection({
       name: z.string().trim().min(1),
       location: z.string().trim().min(1).optional(),
       gpa: z.number().positive().optional(),
+      gpaScale: z.number().positive().optional(),
       languages: z.array(z.object({ id: slug, name: localizedText, level: localizedText }).strict()).default([]),
       copy: z.object({
         id: z.object({ field: z.string().trim().min(1), summary: z.string().trim().min(1), cvSummary: z.string().trim().min(1), photoAlt: z.string().trim().min(1) }).strict(),
@@ -90,6 +92,7 @@ const site = defineCollection({
       photoWidth: z.number().int().positive().optional(),
       photoHeight: z.number().int().positive().optional(),
       cv: z.string().trim().min(1).optional(),
+      cvLanguage: z.enum(['id', 'en']).optional(),
       cvByLocale: z.object({ id: z.string().trim().min(1), en: z.string().trim().min(1) }).strict(),
     }).strict().superRefine((entry, context) => {
       if (entry.photo && !entry.photoWidth) context.addIssue({ code: 'custom', path: ['photoWidth'], message: 'photoWidth wajib diisi jika photo ditentukan' });
@@ -141,6 +144,7 @@ const skillGroups = defineCollection({
   loader: glob({ base: './src/content/skill-groups', pattern: '**/*.json' }),
   schema: z.object({
     copy: skillGroupCopy,
+    media: media.optional(),
     skillIds: z.array(slug).min(1),
     chips: z.array(skillGroupChip).min(1),
     order: z.number().int().default(100),
@@ -156,6 +160,8 @@ const experience = defineCollection({
     dates: period,
     copy: experienceCopy,
     media,
+    mediaFit: z.enum(['cover', 'contain']).optional(),
+    mediaBackground: z.literal('white').optional(),
     sourcePages,
     order: z.number().int().default(100),
     draft: z.boolean().default(true),
@@ -189,6 +195,7 @@ const credentials = defineCollection({
     verifyUrl: httpsUrl.optional(),
     document: z.string().trim().min(1).optional(),
     media,
+    pages: z.array(media).min(1).optional(),
     sourcePage: z.number().int().min(1).max(3).optional(),
     order: z.number().int().default(100),
     draft: z.boolean().default(true),
@@ -227,6 +234,7 @@ const competitions = defineCollection({
       width: z.number().int().positive(),
       height: z.number().int().positive(),
       kind: z.enum(['photo', 'placeholder']),
+      fit: z.enum(['cover', 'contain']).optional(),
       alt: localizedText,
     }).strict()).min(1),
   }).strict(),

@@ -1,0 +1,29 @@
+{
+  "categoryId": "embedded",
+  "copy": {
+    "id": {
+      "title": "Desain skematik PCB",
+      "shortLabel": "PCB",
+      "summary": "Mempraktikkan desain skematik PCB dan rangkaian menggunakan Altium melalui KSM Mekatronika.",
+      "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
+    },
+    "en": {
+      "title": "PCB schematic design",
+      "shortLabel": "PCB",
+      "summary": "Practicing PCB schematic and circuit design in Altium through KSM Mekatronika.",
+      "imageAlt": "Temporary anime-style character illustration in abstract lighting."
+    }
+  },
+  "media": {
+    "src": "/assets/placeholders/gggggg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "kind": "placeholder"
+  },
+  "projectSlugs": [],
+  "sourcePages": [
+    1
+  ],
+  "order": 70,
+  "draft": false
+}

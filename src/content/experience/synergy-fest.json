@@ -14,7 +14,7 @@
         "Mendesain poster, template live report dan instastory, lanyard, serta template guide book.",
         "Melakukan dokumentasi acara."
       ],
-      "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
+      "imageAlt": "Foto kelompok Synergy Fest 2025 di lapangan basket."
     },
     "en": {
       "category": "Event committee",
@@ -24,18 +24,18 @@
         "Designed posters, live-report and Instagram Story templates, lanyards, and guide-book templates.",
         "Documented the event."
       ],
-      "imageAlt": "Temporary illustration; not activity documentation."
+      "imageAlt": "Synergy Fest 2025 group photograph on a basketball court."
     }
   },
   "media": {
-    "src": "/assets/placeholders/gggggg.jpg",
-    "width": 1920,
-    "height": 1080,
-    "kind": "placeholder"
+    "src": "/assets/experience/synergy-fest.webp",
+    "width": 1107,
+    "height": 658,
+    "kind": "photo"
   },
   "sourcePages": [
-    2
+    1
   ],
-  "order": 80,
+  "order": 50,
   "draft": false
 }

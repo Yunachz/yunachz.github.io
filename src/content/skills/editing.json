@@ -2,15 +2,15 @@
   "categoryId": "media",
   "copy": {
     "id": {
-      "title": "Editing dan dokumentasi",
+      "title": "Desain visual & dokumentasi",
       "shortLabel": "Media",
-      "summary": "Membuat materi visual acara serta dokumentasi foto dan video dalam kegiatan kepanitiaan.",
+      "summary": "Membuat poster, sertifikat, plakat, template media sosial, lanyard, dan panduan acara serta dokumentasi kepanitiaan.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
-      "title": "Editing and documentation",
+      "title": "Visual design & documentation",
       "shortLabel": "Media",
-      "summary": "Creating event visuals and photo and video documentation through committee work.",
+      "summary": "Creating posters, certificates, plaques, social media templates, lanyards, and event guides, alongside committee documentation.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,12 +20,10 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "cvOrder": 4,
   "projectSlugs": [],
   "sourcePages": [
-    2,
-    3
+    1
   ],
-  "order": 70,
-  "draft": false
+  "order": 110,
+  "draft": true
 }

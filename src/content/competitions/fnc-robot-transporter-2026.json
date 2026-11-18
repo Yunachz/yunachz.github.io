@@ -1,0 +1,53 @@
+{
+  "order": 20,
+  "draft": false,
+  "isDummy": false,
+  "outcome": "participant",
+  "copy": {
+    "id": {
+      "title": "FNC 2026 — Robot Transporter",
+      "status": "Belum meraih penghargaan — pengalaman untuk langkah berikutnya.",
+      "description": "Mengikuti kategori Robot Transporter tingkat universitas pada kompetisi nasional FNC ke-14, 23–26 April 2026 di Bandung. Dokumentasi menampilkan robot berpenjepit dan kebersamaan tim di lokasi lomba."
+    },
+    "en": {
+      "title": "FNC 2026 — Robot Transporter",
+      "status": "No award this time — experience for the next challenge.",
+      "description": "Participated in the university Robot Transporter category at the 14th national FNC competition, 23–26 April 2026 in Bandung. The documentation shows gripper-equipped robots and the team at the venue."
+    }
+  },
+  "photos": [
+    {
+      "width": 1200,
+      "height": 937,
+      "kind": "photo",
+      "alt": {
+        "id": "Dua robot beroda dengan mekanisme vertikal dan penjepit dalam dokumentasi FNC 2026.",
+        "en": "Two wheeled robots with vertical mechanisms and grippers in the FNC 2026 documentation."
+      },
+      "src": "/assets/competitions/fnc-robot-transporter-2026-1-robots.webp",
+      "fit": "cover"
+    },
+    {
+      "width": 1280,
+      "height": 960,
+      "kind": "photo",
+      "alt": {
+        "id": "Foto empat anggota tim di lokasi FNC ke-14, dengan latar panggung kompetisi.",
+        "en": "Four team members at the 14th FNC venue, with the competition stage behind them."
+      },
+      "src": "/assets/competitions/fnc-robot-transporter-2026-2-team.webp",
+      "fit": "cover"
+    },
+    {
+      "width": 1005,
+      "height": 696,
+      "kind": "photo",
+      "alt": {
+        "id": "Sertifikat peserta Muhammad Fajar Sodik untuk kategori Robot Transporter tingkat universitas pada FNC ke-14 tahun 2026.",
+        "en": "Participant certificate for Muhammad Fajar Sodik in the university Robot Transporter category at the 14th FNC in 2026."
+      },
+      "src": "/assets/competitions/fnc-robot-transporter-2026-3-certificate.webp",
+      "fit": "contain"
+    }
+  ]
+}

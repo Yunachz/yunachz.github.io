@@ -100,6 +100,8 @@ function applyLocale(nextLocale: Locale): void {
     const key: MessageKey = frame.dataset.documentLocale === 'id' ? 'cv.frameId' : 'cv.frameEn';
     frame.title = translate(nextLocale, key);
   });
+  const cvSummary = document.querySelector<HTMLElement>('.cv-dialog [data-cv-text-preview]');
+  if (cvSummary) renderCvWebSummary(cvSummary);
   document.querySelectorAll<HTMLElement>('[data-message-key]').forEach((node) => {
     const key = node.dataset.messageKey as MessageKey | undefined;
     if (key && key in messages[nextLocale]) node.textContent = messages[nextLocale][key];
@@ -343,6 +345,13 @@ dialog?.addEventListener('close', () => {
   });
 });
 dialog?.addEventListener('keydown', (event) => {
+  const certificate = dialogContent?.querySelector<HTMLElement>('.credential-dialog');
+  if (certificate && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+    && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+    && certificate.dataset.credentialDocumentCount !== '1') {
+    event.preventDefault();
+    certificate.dispatchEvent(new CustomEvent('credential:navigate', { detail: event.key }));
+  }
   if (event.key !== 'Tab' || !dialogContent) return;
   const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
     .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
@@ -511,6 +520,8 @@ type CredentialPayload = {
   title: Record<Locale, string>;
   media: { src: string; width: number; height: number };
   alt: Record<Locale, string>;
+  document?: string;
+  pages?: { src: string; width: number; height: number; alt?: Record<Locale, string> }[];
 };
 
 function createCredentialDialog(payload: CredentialPayload): HTMLElement {
@@ -524,32 +535,89 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
 
   const figure = document.createElement('figure');
   const image = document.createElement('img');
-  image.width = payload.media.width;
-  image.height = payload.media.height;
-  image.alt = payload.alt[locale];
-  image.dataset.altId = payload.alt.id;
-  image.dataset.altEn = payload.alt.en;
   image.loading = 'eager';
   image.decoding = 'async';
+  image.dataset.credentialDocumentImage = '';
   const error = document.createElement('p');
   error.className = 'credential-dialog__error';
   error.dataset.copyId = translate('id', 'credentials.imageError');
   error.dataset.copyEn = translate('en', 'credentials.imageError');
   error.textContent = messages[locale]['credentials.imageError'];
   error.hidden = true;
-  image.addEventListener('error', () => { error.hidden = false; }, { once: true });
-  image.src = payload.media.src;
+  image.addEventListener('error', () => { error.hidden = false; });
+  image.addEventListener('load', () => { error.hidden = true; });
   figure.append(image);
   const actions = document.createElement('div');
   actions.className = 'credential-dialog__actions';
   const download = document.createElement('a');
   download.className = 'button button--quiet credential-dialog__download';
-  download.href = payload.media.src;
-  download.download = decodeURIComponent(new URL(payload.media.src, document.baseURI).pathname.split('/').pop() || 'image');
-  download.dataset.copyId = translate('id', 'credentials.downloadImage');
-  download.dataset.copyEn = translate('en', 'credentials.downloadImage');
-  download.textContent = messages[locale]['credentials.downloadImage'];
+  download.href = payload.document ?? payload.media.src;
+  download.download = decodeURIComponent(new URL(download.href, document.baseURI).pathname.split('/').pop() || 'image');
+  const downloadKey = payload.document ? 'credentials.downloadPdf' : 'credentials.downloadImage';
+  download.dataset.copyId = translate('id', downloadKey);
+  download.dataset.copyEn = translate('en', downloadKey);
+  download.textContent = messages[locale][downloadKey];
   actions.append(download);
+  const pages = payload.pages?.length ? payload.pages : [{ ...payload.media, alt: payload.alt }];
+  article.dataset.credentialDocumentCount = String(pages.length);
+  let pageIndex = 0;
+  const navigation = document.createElement('div');
+  navigation.className = 'credential-dialog__pagination';
+  navigation.hidden = pages.length < 2;
+  const previous = document.createElement('button');
+  const next = document.createElement('button');
+  const status = document.createElement('p');
+  status.className = 'credential-dialog__page-status';
+  status.dataset.credentialDocumentStatus = '';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.setAttribute('aria-atomic', 'true');
+  [previous, next].forEach((button, index) => {
+    button.type = 'button';
+    button.className = 'icon-button';
+    const key = index === 0 ? 'credentials.previousDocumentPage' : 'credentials.nextDocumentPage';
+    button.dataset.ariaId = translate('id', key);
+    button.dataset.ariaEn = translate('en', key);
+    button.setAttribute('aria-label', translate(locale, key));
+    button.dataset.credentialDocumentDirection = index === 0 ? 'previous' : 'next';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', index === 0 ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6');
+    svg.append(path);
+    button.append(svg);
+  });
+  const renderPage = (index: number) => {
+    pageIndex = clampPageIndex(index, pages.length);
+    const page = pages[pageIndex];
+    if (!page) return;
+    const alt = page.alt ?? payload.alt;
+    error.hidden = true;
+    image.width = page.width;
+    image.height = page.height;
+    image.alt = alt[locale];
+    image.dataset.altId = alt.id;
+    image.dataset.altEn = alt.en;
+    image.src = page.src;
+    article.dataset.credentialDocumentPage = String(pageIndex + 1);
+    status.dataset.copyId = translate('id', 'credentials.documentPage', { index: pageIndex + 1, count: pages.length });
+    status.dataset.copyEn = translate('en', 'credentials.documentPage', { index: pageIndex + 1, count: pages.length });
+    status.textContent = locale === 'id' ? status.dataset.copyId : status.dataset.copyEn;
+    previous.disabled = pageIndex === 0;
+    next.disabled = pageIndex === pages.length - 1;
+  };
+  previous.addEventListener('click', () => renderPage(pageIndex - 1));
+  next.addEventListener('click', () => renderPage(pageIndex + 1));
+  article.addEventListener('credential:navigate', (event) => {
+    const key = (event as CustomEvent<string>).detail;
+    const index = key === 'Home' ? 0 : key === 'End' ? pages.length - 1
+      : pageIndex + (key === 'ArrowRight' ? 1 : -1);
+    renderPage(index);
+  });
+  navigation.append(previous, status, next);
+  actions.append(navigation);
+  renderPage(0);
   article.append(title, actions, figure, error);
   const identity = payload.key;
   [title, actions, figure, error].forEach((node, index) => bindConstructedEntry(node,
@@ -1238,7 +1306,11 @@ function finishExperienceDrag(event: PointerEvent): void {
 }
 document.addEventListener('pointerup', finishExperienceDrag);
 document.addEventListener('pointercancel', finishExperienceDrag);
-experienceStage?.addEventListener('lostpointercapture', finishExperienceDrag);
+experienceStage?.addEventListener('lostpointercapture', (event) => {
+  // Touch transfers implicit capture from the image to this stage. The child's
+  // bubbling loss must not end the drag that the stage has just captured.
+  if (event.target === experienceStage) finishExperienceDrag(event);
+});
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !experienceDrag) return;
   event.preventDefault();
@@ -1288,7 +1360,10 @@ updateCredentialState = (pageIndex = currentCredentialPage, announce = true): vo
     page.setAttribute('aria-current', active ? 'page' : 'false');
     (page as HTMLElement & { inert: boolean }).inert = !active;
   });
-  if (credentialTrack) credentialTrack.style.transform = `translate3d(-${pageCount ? currentCredentialPage * 100 / pageCount : 0}%, 0, 0)`;
+  if (credentialTrack) {
+    credentialTrack.closest<HTMLElement>('[data-credential-viewport]')?.setAttribute('data-credential-ready', '');
+    credentialTrack.style.transform = `translate3d(-${pageCount ? currentCredentialPage * 100 / pageCount : 0}%, 0, 0)`;
+  }
   if (credentialPageStatus) {
     const status = pageCount ? translate(locale, 'credentials.page', { index: currentCredentialPage + 1, count: pageCount }) : messages[locale]['credentials.empty'];
     credentialPageStatus.textContent = status;
@@ -1530,23 +1605,18 @@ const cvTextTemplates: Record<Locale, HTMLTemplateElement | null> = {
   id: document.querySelector<HTMLTemplateElement>('#cv-text-id'),
   en: document.querySelector<HTMLTemplateElement>('#cv-text-en'),
 };
-let cvUrls: Record<Locale, string> = { id: '', en: '' };
-
-function showCvChoice(content: HTMLElement): void {
-  const choice = content.querySelector<HTMLElement>('[data-cv-choice]');
-  const preview = content.querySelector<HTMLElement>('[data-cv-preview]');
-  if (choice) choice.hidden = false;
-  if (preview) preview.hidden = true;
-  choice?.querySelectorAll<HTMLElement>(':scope > h2, :scope > p, :scope > .cv-language-choices').forEach((node, index) => bindConstructedEntry(node, `cv:choice:${index}`));
+function renderCvWebSummary(target: HTMLElement): void {
+  const template = cvTextTemplates[locale];
+  if (!template || target.dataset.summaryLocale === locale) return;
+  finishConstructedEntries(target);
+  target.replaceChildren(template.content.cloneNode(true));
+  target.dataset.summaryLocale = locale;
+  target.querySelectorAll<HTMLElement>('.cv-text-document > header, .cv-text-document > section').forEach((node, index) => bindConstructedEntry(node, `cv:web-summary:${locale}:${index}`));
   scheduleV6EntranceScan();
-  labelDialogHeading();
-  content.querySelector<HTMLButtonElement>('[data-cv-language="id"]')?.focus();
 }
 
-function showCvLanguage(content: HTMLElement, documentLocale: Locale): void {
-  const choice = content.querySelector<HTMLElement>('[data-cv-choice]');
+function showCvPreview(content: HTMLElement, url: string, documentLocale: Locale): void {
   const preview = content.querySelector<HTMLElement>('[data-cv-preview]');
-  if (choice) choice.hidden = true;
   if (!preview) return;
   preview.hidden = false;
   const frame = preview.querySelector<HTMLIFrameElement>('[data-cv-frame]');
@@ -1554,8 +1624,6 @@ function showCvLanguage(content: HTMLElement, documentLocale: Locale): void {
   const openPdf = preview.querySelector<HTMLAnchorElement>('[data-cv-open-pdf]');
   const textPreview = preview.querySelector<HTMLElement>('[data-cv-text-preview]');
   const loading = preview.querySelector<HTMLElement>('[data-cv-loading]');
-  const textTemplate = cvTextTemplates[documentLocale];
-  const url = cvUrls[documentLocale];
   if (frame) {
     frame.dataset.documentLocale = documentLocale;
     frame.title = translate(locale, documentLocale === 'id' ? 'cv.frameId' : 'cv.frameEn');
@@ -1588,19 +1656,15 @@ function showCvLanguage(content: HTMLElement, documentLocale: Locale): void {
     download.setAttribute('aria-label', messages[locale][downloadKey]);
   }
   if (openPdf) openPdf.href = url;
-  if (textPreview && textTemplate) {
-    finishConstructedEntries(textPreview);
-    textPreview.replaceChildren(textTemplate.content.cloneNode(true));
-  }
+  if (textPreview) renderCvWebSummary(textPreview);
   const textDetails = preview.querySelector<HTMLDetailsElement>('[data-cv-text-details]');
   if (textDetails) textDetails.open = window.matchMedia('(max-width: 40rem)').matches;
-  preview.querySelectorAll<HTMLElement>(':scope > h2, :scope > .cv-dialog__actions, :scope > .cv-dialog__note, :scope > [data-cv-frame-shell]').forEach((node, index) => {
-    // The document shares its persistent toolbar; reuse its existing shells across language changes.
-    bindConstructedEntry(node, `cv:preview:${documentLocale}:${['title', 'actions', 'note', 'media'][index]}`);
+  preview.querySelectorAll<HTMLElement>(':scope > h2, :scope > .cv-dialog__actions, :scope > .cv-dialog__metadata, :scope > .cv-dialog__note, :scope > [data-cv-frame-shell]').forEach((node, index) => {
+    // The original document and toolbar stay mounted while the interface language changes.
+    bindConstructedEntry(node, `cv:preview:${documentLocale}:${['title', 'actions', 'metadata', 'note', 'media'][index]}`);
   });
   const textSummary = textDetails?.querySelector<HTMLElement>('summary');
   if (textSummary) bindConstructedEntry(textSummary, `cv:preview:${documentLocale}:text-summary`);
-  textPreview?.querySelectorAll<HTMLElement>('.cv-text-document > header, .cv-text-document > section').forEach((node, index) => bindConstructedEntry(node, `cv:text:${documentLocale}:${index}`));
   scheduleV6EntranceScan();
   labelDialogHeading();
   const heading = preview.querySelector<HTMLElement>('[data-dialog-title]');
@@ -1611,26 +1675,16 @@ function showCvLanguage(content: HTMLElement, documentLocale: Locale): void {
 document.addEventListener('click', (event) => {
   const trigger = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-cv-open]');
   if (!trigger || !cvTemplate) return;
-  const idUrl = trigger.getAttribute('data-cv-id-url');
-  const enUrl = trigger.getAttribute('data-cv-en-url');
-  if (!idUrl || !enUrl) return;
+  const url = trigger.getAttribute('data-cv-url');
+  const documentLocale: Locale = trigger.dataset.cvDocumentLanguage === 'id' ? 'id' : 'en';
+  if (!url) return;
   const content = cvTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement | null;
   if (!content || !openDialog(trigger, content)) return;
   event.preventDefault();
   const cvContent = dialogContent?.querySelector<HTMLElement>('.cv-dialog');
   if (!cvContent) return;
-  cvUrls = { id: idUrl, en: enUrl };
   applyLocale(locale);
-  showCvChoice(cvContent);
-  cvContent.addEventListener('click', (cvEvent) => {
-    const target = cvEvent.target as HTMLElement;
-    const choice = target.closest<HTMLButtonElement>('[data-cv-language]');
-    if (choice) {
-      showCvLanguage(cvContent, choice.dataset.cvLanguage === 'en' ? 'en' : 'id');
-      return;
-    }
-    if (target.closest('[data-cv-change-language]')) showCvChoice(cvContent);
-  });
+  showCvPreview(cvContent, url, documentLocale);
 });
 
 document.querySelectorAll<HTMLButtonElement>('[data-cv-open]').forEach((button) => button.removeAttribute('hidden'));

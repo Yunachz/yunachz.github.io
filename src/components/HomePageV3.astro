@@ -36,7 +36,8 @@ const nonformalEducation = education.filter(({ data }) => data.categoryId === 'n
 const ojt = experience.find(({ data }) => data.categoryId === 'ojt');
 const organizations = experience.filter(({ data }) => data.categoryId === 'organization');
 const committees = experience.filter(({ data }) => data.categoryId === 'committee');
-const cvSkills = skills.filter(({ data }) => data.cvOrder).sort((a, b) => (a.data.cvOrder ?? 99) - (b.data.cvOrder ?? 99));
+const research = experience.filter(({ data }) => data.categoryId === 'research');
+const cvSkills = skills;
 
 const monthLabels = {
   id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
@@ -57,16 +58,16 @@ const en = (key: Parameters<typeof translate>[1], params?: Record<string, string
 const copyAttrs = (indonesian: string, english: string) => ({ 'data-copy-id': indonesian, 'data-copy-en': english });
 const ariaAttrs = (indonesian: string, english: string) => ({ 'data-aria-id': indonesian, 'data-aria-en': english });
 const headingSegments = (text: string) => segmentGraphemes(text, 'id');
-const cvPathId = sitePath(profile.cvByLocale.id);
-const cvPathEn = sitePath(profile.cvByLocale.en);
+const cvPath = sitePath(profile.cv ?? profile.cvByLocale.en);
+const cvDocumentLanguage = profile.cvLanguage ?? 'en';
 const profileLanguages = profile.languages.map((language) => ({
   id: `${language.name.id} · ${language.level.id}`,
   en: `${language.name.en} · ${language.level.en}`,
 }));
 const profileLanguagesId = profileLanguages.map(({ id: value }) => value).join(' / ');
 const profileLanguagesEn = profileLanguages.map(({ en: value }) => value).join(' / ');
-const profileGpaId = profile.gpa?.toFixed(2).replace('.', ',') ?? '';
-const profileGpaEn = profile.gpa?.toFixed(2) ?? '';
+const profileGpaId = profile.gpa === undefined ? '' : `${profile.gpa.toFixed(2).replace('.', ',')}${profile.gpaScale ? ` / ${profile.gpaScale.toFixed(2).replace('.', ',')}` : ''}`;
+const profileGpaEn = profile.gpa === undefined ? '' : `${profile.gpa.toFixed(2)}${profile.gpaScale ? ` / ${profile.gpaScale.toFixed(2)}` : ''}`;
 const projectCountId = projectCollection.length === 1 ? id('projects.countOne') : id('projects.countMany', { count: projectCollection.length });
 const projectCountEn = projectCollection.length === 1 ? en('projects.countOne') : en('projects.countMany', { count: projectCollection.length });
 
@@ -120,7 +121,7 @@ const navItems = [
         </div></div></div>
       </div>
       <div class="hero__actions">
-        <button class="button button--primary" type="button" data-cv-open data-v8-motion="fade" data-v8-fade-target data-v8-entry="hero:action:cv" data-cv-id-url={cvPathId} data-cv-en-url={cvPathEn} hidden><span class="v8-entry__animated v8-entry__control" data-v8-animated-target><span class="v8-entry__mist">
+        <button class="button button--primary" type="button" data-cv-open data-v8-motion="fade" data-v8-fade-target data-v8-entry="hero:action:cv" data-cv-url={cvPath} data-cv-document-language={cvDocumentLanguage} hidden><span class="v8-entry__animated v8-entry__control" data-v8-animated-target><span class="v8-entry__mist">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15h5"/></svg>
           <span data-copy-id={id('hero.cv')} data-copy-en={en('hero.cv')}>{id('hero.cv')}</span>
         </span></span></button>
@@ -131,8 +132,7 @@ const navItems = [
       </div>
       <noscript>
         <div class="noscript-cv-links">
-          <a href={cvPathId} target="_blank" rel="noopener">Unduh CV Bahasa Indonesia</a>
-          <a href={cvPathEn} target="_blank" rel="noopener">Download English CV</a>
+          <a href={cvPath} target="_blank" rel="noopener">Unduh CV asli · PDF bahasa Inggris · 2 halaman / Download original CV · English PDF · 2 pages</a>
         </div>
       </noscript>
     </div>
@@ -278,10 +278,12 @@ const navItems = [
       <div class="skills-strip" data-skills-strip data-skill-group-count={skillGroups.length} data-canonical-skill-count={skills.length}>
         {skillGroups.map((group) => {
           const representativeSkill = skills.find(({ id: skillId }) => group.data.skillIds.includes(skillId));
+          const groupMedia = group.data.media ?? representativeSkill?.data.media;
           const ariaId = id('skills.expand', { title: group.data.copy.id.title });
           const ariaEn = en('skills.expand', { title: group.data.copy.en.title });
           return (
-            <article class="skill-card" data-skill-card data-v8-motion="fade" data-v8-entry={`skill:${group.id}`} data-skill-id={group.id} data-skill-ids={group.data.skillIds.join(' ')} data-chip-count={group.data.chips.length} data-active="false" style={representativeSkill ? `--skill-art: url('${sitePath(representativeSkill.data.media.src)}')` : undefined}><div class="v8-entry__animated v8-entry__skill" data-v8-fade-target data-v8-animated-target><div class="v8-entry__mist">
+            <article class="skill-card" data-skill-card data-v8-motion="fade" data-v8-entry={`skill:${group.id}`} data-skill-id={group.id} data-skill-ids={group.data.skillIds.join(' ')} data-chip-count={group.data.chips.length} data-active="false" style={groupMedia ? `--skill-art: url('${sitePath(groupMedia.src)}')` : undefined}><div class="v8-entry__animated v8-entry__skill" data-v8-fade-target data-v8-animated-target><div class="v8-entry__mist">
+              {groupMedia?.alt && <span class="visually-hidden" role="img" aria-label={groupMedia.alt.id} {...ariaAttrs(groupMedia.alt.id, groupMedia.alt.en)}></span>}
               <button class="skill-card__button" type="button" data-skill-activate disabled aria-expanded="false" aria-controls={`skill-copy-${group.id}`} aria-label={ariaId} data-aria-id={ariaId} data-aria-en={ariaEn}>
                 <span class="skill-card__label" data-copy-id={group.data.copy.id.shortLabel} data-copy-en={group.data.copy.en.shortLabel}>{group.data.copy.id.shortLabel}</span>
                 <span class="skill-card__detail" id={`skill-copy-${group.id}`}>
@@ -375,7 +377,7 @@ const navItems = [
     <div class="experience-gallery" data-experience-gallery>
       <div class="experience-gallery__stage" data-experience-stage role="region" tabindex="0" aria-roledescription="carousel" aria-label={id('experience.galleryLabel')} data-aria-id={id('experience.galleryLabel')} data-aria-en={en('experience.galleryLabel')}>
         {experience.map((entry, index) => (
-          <button class="experience-slide" type="button" data-experience-slide data-gallery-drag-zone data-v8-motion="fade" data-v8-entry={`experience-image:${entry.id}`} data-experience-index={index} data-position={index} aria-label={id('experience.openItem', { title: entry.data.organization })} data-aria-id={id('experience.openItem', { title: entry.data.organization })} data-aria-en={en('experience.openItem', { title: entry.data.organization })}><span class="v8-entry__animated v8-entry__image" data-v8-fade-target data-v8-animated-target><span class="v8-entry__mist">
+          <button class="experience-slide" type="button" data-experience-slide data-experience-id={entry.id} data-media-fit={entry.data.mediaFit} data-media-background={entry.data.mediaBackground} data-gallery-drag-zone data-v8-motion="fade" data-v8-entry={`experience-image:${entry.id}`} data-experience-index={index} data-position={index} aria-label={id('experience.openItem', { title: entry.data.organization })} data-aria-id={id('experience.openItem', { title: entry.data.organization })} data-aria-en={en('experience.openItem', { title: entry.data.organization })}><span class="v8-entry__animated v8-entry__image" data-v8-fade-target data-v8-animated-target><span class="v8-entry__mist">
           <img data-experience-image src={sitePath(entry.data.media.src)} alt={entry.data.copy.id.imageAlt} data-alt-id={entry.data.copy.id.imageAlt} data-alt-en={entry.data.copy.en.imageAlt} width={entry.data.media.width} height={entry.data.media.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
           </span></span></button>
         ))}
@@ -387,15 +389,15 @@ const navItems = [
             <p class="experience-slide__category" {...copyAttrs(entry.data.copy.id.category, entry.data.copy.en.category)}>{entry.data.copy.id.category}</p>
             <h3>{entry.data.organization}</h3>
             <div class="experience-slide__meta">
-              <p {...copyAttrs(entry.data.copy.id.role, entry.data.copy.en.role)}>{entry.data.copy.id.role}</p>
+              {entry.data.copy.id.role && entry.data.copy.en.role && <p {...copyAttrs(entry.data.copy.id.role, entry.data.copy.en.role)}>{entry.data.copy.id.role}</p>}
               <time {...copyAttrs(periodLabel(entry.data.dates, 'id'), periodLabel(entry.data.dates, 'en'))}>{periodLabel(entry.data.dates, 'id')}</time>
             </div>
             <p class="experience-slide__summary" {...copyAttrs(entry.data.copy.id.summary, entry.data.copy.en.summary)}>{entry.data.copy.id.summary}</p>
-            <details class="experience-slide__activities">
+            {entry.data.copy.id.details.length > 0 && <details class="experience-slide__activities">
               <summary data-copy-id={`${id('experience.showActivities')} · ${entry.data.copy.id.details.length}`} data-copy-en={`${en('experience.showActivities')} · ${entry.data.copy.en.details.length}`}>{id('experience.showActivities')} · {entry.data.copy.id.details.length}</summary>
               <div data-v8-motion="fade" data-v8-fade-target data-v8-entry={`experience-activities:${entry.id}`}><div class="v8-entry__animated" data-v8-animated-target><div class="v8-entry__mist"><h4 {...copyAttrs(id('experience.activities'), en('experience.activities'))}>{id('experience.activities')}</h4>
               <ul>{entry.data.copy.id.details.map((detail, detailIndex) => <li data-copy-id={detail} data-copy-en={entry.data.copy.en.details[detailIndex]}>{detail}</li>)}</ul>
-            </div></div></div></details>
+            </div></div></div></details>}
             </div></div>
           </article>
         ))}
@@ -444,9 +446,11 @@ const navItems = [
                     title,
                     media: { ...media, src: sitePath(media.src) },
                     alt,
+                    document: entry.data.document ? sitePath(entry.data.document) : undefined,
+                    pages: entry.data.pages?.map((page) => ({ ...page, src: sitePath(page.src) })),
                   });
                   return (
-                    <a class="credential-card" href={sitePath(media.src)} target="_blank" rel="noopener noreferrer" data-v8-motion="fade" data-v8-fade-target data-v8-entry={`credential:${item.kind}:${entry.id}`} data-credential-open data-credential-payload={payload} aria-label={id('credentials.open', { title: title.id })} data-aria-id={id('credentials.open', { title: title.id })} data-aria-en={en('credentials.open', { title: title.en })}>
+                    <a class="credential-card" href={sitePath(entry.data.document ?? media.src)} target="_blank" rel="noopener noreferrer" data-v8-motion="fade" data-v8-fade-target data-v8-entry={`credential:${item.kind}:${entry.id}`} data-credential-open data-credential-payload={payload} aria-label={id('credentials.open', { title: title.id })} data-aria-id={id('credentials.open', { title: title.id })} data-aria-en={en('credentials.open', { title: title.en })}>
                       <div class="credential-card__entry-visual"><div class="v8-entry__mist">
                         <figure class="credential-card__frame">
                           <img src={sitePath(media.src)} alt={alt.id} data-alt-id={alt.id} data-alt-en={alt.en} width={media.width} height={media.height} loading="lazy" decoding="async" />
@@ -537,26 +541,18 @@ const navItems = [
 
   <template id="cv-dialog-template">
     <section class="cv-dialog">
-      <div data-cv-choice>
-        <h2 data-dialog-title data-copy-id={id('cv.chooseTitle')} data-copy-en={en('cv.chooseTitle')}>{id('cv.chooseTitle')}</h2>
-        <p class="cv-dialog__intro" data-copy-id={id('cv.chooseIntro')} data-copy-en={en('cv.chooseIntro')}>{id('cv.chooseIntro')}</p>
-        <div class="cv-language-choices">
-          <button type="button" class="button button--primary" data-cv-language="id" data-copy-id={id('cv.choiceId')} data-copy-en={en('cv.choiceId')}>{id('cv.choiceId')}</button>
-          <button type="button" class="button button--quiet" data-cv-language="en" data-copy-id={id('cv.choiceEn')} data-copy-en={en('cv.choiceEn')}>{id('cv.choiceEn')}</button>
-        </div>
-      </div>
-      <section class="cv-dialog__preview" data-cv-preview hidden>
+      <section class="cv-dialog__preview" data-cv-preview>
         <h2 data-dialog-title data-copy-id={id('cv.previewTitle')} data-copy-en={en('cv.previewTitle')}>{id('cv.previewTitle')}</h2>
         <div class="cv-dialog__actions">
-          <button type="button" class="button button--quiet" data-cv-change-language data-copy-id={id('cv.changeLanguage')} data-copy-en={en('cv.changeLanguage')}>{id('cv.changeLanguage')}</button>
           <a class="button button--primary" data-cv-download download>
             <span data-copy-id={id('cv.download')} data-copy-en={en('cv.download')}>{id('cv.download')}</span>
           </a>
           <a class="button button--quiet" data-cv-open-pdf target="_blank" rel="noopener noreferrer" data-copy-id={id('cv.openPdf')} data-copy-en={en('cv.openPdf')}>{id('cv.openPdf')}</a>
         </div>
+        <p class="cv-dialog__metadata" data-copy-id={id('cv.metadata')} data-copy-en={en('cv.metadata')}>{id('cv.metadata')}</p>
         <p class="cv-dialog__note" data-copy-id={id('cv.fallback')} data-copy-en={en('cv.fallback')}>{id('cv.fallback')}</p>
         <p class="cv-dialog__loading" data-cv-loading role="status" aria-live="polite" data-copy-id={id('cv.loading')} data-copy-en={en('cv.loading')}>{id('cv.loading')}</p>
-        <div data-cv-frame-shell><iframe class="cv-dialog__frame" data-cv-frame loading="eager" title={id('cv.frameId')} data-frame-id={id('cv.frameId')} data-frame-en={en('cv.frameEn')}></iframe></div>
+        <div data-cv-frame-shell><iframe class="cv-dialog__frame" data-cv-frame lang={cvDocumentLanguage} loading="eager" title={id('cv.frameEn')}></iframe></div>
         <details class="cv-text-details" data-cv-text-details>
           <summary data-copy-id={id('cv.textPreview')} data-copy-en={en('cv.textPreview')}>{id('cv.textPreview')}</summary>
           <div class="cv-text-preview" data-cv-text-preview></div>
@@ -569,10 +565,12 @@ const navItems = [
     <article class="cv-text-document" lang="id">
       <header><h3>{profile.name}</h3><p>Jakarta, Indonesia · {contact.phone} · {contact.email}</p><p><a href={contact.linkedin}>LinkedIn</a></p></header>
       <section><h4>Ringkasan</h4><p>{profile.copy.id.cvSummary}</p></section>
+      <section><h4>IPK</h4><p>{profileGpaId}</p></section>
       {ojt && <section><h4>Pengalaman Praktik Kerja</h4><h5>{ojt.data.organization} · {ojt.data.copy.id.role}</h5><p>{periodLabel(ojt.data.dates, 'id')}</p><ul>{ojt.data.copy.id.details.map((detail) => <li>{detail}</li>)}</ul></section>}
       <section><h4>Pendidikan</h4><ul>{education.map((entry) => <li><strong>{entry.data.institution}</strong> — {entry.data.copy.id.program} · {periodLabel(entry.data.dates, 'id')}</li>)}</ul></section>
       <section><h4>Pengalaman Organisasi</h4><ul>{organizations.map((entry) => <li><strong>{entry.data.organization}</strong> — {entry.data.copy.id.role} · {periodLabel(entry.data.dates, 'id')}<ul>{entry.data.copy.id.details.map((detail) => <li>{detail}</li>)}</ul></li>)}</ul></section>
       <section><h4>Pengalaman Kepanitiaan</h4><ul>{committees.map((entry) => <li><strong>{entry.data.organization}</strong> — {entry.data.copy.id.role} · {periodLabel(entry.data.dates, 'id')}<ul>{entry.data.copy.id.details.map((detail) => <li>{detail}</li>)}</ul></li>)}</ul></section>
+      <section><h4>Riset</h4><ul>{research.map((entry) => <li><strong>{entry.data.organization}</strong> · {periodLabel(entry.data.dates, 'id')}</li>)}</ul></section>
       <section><h4>Keahlian</h4><ul>{cvSkills.map((skill) => <li>{skill.data.copy.id.title}</li>)}</ul></section>
       <section><h4>Sertifikasi</h4><ul>{credentials.map((entry) => <li>{entry.data.name}</li>)}</ul></section>
       <section><h4>Informasi Tambahan</h4><p>Bahasa Indonesia (bahasa ibu) · Bahasa Inggris (dasar)</p><p>Minat: Teknik Elektro</p></section>
@@ -582,10 +580,12 @@ const navItems = [
     <article class="cv-text-document" lang="en">
       <header><h3>{profile.name}</h3><p>Jakarta, Indonesia · {contact.phone} · {contact.email}</p><p><a href={contact.linkedin}>LinkedIn</a></p></header>
       <section><h4>Summary</h4><p>{profile.copy.en.cvSummary}</p></section>
+      <section><h4>GPA</h4><p>{profileGpaEn}</p></section>
       {ojt && <section><h4>Work Experience</h4><h5>{ojt.data.organization} · {ojt.data.copy.en.role}</h5><p>{periodLabel(ojt.data.dates, 'en')}</p><ul>{ojt.data.copy.en.details.map((detail) => <li>{detail}</li>)}</ul></section>}
       <section><h4>Education</h4><ul>{education.map((entry) => <li><strong>{entry.data.institution}</strong> — {entry.data.copy.en.program} · {periodLabel(entry.data.dates, 'en')}</li>)}</ul></section>
       <section><h4>Organization Experience</h4><ul>{organizations.map((entry) => <li><strong>{entry.data.organization}</strong> — {entry.data.copy.en.role} · {periodLabel(entry.data.dates, 'en')}<ul>{entry.data.copy.en.details.map((detail) => <li>{detail}</li>)}</ul></li>)}</ul></section>
       <section><h4>Committee Experience</h4><ul>{committees.map((entry) => <li><strong>{entry.data.organization}</strong> — {entry.data.copy.en.role} · {periodLabel(entry.data.dates, 'en')}<ul>{entry.data.copy.en.details.map((detail) => <li>{detail}</li>)}</ul></li>)}</ul></section>
+      <section><h4>Research</h4><ul>{research.map((entry) => <li><strong>{entry.data.organization}</strong> · {periodLabel(entry.data.dates, 'en')}</li>)}</ul></section>
       <section><h4>Skills</h4><ul>{cvSkills.map((skill) => <li>{skill.data.copy.en.title}</li>)}</ul></section>
       <section><h4>Certification</h4><ul>{credentials.map((entry) => <li>{entry.data.name}</li>)}</ul></section>
       <section><h4>Additional Information</h4><p>Indonesian (Native) · English (Basic)</p><p>Interest: Electrical Engineering</p></section>

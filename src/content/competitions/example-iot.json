@@ -1,6 +1,6 @@
 {
   "order": 20,
-  "draft": false,
+  "draft": true,
   "isDummy": true,
   "outcome": "award",
   "copy": {

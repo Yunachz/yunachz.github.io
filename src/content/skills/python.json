@@ -4,13 +4,13 @@
     "id": {
       "title": "Python",
       "shortLabel": "Python",
-      "summary": "Mengembangkan kemampuan pemrograman Python melalui kegiatan KSM IOT 2025.",
+      "summary": "Mengembangkan pemrograman Python untuk inferensi gambar di PC, dashboard Flask/FastAPI, dan aplikasi teknik.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
       "title": "Python",
       "shortLabel": "Python",
-      "summary": "Developing my Python programming skills through KSM IOT 2025 activities.",
+      "summary": "Developing Python programs for PC-based image inference, Flask/FastAPI dashboards, and engineering applications.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,12 +20,14 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "cvOrder": 6,
-  "projectSlugs": [],
-  "sourcePages": [
-    2,
-    3
+  "projectSlugs": [
+    "smart-trash-bin",
+    "lora-sentinel",
+    "aquasync-ph-stabilizer"
   ],
-  "order": 60,
+  "sourcePages": [
+    1
+  ],
+  "order": 80,
   "draft": false
 }

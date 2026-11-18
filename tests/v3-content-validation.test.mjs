@@ -98,14 +98,15 @@ test('education logos are optional, local image assets with positive intrinsic d
   assert.throws(() => validateV3Content(external), /logo.src harus berada di public\/assets/);
 });
 
-test('sample layout cards validate separately and do not change the six credential count', () => {
+test('retired sample layout cards validate separately and never inflate the credential count', () => {
   const snapshot = cloneSource();
-  assert.equal(snapshot.credentialSamples.filter(({ data }) => data.draft === false).length, 2);
-  assert.equal(validateV3Content(snapshot).credentials, 6);
+  const credentialCount = source.credentials.filter(({ data }) => data.draft === false).length;
+  assert.equal(snapshot.credentialSamples.filter(({ data }) => data.draft === false).length, 0);
+  assert.equal(validateV3Content(snapshot).credentials, credentialCount);
 
   const withoutSamples = cloneSource();
   withoutSamples.credentialSamples = [];
-  assert.equal(validateV3Content(withoutSamples).credentials, 6);
+  assert.equal(validateV3Content(withoutSamples).credentials, credentialCount);
 
   const fabricated = cloneSource();
   const sample = fabricated.credentialSamples[0];
@@ -114,16 +115,38 @@ test('sample layout cards validate separately and do not change the six credenti
   assert.throws(() => validateV3Content(fabricated), /sample tidak boleh memuat issuer/);
 });
 
-test('four published dummy competition records are localized, labelled, and use three local placeholders', () => {
+test('certificate pages require real local image assets, dimensions, distinct sources and an original PDF', () => {
+  const mutate = (change, expected) => {
+    const snapshot = cloneSource();
+    change(snapshot.credentials[0].data);
+    assert.throws(() => validateV3Content(snapshot), expected);
+  };
+  mutate((data) => { data.pages = []; }, /pages memerlukan sedikitnya satu halaman/);
+  mutate((data) => { data.pages[0].src = '/assets/certificates/missing-page.webp'; }, /tidak ditemukan/);
+  mutate((data) => { data.pages[0].width = 0; }, /dimensi positif/);
+  mutate((data) => { data.pages.push(structuredClone(data.pages[0])); }, /halaman duplikat/);
+  mutate((data) => { delete data.document; }, /pages memerlukan document PDF asli/);
+  mutate((data) => { data.document = '/assets/certificates/missing-original.pdf'; }, /tidak ditemukan/);
+  mutate((data) => { data.document = data.media.src; }, /document harus berupa PDF/);
+  mutate((data) => { data.pages[0].alt.en = ''; }, /media.alt.en/);
+
+  const legacy = cloneSource();
+  delete legacy.credentials[0].data.pages;
+  delete legacy.credentials[0].data.document;
+  assert.doesNotThrow(() => validateV3Content(legacy));
+});
+
+test('historical dummy competition drafts retain localized copy and their three local placeholders', () => {
   const snapshot = cloneSource();
   const counts = validateV3Content(snapshot);
-  const dummyRecords = snapshot.competitions.filter(({ data }) => data.isDummy && data.draft === false);
+  const dummyRecords = snapshot.competitions.filter(({ data }) => data.isDummy);
   assert.equal(dummyRecords.length, 4);
-  assert.equal(counts.competitions, 4);
+  assert.equal(counts.competitions, snapshot.competitions.filter(({ data }) => !data.draft).length);
   assert.deepEqual(dummyRecords.map(({ id }) => id).sort(), [
     'example-automation', 'example-control', 'example-iot', 'example-robotics',
   ]);
   for (const { data } of dummyRecords) {
+    assert.equal(data.draft, true);
     assert.equal(data.photos.length, 3);
     for (const locale of ['id', 'en']) {
       assert.ok(data.copy[locale].title);
@@ -134,7 +157,7 @@ test('four published dummy competition records are localized, labelled, and use 
   }
 });
 
-test('competition content rejects missing localized status, external media, and missing dummy examples', () => {
+test('competition content validates archived fixtures without requiring their publication or fixed IDs', () => {
   const missingStatus = cloneSource();
   const first = missingStatus.competitions.find(({ id }) => id === 'example-automation');
   if (!first) throw new Error('Automation example fixture is missing.');
@@ -147,23 +170,32 @@ test('competition content rejects missing localized status, external media, and 
   record.data.photos[0].src = 'https://example.com/photo.jpg';
   assert.throws(() => validateV3Content(externalPhoto), /photos\[0\] media\.src harus berada di public\/assets\//);
 
-  const missingExample = cloneSource();
-  missingExample.competitions = missingExample.competitions.filter(({ id }) => id !== 'example-control');
-  assert.throws(() => validateV3Content(missingExample), /tepat empat contoh kompetisi dummy/);
+  const withoutExamples = cloneSource();
+  withoutExamples.competitions = withoutExamples.competitions.filter(({ data }) => !data.isDummy);
+  assert.doesNotThrow(() => validateV3Content(withoutExamples));
+
+  const futureDraft = cloneSource();
+  const fixture = structuredClone(futureDraft.competitions.find(({ id }) => id === 'example-control'));
+  fixture.id = 'future-layout-fixture';
+  fixture.source = 'future-layout-fixture.json';
+  fixture.data.draft = true;
+  futureDraft.competitions.push(fixture);
+  assert.doesNotThrow(() => validateV3Content(futureDraft));
+  fixture.data.photos[0].kind = 'photo';
+  assert.throws(() => validateV3Content(futureDraft), /media\.src|dummy hanya boleh memakai placeholder/);
 });
 
 test('skill group registry rejects duplicate, unmapped, and unknown canonical skill references', () => {
   const duplicated = cloneSource();
   const secondGroup = duplicated.skillGroups.find(({ id }) => id === 'embedded-electronics');
   if (!secondGroup) throw new Error('Embedded group fixture is missing.');
-  secondGroup.data.skillIds.push('electrical-engineering');
+  secondGroup.data.skillIds.push('circuit-analysis');
   assert.throws(() => validateV3Content(duplicated), /sudah dipetakan di grup lain/);
 
   const unmapped = cloneSource();
-  const electrical = unmapped.skillGroups.find(({ id }) => id === 'electrical-control');
-  if (!electrical) throw new Error('Electrical group fixture is missing.');
-  electrical.data.skillIds = electrical.data.skillIds.filter((id) => id !== 'plc');
-  electrical.data.chips = electrical.data.chips.filter((chip) => !chip.skillIds.includes('plc'));
+  const automation = unmapped.skillGroups.find(({ id }) => id === 'automation-instrumentation');
+  if (!automation) throw new Error('Automation group fixture is missing.');
+  automation.data.draft = true;
   assert.throws(() => validateV3Content(unmapped), /Skill terbit plc belum dipetakan/);
 
   const unknown = cloneSource();

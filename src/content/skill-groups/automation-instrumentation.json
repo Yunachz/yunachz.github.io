@@ -1,0 +1,40 @@
+{
+  "copy": {
+    "id": {
+      "title": "Otomasi & Instrumentasi",
+      "shortLabel": "Otomasi & Instrumentasi",
+      "summary": "Pemrograman LAD untuk simulasi satu elevator tiga lantai dengan Siemens S7-1200 virtual, TIA Portal V21, S7-PLCSIM, dan Factory I/O."
+    },
+    "en": {
+      "title": "Automation & Instrumentation",
+      "shortLabel": "Automation & Instrumentation",
+      "summary": "LAD programming for a single three-floor elevator simulation using a virtual Siemens S7-1200, TIA Portal V21, S7-PLCSIM, and Factory I/O."
+    }
+  },
+  "skillIds": [
+    "plc"
+  ],
+  "chips": [
+    {
+      "label": {
+        "id": "PLC · LAD",
+        "en": "PLC · LAD"
+      },
+      "skillIds": [
+        "plc"
+      ]
+    }
+  ],
+  "order": 40,
+  "draft": false,
+  "media": {
+    "src": "/assets/skills/group-automation-instrumentation.webp",
+    "width": 1920,
+    "height": 1080,
+    "kind": "photo",
+    "alt": {
+      "id": "Ilustrasi lengan robot untuk kategori otomasi dan instrumentasi.",
+      "en": "Illustrative robotic arms for the automation and instrumentation category."
+    }
+  }
+}

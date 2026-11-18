@@ -51,14 +51,16 @@ tags:
 repositoryUrl: 'https://github.com/Yunachz/Fuzzy-Fire-Suppression'
 sourceLinks:
   - labelKey: readme
-    url: 'https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/main/README.md'
+    url: >-
+      https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/42e856a86743da871aac448eff8aceedf87aada2/README.md
   - labelKey: prototype
     url: >-
-      https://raw.githubusercontent.com/Yunachz/Fuzzy-Fire-Suppression/main/docs/images/03_prototype_top_labeled.png
+      https://raw.githubusercontent.com/Yunachz/Fuzzy-Fire-Suppression/42e856a86743da871aac448eff8aceedf87aada2/docs/images/03_prototype_top_labeled.png
   - labelKey: esp32-firmware
     url: >-
-      https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/main/firmware/fuzzy_fire_system.ino
+      https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/42e856a86743da871aac448eff8aceedf87aada2/firmware/fuzzy_fire_system.ino
   - labelKey: fis-design
     url: >-
-      https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/main/fuzzy_design/fuzzy-system.fis
+      https://github.com/Yunachz/Fuzzy-Fire-Suppression/blob/42e856a86743da871aac448eff8aceedf87aada2/fuzzy_design/fuzzy-system.fis
+sourceCommit: 42e856a86743da871aac448eff8aceedf87aada2
 ---

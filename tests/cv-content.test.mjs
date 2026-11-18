@@ -64,13 +64,13 @@ test('V3 keeps every audited baseline collection record without freezing growth'
   const categories = JSON.parse(await readFile(path.join(root, 'src/lib/project-categories.json'), 'utf8'));
   const categoryIds = new Set(categories.map(({ id }) => id));
   for (const { data } of initialProjects) {
-    assert.equal(data.draft, false);
+    assert.equal(data.draft, data.slug === 'kafe-kekinian-pos');
     assert.ok(data.categoryIds.length > 0);
     assert.ok(data.categoryIds.every((id) => categoryIds.has(id)));
     assert.equal(data.copy.id.paragraphs.length, data.copy.en.paragraphs.length);
   }
   for (const { id, data } of experience.filter(({ id }) => baselineExperience.has(id))) {
-    assert.equal(data.draft, false, id);
+    assert.equal(data.draft, ['startup-101', 'seminar-mosfet', 'electrical-competition', 'electrician-gathering'].includes(id), id);
     assert.equal(data.copy.id.details.length, data.copy.en.details.length, id);
   }
   assert.deepEqual(
@@ -88,7 +88,8 @@ test('profile, contact, CV, portrait and project photographs retain their suppli
   const contact = JSON.parse(await readFile(path.join(root, 'src/content/site/contact.json'), 'utf8'));
 
   assert.equal(profile.name, 'Muhammad Fajar Sodik');
-  assert.equal(profile.gpa, 3.72);
+  assert.equal(profile.gpa, 3.74);
+  assert.equal(profile.gpaScale, 4);
   assert.equal(profile.location, 'Jakarta, Indonesia');
   assert.match(profile.copy.id.field, /Teknik Elektro/);
   assert.match(profile.copy.en.field, /Electrical Engineering/);
@@ -97,9 +98,10 @@ test('profile, contact, CV, portrait and project photographs retain their suppli
   assert.equal(profile.photo, 'assets/profile/muhammad-fajar-sodik.webp');
   assert.equal(profile.photoWidth, 853);
   assert.equal(profile.photoHeight, 1600);
-  assert.equal(profile.cv, 'assets/documents/cv-muhammad-fajar-sodik.pdf');
+  assert.equal(profile.cv, 'assets/documents/cv-muhammad-fajar-sodik-2026-11-en.pdf');
   assert.equal(profile.cvByLocale.en, profile.cv);
-  assert.notEqual(profile.cvByLocale.id, profile.cvByLocale.en);
+  assert.equal(profile.cvByLocale.id, profile.cvByLocale.en);
+  assert.equal(profile.cvLanguage, 'en');
   assert.doesNotMatch(JSON.stringify(profile), /3\.72\s*\/\s*4|semester|graduat(ed|ion)/i);
   assert.deepEqual(contact, {
     kind: 'contact',
@@ -122,15 +124,15 @@ test('profile, contact, CV, portrait and project photographs retain their suppli
   ]) await access(path.join(root, asset));
 });
 
-test('the six audited certificate names retain no unsupported issuer, date, verification URL or scan', async () => {
+test('the six baseline certificate names now reference authorized local originals without invented verification links', async () => {
   const credentials = await readJsonCollection('credentials');
   for (const name of baseline.credentials) {
     const credential = credentials.find(({ data }) => data.name === name)?.data;
     assert.ok(credential, name);
-    assert.equal(credential.issuer, undefined, name);
-    assert.equal(credential.issuedAt, undefined, name);
     assert.equal(credential.verifyUrl, undefined, name);
-    assert.equal(credential.document, undefined, name);
+    assert.match(credential.document, /^\/assets\/certificates\/[a-z0-9-]+\.pdf$/, name);
+    assert.equal(credential.media.kind, 'photo', name);
+    assert.ok(credential.pages.length >= 1, name);
   }
 });
 

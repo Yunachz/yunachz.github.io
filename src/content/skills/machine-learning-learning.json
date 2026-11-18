@@ -1,16 +1,16 @@
 {
-  "categoryId": "learning",
+  "categoryId": "programming",
   "copy": {
     "id": {
       "title": "Machine learning",
       "shortLabel": "Machine Learning",
-      "summary": "Mempelajari machine learning dalam kegiatan KSM IOT 2025.",
+      "summary": "Mempelajari klasifikasi gambar dengan EfficientNet-B3 dan PyTorch pada PC untuk prototipe tempat sampah, serta konsep embedded cerdas.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {
       "title": "Machine learning",
       "shortLabel": "Machine Learning",
-      "summary": "Learning about machine learning through KSM IOT 2025.",
+      "summary": "Learning image classification with EfficientNet-B3 and PyTorch on a PC for a waste-bin prototype, alongside intelligent embedded concepts.",
       "imageAlt": "Temporary anime-style character illustration in abstract lighting."
     }
   },
@@ -20,9 +20,11 @@
     "height": 1080,
     "kind": "placeholder"
   },
-  "projectSlugs": [],
+  "projectSlugs": [
+    "smart-trash-bin"
+  ],
   "sourcePages": [
-    2
+    1
   ],
   "order": 100,
   "draft": false

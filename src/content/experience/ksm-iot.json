@@ -9,34 +9,34 @@
     "id": {
       "category": "Organisasi mahasiswa",
       "role": "Staf Divisi Firmware",
-      "summary": "Mengembangkan pemahaman tentang Python, komunikasi mikrokontroler, dan machine learning.",
+      "summary": "Mengembangkan pemrograman Python sambil mengeksplorasi komunikasi mikrokontroler, integrasi IoT, dan machine learning.",
       "details": [
-        "Belajar bahasa pemrograman Python.",
-        "Mempelajari protokol komunikasi pada mikrokontroler.",
-        "Belajar machine learning."
+        "Mengembangkan pemrograman Python untuk embedded dan aplikasi teknik.",
+        "Mengeksplorasi protokol komunikasi mikrokontroler dan integrasi sistem IoT.",
+        "Mempelajari konsep machine learning dan potensi penerapannya dalam embedded cerdas."
       ],
-      "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
+      "imageAlt": "Foto kelompok KSM IOT 2025 di tangga luar ruangan."
     },
     "en": {
       "category": "Student organization",
       "role": "Firmware Division Staff",
-      "summary": "Developing an understanding of Python, microcontroller communication, and machine learning.",
+      "summary": "Developing Python programming while exploring microcontroller communication, IoT integration, and machine learning.",
       "details": [
-        "Learning the Python programming language.",
-        "Studying microcontroller communication protocols.",
-        "Learning about machine learning."
+        "Developing Python programming skills for embedded systems and engineering applications.",
+        "Exploring microcontroller communication protocols and IoT system integration.",
+        "Studying machine learning concepts and their potential applications in intelligent embedded systems."
       ],
-      "imageAlt": "Temporary illustration; not activity documentation."
+      "imageAlt": "KSM IOT 2025 group photograph on outdoor steps."
     }
   },
   "media": {
-    "src": "/assets/placeholders/gggggg.jpg",
-    "width": 1920,
-    "height": 1080,
-    "kind": "placeholder"
+    "src": "/assets/experience/ksm-iot.webp",
+    "width": 1280,
+    "height": 853,
+    "kind": "photo"
   },
   "sourcePages": [
-    2
+    1
   ],
   "order": 30,
   "draft": false

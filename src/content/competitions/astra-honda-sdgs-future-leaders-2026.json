@@ -1,0 +1,53 @@
+{
+  "order": 10,
+  "draft": false,
+  "isDummy": false,
+  "outcome": "winner",
+  "copy": {
+    "id": {
+      "title": "Astra Honda SDGs Future Leaders 2026",
+      "status": "Juara 1 Regional",
+      "description": "Bersama Karsa Tim, meraih Tim Terbaik 1 tingkat regional. Dokumentasi konsep menampilkan pengering berbantuan energi surya dengan sensor suhu dan kelembapan."
+    },
+    "en": {
+      "title": "Astra Honda SDGs Future Leaders 2026",
+      "status": "Regional First Place",
+      "description": "Earned regional Tim Terbaik 1 recognition with Karsa Tim. The concept documentation shows a solar-assisted dryer with temperature and humidity sensing."
+    }
+  },
+  "photos": [
+    {
+      "width": 1512,
+      "height": 1084,
+      "kind": "photo",
+      "alt": {
+        "id": "Foto kelompok di depan tangga dalam dokumentasi Astra Honda SDGs Future Leaders 2026.",
+        "en": "Group portrait in front of stairs in the Astra Honda SDGs Future Leaders 2026 documentation."
+      },
+      "src": "/assets/competitions/astra-honda-sdgs-future-leaders-2026-1-team.webp",
+      "fit": "cover"
+    },
+    {
+      "width": 813,
+      "height": 454,
+      "kind": "photo",
+      "alt": {
+        "id": "Render konsep pengering dengan kolektor udara surya, panel surya, kipas, serta sensor suhu dan kelembapan.",
+        "en": "Dryer concept rendering with a solar air collector, solar panel, fans, and temperature and humidity sensor."
+      },
+      "src": "/assets/competitions/astra-honda-sdgs-future-leaders-2026-2-concept.webp",
+      "fit": "contain"
+    },
+    {
+      "width": 933,
+      "height": 657,
+      "kind": "photo",
+      "alt": {
+        "id": "Sertifikat Muhammad Fajar Sodik, Karsa Tim, sebagai Tim Terbaik 1 tingkat regional Astra Honda SDGs Future Leaders 2026.",
+        "en": "Certificate naming Muhammad Fajar Sodik of Karsa Tim as Tim Terbaik 1 at the regional level of Astra Honda SDGs Future Leaders 2026."
+      },
+      "src": "/assets/competitions/astra-honda-sdgs-future-leaders-2026-3-certificate.webp",
+      "fit": "contain"
+    }
+  ]
+}
