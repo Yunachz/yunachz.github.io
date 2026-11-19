@@ -1,0 +1,102 @@
+{
+  "baseline": "c10e9c9a6c4a8c7c5126c67b546e8235055c9169",
+  "sourceIdentity": "a6b091fe505370b49fdc820077cbfbd54dd5ffd624e4279567c86c85f8b9040f",
+  "buildIdentity": "e472eb96cbe2de33402f450ab2e0c88e8b5af71d4e18cbeb0874900aed654a28",
+  "sourceCount": 295,
+  "buildCount": 152,
+  "verifiedServedResponses": 152,
+  "candidate": ".checkpoints/component-redesign-2026-11-19/implementation/frozen-2026-11-19T03-58-52-818Z",
+  "changedApplicationPaths": [
+    "src/components/CompetitionSection.astro",
+    "src/components/HomePageV3.astro",
+    "src/components/PortfolioCvButton.jsx",
+    "src/components/PortfolioExperience.jsx",
+    "src/components/PortfolioNavigation.jsx",
+    "src/components/PortfolioSpotlight.jsx",
+    "src/components/V8EntryEnhancement.jsx",
+    "src/components/portfolio-state.jsx",
+    "src/components/user-components/PROVENANCE.md",
+    "src/components/user-components/PillNav.css",
+    "src/components/user-components/PillNav.jsx",
+    "src/components/user-components/PrismCarousel.css",
+    "src/components/user-components/PrismCarousel.tsx",
+    "src/components/user-components/SpecularButton.css",
+    "src/components/user-components/SpecularButton.jsx",
+    "src/components/user-components/SpotlightCard.css",
+    "src/components/user-components/SpotlightCard.jsx",
+    "src/layouts/PortfolioLayoutV3.astro",
+    "src/scripts/credential-zoom.ts",
+    "src/scripts/v3-ui.ts",
+    "src/scripts/v7-competitions.ts",
+    "src/scripts/v8-entry.ts",
+    "src/styles/component-redesign.css",
+    "tests/prism-layout.test.mjs"
+  ],
+  "proposedReleasePaths": [
+    "docs/COMPONENT-REDESIGN-IMPLEMENTATION.md",
+    "docs/COMPONENT-REDESIGN-QA.md",
+    "docs/COMPONENT-REDESIGN-SOURCE-INDEX.json",
+    "src/components/CompetitionSection.astro",
+    "src/components/HomePageV3.astro",
+    "src/components/PortfolioCvButton.jsx",
+    "src/components/PortfolioExperience.jsx",
+    "src/components/PortfolioNavigation.jsx",
+    "src/components/PortfolioSpotlight.jsx",
+    "src/components/V8EntryEnhancement.jsx",
+    "src/components/portfolio-state.jsx",
+    "src/components/user-components/PROVENANCE.md",
+    "src/components/user-components/PillNav.css",
+    "src/components/user-components/PillNav.jsx",
+    "src/components/user-components/PrismCarousel.css",
+    "src/components/user-components/PrismCarousel.tsx",
+    "src/components/user-components/SpecularButton.css",
+    "src/components/user-components/SpecularButton.jsx",
+    "src/components/user-components/SpotlightCard.css",
+    "src/components/user-components/SpotlightCard.jsx",
+    "src/layouts/PortfolioLayoutV3.astro",
+    "src/scripts/credential-zoom.ts",
+    "src/scripts/v3-ui.ts",
+    "src/scripts/v7-competitions.ts",
+    "src/scripts/v8-entry.ts",
+    "src/styles/component-redesign.css",
+    "tests/prism-layout.test.mjs"
+  ],
+  "suppliedFiles": [
+    {
+      "file": "PillNav.user.css",
+      "bytes": 8703,
+      "sha256": "dd278611d6134fac392c87cc79594d258c0c1f7d45ea85c51ffaf7841501b7c6"
+    },
+    {
+      "file": "PillNav.user.jsx",
+      "bytes": 28610,
+      "sha256": "7c69d0ebff0128c8249af30c84f3fed63adf18f3b067beeb148dd4333883f7b2"
+    },
+    {
+      "file": "PrismCarousel.user.tsx",
+      "bytes": 50197,
+      "sha256": "d5d396854854dcf57f25a992c27d17c7c2cc56615521da3f2059af82260a0b25"
+    },
+    {
+      "file": "SpecularButton.user.css",
+      "bytes": 1661,
+      "sha256": "af7cad9998bd6102a21fd05da11890ca05c061f9d5e6c96f540fb744684442a9"
+    },
+    {
+      "file": "SpecularButton.user.jsx",
+      "bytes": 15317,
+      "sha256": "22ee7d6decc2abd1b54343f8132cc63bcb1d1e6cf8fe092bd4d33ee6176e1564"
+    },
+    {
+      "file": "SpotlightCard.user.css",
+      "bytes": 980,
+      "sha256": "b646b7da4bb46f0a4d819d0af275804c49a845a5c2dc848700aaf9282db13a92"
+    },
+    {
+      "file": "SpotlightCard.user.jsx",
+      "bytes": 10294,
+      "sha256": "e0b91ba07c173c98b87b44ec451d0243fe0a3edc67864e2779ad8507d455af67"
+    }
+  ],
+  "adaptedSource": "src/components/user-components/PROVENANCE.md"
+}

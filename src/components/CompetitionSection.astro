@@ -4,6 +4,7 @@ import { chunkRecords } from '../lib/credential-pagination';
 import { segmentGraphemes } from '../lib/v6-entrance-state.mjs';
 import { translate, type MessageKey } from '../lib/i18n';
 import { sitePath } from '../lib/urls';
+import PortfolioSpotlight from './PortfolioSpotlight.jsx';
 
 interface Props {
   records: CollectionEntry<'competitions'>[];
@@ -86,12 +87,12 @@ const titleId = id('competitions.title');
                   </div></div>
                 </div>
                 <div class="competition-row__copy" data-v8-motion="fade" data-v8-fade-target data-v8-entry={`competition:${entry.id}:copy`}>
-                  <div class="competition-row__copy-visual" data-v8-animated-target><div class="v8-entry__mist">
+                  <PortfolioSpotlight client:idle className="competition-spotlight"><div class="competition-row__copy-visual" data-v8-animated-target><div class="v8-entry__mist">
                     <p class="competition-row__eyebrow" {...copyAttrs(entry.data.copy.id.status, entry.data.copy.en.status)}>{entry.data.copy.id.status}</p>
                     <h3 {...copyAttrs(entry.data.copy.id.title, entry.data.copy.en.title)}>{entry.data.copy.id.title}</h3>
                     <p class="competition-row__description" {...copyAttrs(entry.data.copy.id.description, entry.data.copy.en.description)}>{entry.data.copy.id.description}</p>
                     {entry.data.isDummy && <span class="competition-example-badge" {...copyAttrs(id('competitions.exampleBadge'), en('competitions.exampleBadge'))}>{id('competitions.exampleBadge')}</span>}
-                  </div></div>
+                  </div></div></PortfolioSpotlight>
                 </div>
               </article>
             );

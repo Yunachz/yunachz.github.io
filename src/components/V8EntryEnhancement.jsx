@@ -42,11 +42,14 @@ function FadeEntryRunner({ change, controller }) {
   const { id, generation, element } = change;
   const targets = useMemo(() => ownedTargets(change.elements?.length ? change.elements : [element], 'data-v8-fade-target'), [element, generation]);
   const fadeRef = useRef(null);
-  const heading = element.matches('[data-v8-heading]') ? element : null;
+  // A coherent card can own its heading's typing clock and one whole-card
+  // mist effect. The nested heading must not acquire another entry or mask.
+  const headings = useMemo(() => element.matches('[data-v8-heading]') ? [element]
+    : Array.from(element.querySelectorAll('[data-v8-heading]')).filter(heading => heading.closest('[data-v8-entry]') === element), [element]);
   const headingStarted = useRef(false);
   const settle = () => {
     fadeRef.current?.finish?.();
-    if (heading) finishV6HeadingTyping(heading);
+    headings.forEach(heading => { heading.dataset.v8Phase = 'done'; finishV6HeadingTyping(heading); });
   };
   useEffect(() => {
     if (!targets.length) controller.finish(id, generation, 'missing-fade-targets', false);
@@ -65,14 +68,18 @@ function FadeEntryRunner({ change, controller }) {
           const duration = fadeRef.current?.timeline?.totalDuration?.() ?? FADE_SETTINGS.duration;
           if (!controller.startFade(id, generation, duration)) return;
           trace(element, id, generation, 'fade-start', { fadeDuration: duration, targetCount: targets.length, motion: 'fade' });
-          if (heading && !headingStarted.current) {
+          if (headings.length && !headingStarted.current) {
             headingStarted.current = true;
             const locale = document.documentElement.dataset.locale === 'en' ? 'en' : 'id';
-            startV6HeadingTyping(
+            headings.forEach(heading => {
+              heading.dataset.v8Motion = 'fade';
+              heading.dataset.v8Phase = 'fading';
+              startV6HeadingTyping(
               heading, locale,
               () => trace(element, id, generation, 'heading-typed'),
               () => controller.finish(id, generation, 'heading-layout-change'),
-            );
+              );
+            });
           }
         }}
         onComplete={() => {
@@ -96,8 +103,10 @@ export default function V8EntryEnhancement() {
   useEffect(() => {
     const controller = createV8EntryController({
       onChange(change) {
-        if (change.phase === 'done' && change.element.matches('[data-v8-heading]')) {
-          finishV6HeadingTyping(change.element);
+        if (change.phase === 'done') {
+          const headings = change.element.matches('[data-v8-heading]') ? [change.element]
+            : change.element.querySelectorAll('[data-v8-heading]');
+          headings.forEach(heading => { heading.dataset.v8Phase = 'done'; finishV6HeadingTyping(heading); });
         }
         setActiveEntries((current) => {
           const remaining = current.filter((entry) => entry.id !== change.id);

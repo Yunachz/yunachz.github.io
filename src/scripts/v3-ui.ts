@@ -1,20 +1,8 @@
+import { createCredentialZoom } from './credential-zoom';
+import { consumeV8Entries } from './v8-entry';
 import { messages, translate, type Locale, type MessageKey } from '../lib/i18n';
 import { clampPageIndex, paginateRecords } from '../lib/credential-pagination';
 import { ambientGradientWeights, ambientOrbPositions, clampScrollProgress } from '../lib/ambient-gradient';
-import {
-  classifyCoverflowGesture,
-  coverflowPose,
-  coverflowPositionFromDrag,
-  nearestCoverflowTarget,
-  normalizeCoverflowPosition,
-  retargetCoverflowTransition,
-  sampleCoverflowTransition,
-  settleCoverflowAfterPendingInput,
-  type CoverflowTransition,
-  wrapCoverflowOffset,
-} from '../lib/experience-coverflow';
-import { updateExperienceCaptionState } from '../lib/experience-caption-state.mjs';
-import { createFrameOwner } from '../lib/raf-owner';
 import { resolveSkillSelection, toggleTouchSkillSelection } from '../lib/skills-state';
 import { finishV6Entrance, initializeV6Entrances, scheduleV6EntranceScan, syncV6HeadingText } from './v6-entrance';
 import {
@@ -121,10 +109,8 @@ function applyLocale(nextLocale: Locale): void {
   document.querySelector('meta[property="og:locale"]')?.setAttribute('content', nextLocale === 'id' ? 'id_ID' : 'en_US');
   try { localStorage.setItem(localeStorageKey, nextLocale); } catch {}
   root.classList.remove('locale-pending');
-  updateNavigationState();
   updateSkillState();
   updateProjectState(false, 'render');
-  updateExperienceState();
   updateCredentialState(undefined, false);
   document.dispatchEvent(new CustomEvent('portfolio:localechange', { detail: { locale: nextLocale } }));
 }
@@ -229,53 +215,6 @@ reduceMotion.addEventListener('change', (event) => {
   updateProjectState(false, 'render');
 });
 
-const navigation = document.querySelector<HTMLElement>('#primary-navigation');
-const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
-const mobileNavigation = window.matchMedia('(max-width: 60rem)');
-let menuIsOpen = false;
-
-function updateNavigationState(): void {
-  if (!navigation || !menuToggle) return;
-  if (!mobileNavigation.matches) {
-    menuIsOpen = false;
-    navigation.hidden = false;
-    menuToggle.hidden = true;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', messages[locale]['nav.open']);
-    return;
-  }
-  menuToggle.hidden = false;
-  navigation.hidden = !menuIsOpen;
-  menuToggle.setAttribute('aria-expanded', String(menuIsOpen));
-  const key: MessageKey = menuIsOpen ? 'nav.close' : 'nav.open';
-  menuToggle.setAttribute('aria-label', messages[locale][key]);
-  menuToggle.setAttribute('data-aria-id', messages.id[key]);
-  menuToggle.setAttribute('data-aria-en', messages.en[key]);
-}
-
-function closeNavigation(restoreFocus = false): void {
-  menuIsOpen = false;
-  updateNavigationState();
-  if (restoreFocus) menuToggle?.focus();
-}
-
-menuToggle?.addEventListener('click', () => {
-  menuIsOpen = !menuIsOpen;
-  updateNavigationState();
-  if (menuIsOpen) navigation?.querySelector<HTMLAnchorElement>('a')?.focus();
-});
-navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  if (mobileNavigation.matches) closeNavigation();
-}));
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuIsOpen) closeNavigation(true);
-});
-mobileNavigation.addEventListener('change', () => {
-  menuIsOpen = false;
-  updateNavigationState();
-});
-updateNavigationState();
-
 const dialog = document.querySelector<HTMLDialogElement>('#content-dialog');
 const dialogContent = dialog?.querySelector<HTMLElement>('[data-dialog-content]');
 const dialogClose = dialog?.querySelector<HTMLButtonElement>('[data-dialog-close]');
@@ -295,7 +234,7 @@ function labelDialogHeading(): void {
 function openDialog(trigger: HTMLElement, content: Node): boolean {
   if (!dialog || !dialogContent || typeof dialog.showModal !== 'function') return false;
   try {
-    finishConstructedEntries(dialogContent);
+    disposeDialogEnhancements();
     dialogContent.replaceChildren(content);
     labelDialogHeading();
     lastDialogTrigger = trigger;
@@ -307,7 +246,7 @@ function openDialog(trigger: HTMLElement, content: Node): boolean {
     return true;
   } catch {
     document.body.classList.remove('dialog-open');
-    finishConstructedEntries(dialogContent);
+    disposeDialogEnhancements();
     dialogContent.replaceChildren();
     return false;
   }
@@ -323,8 +262,12 @@ dialog?.addEventListener('pointerup', (event) => {
   backdropPointerStartedOutsideContent = false;
 });
 dialog?.addEventListener('pointercancel', () => { backdropPointerStartedOutsideContent = false; });
+function disposeDialogEnhancements(): void {
+  dialogContent?.querySelector('.credential-dialog[data-credential-zoom]')?.dispatchEvent(new Event('credential:zoom-dispose'));
+}
+
 dialog?.addEventListener('close', () => {
-  if (dialogContent) finishConstructedEntries(dialogContent);
+  disposeDialogEnhancements();
   document.body.classList.remove('dialog-open');
   document.dispatchEvent(new Event('portfolio:dialog-statechange'));
   scheduleV6EntranceScan();
@@ -346,7 +289,7 @@ dialog?.addEventListener('close', () => {
 });
 dialog?.addEventListener('keydown', (event) => {
   const certificate = dialogContent?.querySelector<HTMLElement>('.credential-dialog');
-  if (certificate && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+  if (certificate && !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
     && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
     && certificate.dataset.credentialDocumentCount !== '1') {
     event.preventDefault();
@@ -388,32 +331,6 @@ function localizeNode<T extends HTMLElement>(node: T, idText: string, enText: st
   node.dataset.copyEn = enText;
   node.textContent = locale === 'id' ? idText : enText;
   return node;
-}
-
-function bindConstructedEntry(node: HTMLElement, key: string, motion: 'immediate' | 'fade' = 'fade'): void {
-  node.dataset.v8Motion = motion;
-  if (node.dataset.v8Entry === key) return;
-  if (node.dataset.v8Entry) {
-    finishV6Entrance(node.dataset.v8Entry);
-    node.dataset.v8Entry = key;
-    delete node.dataset.v8Phase;
-    delete node.dataset.v8Generation;
-    return;
-  }
-  if (motion === 'immediate') {
-    node.dataset.v8Entry = key;
-    return;
-  }
-  // The complete constructed visual unit owns its surface and contents. The
-  // caller binds media shells, never the iframe or dialog scrolling root.
-  node.dataset.v8Entry = key;
-  node.dataset.v8FadeTarget = '';
-}
-
-function finishConstructedEntries(root: HTMLElement): void {
-  root.querySelectorAll<HTMLElement>('[data-v8-entry]').forEach(node => {
-    if (node.dataset.v8Phase && node.dataset.v8Phase !== 'unseen') finishV6Entrance(node.dataset.v8Entry!);
-  });
 }
 
 function createProjectDialog(payload: ProjectPayload): HTMLElement {
@@ -462,7 +379,6 @@ function createProjectDialog(payload: ProjectPayload): HTMLElement {
   payload.copy.id.paragraphs.forEach((idText, index) => {
     const paragraph = document.createElement('p');
     localizeNode(paragraph, idText, payload.copy.en.paragraphs[index] ?? idText);
-    bindConstructedEntry(paragraph, `dialog:project:${payload.slug}:prose:${index}`);
     prose.append(paragraph);
   });
   const aside = document.createElement('aside');
@@ -506,8 +422,6 @@ function createProjectDialog(payload: ProjectPayload): HTMLElement {
   aside.append(actions);
   body.append(prose, aside);
   article.append(header, figure, body);
-  [category, title, summary, tagHeading, tags, figure, aside].forEach((node, index) =>
-    bindConstructedEntry(node, `dialog:project:${payload.slug}:${['category', 'title', 'summary', 'tag-label', 'tags', 'media', 'resources'][index]}`));
   article.dataset.dialogAriaId = translate('id', 'dialog.projectLabel', { title: payload.title });
   article.dataset.dialogAriaEn = translate('en', 'dialog.projectLabel', { title: payload.title });
   article.setAttribute('aria-label', translate(locale, 'dialog.projectLabel', { title: payload.title }));
@@ -546,7 +460,7 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
   error.hidden = true;
   image.addEventListener('error', () => { error.hidden = false; });
   image.addEventListener('load', () => { error.hidden = true; });
-  figure.append(image);
+  const zoom = createCredentialZoom(article, figure, image);
   const actions = document.createElement('div');
   actions.className = 'credential-dialog__actions';
   const download = document.createElement('a');
@@ -560,7 +474,7 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
   actions.append(download);
   const pages = payload.pages?.length ? payload.pages : [{ ...payload.media, alt: payload.alt }];
   article.dataset.credentialDocumentCount = String(pages.length);
-  let pageIndex = 0;
+  let pageIndex = -1;
   const navigation = document.createElement('div');
   navigation.className = 'credential-dialog__pagination';
   navigation.hidden = pages.length < 2;
@@ -589,9 +503,10 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
     button.append(svg);
   });
   const renderPage = (index: number) => {
-    pageIndex = clampPageIndex(index, pages.length);
-    const page = pages[pageIndex];
-    if (!page) return;
+    const nextIndex = clampPageIndex(index, pages.length);
+    const page = pages[nextIndex];
+    if (!page || nextIndex === pageIndex) return;
+    pageIndex = nextIndex;
     const alt = page.alt ?? payload.alt;
     error.hidden = true;
     image.width = page.width;
@@ -600,12 +515,16 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
     image.dataset.altId = alt.id;
     image.dataset.altEn = alt.en;
     image.src = page.src;
+    zoom.reset();
     article.dataset.credentialDocumentPage = String(pageIndex + 1);
     status.dataset.copyId = translate('id', 'credentials.documentPage', { index: pageIndex + 1, count: pages.length });
     status.dataset.copyEn = translate('en', 'credentials.documentPage', { index: pageIndex + 1, count: pages.length });
     status.textContent = locale === 'id' ? status.dataset.copyId : status.dataset.copyEn;
+    const active = document.activeElement;
     previous.disabled = pageIndex === 0;
     next.disabled = pageIndex === pages.length - 1;
+    if (next.disabled && active === next) previous.focus({ preventScroll: true });
+    if (previous.disabled && active === previous) next.focus({ preventScroll: true });
   };
   previous.addEventListener('click', () => renderPage(pageIndex - 1));
   next.addEventListener('click', () => renderPage(pageIndex + 1));
@@ -618,10 +537,7 @@ function createCredentialDialog(payload: CredentialPayload): HTMLElement {
   navigation.append(previous, status, next);
   actions.append(navigation);
   renderPage(0);
-  article.append(title, actions, figure, error);
-  const identity = payload.key;
-  [title, actions, figure, error].forEach((node, index) => bindConstructedEntry(node,
-    `dialog:credential:${identity}:${['title', 'actions', 'media', 'error'][index]}`));
+  article.append(title, actions, zoom.toolbar, zoom.instructions, figure, error);
   article.dataset.dialogAriaId = payload.sample ? payload.title.id : translate('id', 'dialog.credentialLabel', { title: payload.title.id });
   article.dataset.dialogAriaEn = payload.sample ? payload.title.en : translate('en', 'dialog.credentialLabel', { title: payload.title.en });
   article.setAttribute('aria-label', payload.sample ? payload.title[locale] : translate(locale, 'dialog.credentialLabel', { title: payload.title[locale] }));
@@ -956,6 +872,7 @@ function renderProjectAnnouncement(): void {
 }
 
 updateProjectState = (announce: boolean, mode: 'filter' | 'resize' | 'render' = 'filter'): void => {
+  if (mode === 'filter' && announce) consumeV8Entries(document.querySelector<HTMLElement>('.project-section'));
   if (mode !== 'render') {
     const previousId = filteredProjectSlides[currentProjectIndex]?.dataset.projectId;
     const previousStep = projectStep || 404;
@@ -1099,247 +1016,6 @@ document.addEventListener('click', (event) => {
   applyLocale(locale);
 });
 
-const experienceSlides = [...document.querySelectorAll<HTMLElement>('[data-experience-slide]')];
-const experienceCopies = [...document.querySelectorAll<HTMLElement>('[data-experience-copy]')];
-const experienceStatus = document.querySelector<HTMLElement>('[data-experience-status]');
-const experienceStage = document.querySelector<HTMLElement>('[data-experience-stage]');
-let currentExperienceIndex = 0;
-let experiencePosition = 0;
-let experiencePitch = 0;
-let experienceTransition: CoverflowTransition | undefined;
-type ExperienceDrag = { pointerId: number; startX: number; startY: number; startPosition: number; intent: 'pending' | 'horizontal' | 'vertical' };
-let experienceDrag: ExperienceDrag | undefined;
-let experienceSuppressClickUntil = 0;
-
-function updateExperienceState(): void {
-  const count = experienceSlides.length;
-  const previousIndex = currentExperienceIndex;
-  experiencePosition = normalizeCoverflowPosition(experiencePosition, count);
-  currentExperienceIndex = normalizeCoverflowPosition(nearestCoverflowTarget(experiencePosition), count);
-  experienceSlides.forEach((slide, index) => {
-    const position = wrapCoverflowOffset(index, experiencePosition, count);
-    const pose = coverflowPose(position);
-    const visible = Math.abs(position) < 2.55 || count <= 3;
-    const interactive = Math.abs(position) < 1.01 || count <= 1;
-    slide.hidden = !visible;
-    slide.dataset.position = String(Math.round(position));
-    slide.dataset.offset = String(position);
-    slide.dataset.active = String(index === currentExperienceIndex);
-    slide.setAttribute('aria-hidden', String(!visible));
-    (slide as HTMLElement & { inert: boolean }).inert = !interactive;
-    slide.style.visibility = visible ? 'visible' : 'hidden';
-    slide.style.pointerEvents = interactive ? 'auto' : 'none';
-    slide.style.setProperty('--experience-shift-x', `${pose.xFraction * 100}%`);
-    slide.style.setProperty('--experience-depth', `${pose.z}px`);
-    slide.style.setProperty('--experience-scale', String(pose.scale));
-    slide.style.setProperty('--experience-opacity', String(pose.opacity));
-    slide.style.setProperty('--experience-z', String(pose.zIndex));
-  });
-  updateExperienceCaptionState(experienceCopies, currentExperienceIndex, finishV6Entrance);
-  if (experienceStatus) {
-    experienceStatus.textContent = count === 0
-      ? messages[locale]['experience.empty']
-      : `${translate(locale, 'experience.position', { index: currentExperienceIndex + 1, count })}: ${experienceCopies[currentExperienceIndex]?.querySelector('h3')?.textContent ?? ''}`;
-  }
-  if (currentExperienceIndex !== previousIndex) scheduleV6EntranceScan();
-}
-
-function measureExperiencePitch(): number {
-  if (experiencePitch > 1) return experiencePitch;
-  const count = experienceSlides.length;
-  const active = experienceSlides[currentExperienceIndex];
-  const next = experienceSlides[normalizeCoverflowPosition(currentExperienceIndex + 1, count)];
-  const activeRect = active?.getBoundingClientRect();
-  const nextRect = next?.getBoundingClientRect();
-  const measured = activeRect && nextRect
-    ? Math.abs((activeRect.left + activeRect.width / 2) - (nextRect.left + nextRect.width / 2))
-    : 0;
-  const width = activeRect?.width || experienceStage?.clientWidth || 0;
-  experiencePitch = measured > 12 ? measured : width * 0.62;
-  return experiencePitch;
-}
-
-function cancelExperienceFrame(): void {
-  experienceFrameOwner.cancel();
-}
-
-function scheduleExperienceFrame(): void {
-  if (experienceTransition) experienceFrameOwner.schedule();
-}
-
-function animateExperienceFrame(timestamp: number): void {
-  const sample = sampleCoverflowTransition(experiencePosition, experienceTransition, timestamp);
-  experiencePosition = sample.position;
-  experienceTransition = sample.transition;
-  updateExperienceState();
-  scheduleExperienceFrame();
-}
-
-const experienceFrameOwner = createFrameOwner(
-  (callback) => window.requestAnimationFrame(callback),
-  (handle) => window.cancelAnimationFrame(handle),
-  animateExperienceFrame,
-);
-
-function settleExperienceTo(targetIndex: number): void {
-  const count = experienceSlides.length;
-  if (count < 2) return;
-  const next = retargetCoverflowTransition(
-    experiencePosition,
-    experienceTransition,
-    targetIndex,
-    count,
-    performance.now(),
-    360,
-  );
-  cancelExperienceFrame();
-  experiencePosition = next.position;
-  experienceTransition = next.transition;
-  updateExperienceState();
-  scheduleExperienceFrame();
-}
-
-function moveExperience(direction: number): void {
-  if (experienceSlides.length < 2) return;
-  if (experienceTransition) {
-    const sample = sampleCoverflowTransition(experiencePosition, experienceTransition, performance.now());
-    experiencePosition = sample.position;
-    experienceTransition = sample.transition;
-    updateExperienceState();
-  }
-  settleExperienceTo(currentExperienceIndex + direction);
-  experienceSlides.forEach((slide) => {
-    const disclosure = slide.querySelector<HTMLDetailsElement>('details');
-    if (disclosure) disclosure.open = false;
-  });
-}
-experienceSlides.forEach((slide) => slide.addEventListener('click', (event) => {
-  if (Date.now() < experienceSuppressClickUntil) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    return;
-  }
-  const rawIndex = Number(slide.dataset.experienceIndex ?? experienceSlides.indexOf(slide));
-  if (!Number.isInteger(rawIndex)) return;
-  const targetIndex = normalizeCoverflowPosition(rawIndex, experienceSlides.length);
-  const motionTarget = experienceTransition
-    ? normalizeCoverflowPosition(Math.round(experienceTransition.to), experienceSlides.length)
-    : undefined;
-  if (motionTarget === targetIndex) return;
-  if (targetIndex !== currentExperienceIndex || experienceTransition || Math.abs(experiencePosition - Math.round(experiencePosition)) > 1e-6) {
-    settleExperienceTo(targetIndex);
-  }
-}));
-experienceStage?.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || experienceDrag || (event.pointerType === 'mouse' && event.button !== 0)) return;
-  const target = event.target instanceof Element ? event.target : experienceStage;
-  if (target?.closest('summary, input, select, textarea, a, [data-experience-caption]')) return;
-  experiencePitch = 0;
-  experienceDrag = {
-    pointerId: event.pointerId,
-    startX: event.clientX,
-    startY: event.clientY,
-    startPosition: experiencePosition,
-    intent: 'pending',
-  };
-});
-experienceStage?.addEventListener('dragstart', (event) => event.preventDefault());
-experienceStage?.addEventListener('selectstart', (event) => event.preventDefault());
-experienceStage?.addEventListener('pointermove', (event) => {
-  if (!experienceDrag || event.pointerId !== experienceDrag.pointerId) return;
-  let dx = event.clientX - experienceDrag.startX;
-  const dy = event.clientY - experienceDrag.startY;
-  if (experienceDrag.intent === 'pending') {
-    experienceDrag.intent = classifyCoverflowGesture(dx, dy);
-    if (experienceDrag.intent === 'horizontal') {
-      const sample = sampleCoverflowTransition(experiencePosition, experienceTransition, performance.now());
-      cancelExperienceFrame();
-      experiencePosition = sample.position;
-      experienceTransition = undefined;
-      experienceDrag.startPosition = experiencePosition;
-      experienceDrag.startX = event.clientX;
-      experienceDrag.startY = event.clientY;
-      dx = 0;
-      updateExperienceState();
-    }
-    if (experienceDrag.intent === 'horizontal') {
-      try { experienceStage?.setPointerCapture(event.pointerId); } catch {}
-      experienceStage?.classList.add('is-dragging');
-    }
-  }
-  if (experienceDrag.intent !== 'horizontal') return;
-  experiencePosition = coverflowPositionFromDrag(experienceDrag.startPosition, dx, measureExperiencePitch());
-  experienceTransition = undefined;
-  updateExperienceState();
-  if (event.cancelable) event.preventDefault();
-});
-
-function clearExperienceDrag(): void {
-  const drag = experienceDrag;
-  if (!drag) return;
-  experienceDrag = undefined;
-  experienceStage?.classList.remove('is-dragging');
-  if (drag.intent === 'horizontal') {
-    experienceSuppressClickUntil = Date.now() + 260;
-    settleExperienceTo(nearestCoverflowTarget(experiencePosition));
-  } else {
-    const next = settleCoverflowAfterPendingInput(
-      experiencePosition,
-      experienceTransition,
-      performance.now(),
-      experienceSlides.length,
-      360,
-    );
-    const keepsCurrentOwner = Boolean(experienceTransition && next.transition === experienceTransition);
-    if (!keepsCurrentOwner) cancelExperienceFrame();
-    experiencePosition = next.position;
-    experienceTransition = next.transition;
-    updateExperienceState();
-    scheduleExperienceFrame();
-  }
-  if (experienceStage?.hasPointerCapture(drag.pointerId)) {
-    try { experienceStage.releasePointerCapture(drag.pointerId); } catch {}
-  }
-}
-function finishExperienceDrag(event: PointerEvent): void {
-  if (experienceDrag?.pointerId === event.pointerId) clearExperienceDrag();
-}
-document.addEventListener('pointerup', finishExperienceDrag);
-document.addEventListener('pointercancel', finishExperienceDrag);
-experienceStage?.addEventListener('lostpointercapture', (event) => {
-  // Touch transfers implicit capture from the image to this stage. The child's
-  // bubbling loss must not end the drag that the stage has just captured.
-  if (event.target === experienceStage) finishExperienceDrag(event);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !experienceDrag) return;
-  event.preventDefault();
-  clearExperienceDrag();
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearExperienceDrag();
-});
-window.addEventListener('blur', clearExperienceDrag);
-window.addEventListener('pagehide', clearExperienceDrag);
-experienceStage?.addEventListener('click', (event) => {
-  if (Date.now() >= experienceSuppressClickUntil) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-}, true);
-experienceStage?.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    moveExperience(event.key === 'ArrowLeft' ? -1 : 1);
-  } else if (event.key === 'Home') {
-    event.preventDefault();
-    settleExperienceTo(0);
-  } else if (event.key === 'End') {
-    event.preventDefault();
-    settleExperienceTo(Math.max(0, experienceSlides.length - 1));
-  }
-});
-
 const credentialTrack = document.querySelector<HTMLElement>('[data-credential-track]');
 const credentialPageElements = [...document.querySelectorAll<HTMLElement>('[data-credential-page]')];
 const credentialCards = [...document.querySelectorAll<HTMLAnchorElement>('[data-credential-open]')];
@@ -1353,6 +1029,10 @@ updateCredentialState = (pageIndex = currentCredentialPage, announce = true): vo
   const previousPage = currentCredentialPage;
   const result = paginateRecords(credentialCards, pageIndex);
   currentCredentialPage = clampPageIndex(result.pageIndex, credentialPageElements.length);
+  if (currentCredentialPage !== previousPage) {
+    consumeV8Entries(credentialPageElements[previousPage]);
+    consumeV8Entries(credentialPageElements[currentCredentialPage]);
+  }
   const pageCount = credentialPageElements.length;
   credentialPageElements.forEach((page, index) => {
     const active = index === currentCredentialPage;
@@ -1512,6 +1192,7 @@ function activateSkillTab(selected: HTMLButtonElement, focus = false): void {
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
   });
+  if (previous && previous !== selected) skillPanels.forEach(panel => consumeV8Entries(panel));
   skillPanels.forEach((panel) => {
     panel.hidden = panel.dataset.skillPanel !== selected.dataset.skillTab;
   });
@@ -1608,10 +1289,8 @@ const cvTextTemplates: Record<Locale, HTMLTemplateElement | null> = {
 function renderCvWebSummary(target: HTMLElement): void {
   const template = cvTextTemplates[locale];
   if (!template || target.dataset.summaryLocale === locale) return;
-  finishConstructedEntries(target);
   target.replaceChildren(template.content.cloneNode(true));
   target.dataset.summaryLocale = locale;
-  target.querySelectorAll<HTMLElement>('.cv-text-document > header, .cv-text-document > section').forEach((node, index) => bindConstructedEntry(node, `cv:web-summary:${locale}:${index}`));
   scheduleV6EntranceScan();
 }
 
@@ -1659,12 +1338,7 @@ function showCvPreview(content: HTMLElement, url: string, documentLocale: Locale
   if (textPreview) renderCvWebSummary(textPreview);
   const textDetails = preview.querySelector<HTMLDetailsElement>('[data-cv-text-details]');
   if (textDetails) textDetails.open = window.matchMedia('(max-width: 40rem)').matches;
-  preview.querySelectorAll<HTMLElement>(':scope > h2, :scope > .cv-dialog__actions, :scope > .cv-dialog__metadata, :scope > .cv-dialog__note, :scope > [data-cv-frame-shell]').forEach((node, index) => {
-    // The original document and toolbar stay mounted while the interface language changes.
-    bindConstructedEntry(node, `cv:preview:${documentLocale}:${['title', 'actions', 'metadata', 'note', 'media'][index]}`);
-  });
-  const textSummary = textDetails?.querySelector<HTMLElement>('summary');
-  if (textSummary) bindConstructedEntry(textSummary, `cv:preview:${documentLocale}:text-summary`);
+  // The original document and toolbar stay mounted while the interface language changes.
   scheduleV6EntranceScan();
   labelDialogHeading();
   const heading = preview.querySelector<HTMLElement>('[data-dialog-title]');
@@ -1735,11 +1409,8 @@ if ('ResizeObserver' in window) {
 renderAmbientGradient();
 
 updateProjectState(false);
-updateExperienceState();
 window.addEventListener('resize', () => {
   updateProjectState(false, 'resize');
-  experiencePitch = 0;
-  updateExperienceState();
 });
 if ('ResizeObserver' in window && projectSlides.length > 3) {
   const projectGeometryObserver = new ResizeObserver(() => {

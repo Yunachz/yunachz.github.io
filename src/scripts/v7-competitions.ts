@@ -1,3 +1,4 @@
+import { consumeV8Entries } from './v8-entry';
 import { createFrameOwner } from '../lib/raf-owner';
 import { clampPageIndex } from '../lib/credential-pagination';
 import { easeDeckProgress, interpolatePhotoDeckPose, isCurrentDeckGeneration, photoDeckRestPose, retargetPhotoDeck, settlePhotoDeck, transitionProgress, wrapPhotoIndex } from '../lib/competition-state.mjs';
@@ -255,6 +256,7 @@ function updatePage(index: number, announce = true): void {
     ? 'next'
     : document.activeElement === previousButton ? 'previous' : undefined;
   currentPage = clampPageIndex(index, pages.length);
+  if (currentPage !== previousPage) { consumeV8Entries(pages[previousPage]); consumeV8Entries(pages[currentPage]); }
   pages.forEach((page, pageIndex) => {
     const active = pageIndex === currentPage;
     page.setAttribute('aria-hidden', String(!active));

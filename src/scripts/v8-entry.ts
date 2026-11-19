@@ -20,10 +20,18 @@ type ControllerOptions = {
 };
 
 const ENTRY_SELECTOR = '[data-v8-entry]';
-const THRESHOLD = 0.1;
 const PREPARE_TIMEOUT_MS = 1500;
 const WATCHDOG_GRACE_MS = 750;
 const PREPAINT_DEADLINE_MS = 1800;
+
+/** Consume content before native pagination/filter exposure, including pre-bootstrap input. */
+export function consumeV8Entries(container: HTMLElement | null | undefined) {
+  if (!container) return;
+  const nodes = [...container.querySelectorAll<HTMLElement>(ENTRY_SELECTOR)];
+  if (container.matches(ENTRY_SELECTOR)) nodes.unshift(container);
+  nodes.forEach(node => { node.dataset.v8Consumed = 'true'; });
+  document.dispatchEvent(new CustomEvent('portfolio:v8-entry-consume', { detail: { nodes } }));
+}
 
 function clips(value: string): boolean {
   return value === 'hidden' || value === 'clip' || value === 'auto' || value === 'scroll';
@@ -37,6 +45,7 @@ function visibleTop(): number {
 }
 
 function measurable(entry: HTMLElement): boolean {
+  if (entry.closest('dialog, [role="dialog"], [popover], .site-header')) return false;
   if (!entry.isConnected || entry.closest('[hidden], [inert]')) return false;
   if (entry.hasAttribute('data-v8-portrait-live') && entry.dataset.lanyardState !== 'ready') return false;
   // Rail copies are decorative accessible-tree aliases, but can be the visible physical card.
@@ -62,7 +71,7 @@ function measurable(entry: HTMLElement): boolean {
     // the effect's own hidden first frame must not cancel itself as left-view.
     const ownFadeConcealment = node === entry && entry.dataset.v8Motion === 'fade'
       && entry.hasAttribute('data-v8-fade-target')
-      && ['preparing', 'fading'].includes(entry.dataset.v8Phase ?? '');
+      && (entry.hasAttribute('data-v8-armed') || ['preparing', 'fading'].includes(entry.dataset.v8Phase ?? ''));
     if (style.display === 'none' || (!ownFadeConcealment
       && (style.visibility === 'hidden' || style.visibility === 'collapse' || Number.parseFloat(style.opacity) <= 0.001))) return false;
     if (node === entry) continue;
@@ -81,13 +90,9 @@ function measurable(entry: HTMLElement): boolean {
   }
   const width = right - left;
   const height = bottom - top;
-  const visibleArea = width * height;
-  const requiredArea = Math.min(6000, Math.max(600, box.width * box.height * 0.12));
-  const usableTop = entry.closest('.site-header') ? 0 : visibleTop();
-  const atDocumentEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const startLine = atDocumentEnd ? window.innerHeight
-    : usableTop + (window.innerHeight - usableTop) * (1 - THRESHOLD);
-  return width >= 8 && height >= 12 && visibleArea >= requiredArea && box.top <= startLine;
+  // Eligibility is first positive clipped exposure. Waiting for an area or a
+  // 90%-viewport line lets already-readable SSR content get hidden on scroll.
+  return width > 0 && height > 0;
 }
 
 export function createV8EntryController({ root = document, onChange = () => {} }: ControllerOptions = {}) {
@@ -112,6 +117,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     elements.forEach((alias) => {
       alias.dataset.v8Phase = state.phase;
       alias.dataset.v8Generation = String(state.generation);
+      if (state.phase === 'done' || state.phase === 'fading') delete alias.dataset.v8Armed;
     });
     const change: Change = {
       id,
@@ -137,12 +143,14 @@ export function createV8EntryController({ root = document, onChange = () => {} }
   const refreshEntries = () => {
     aliases.clear();
     root.querySelectorAll<HTMLElement>(ENTRY_SELECTOR).forEach((element) => {
+      if (element.closest('dialog, [role="dialog"], [popover], .site-header')) return;
       const id = element.dataset.v8Entry?.trim();
       if (!id) return;
       const group = aliases.get(id) ?? [];
       group.push(element);
       aliases.set(id, group);
       const state = ledger.register(id)!;
+      if (state.phase === 'unseen' && element.hasAttribute('data-v8-initial') && document.documentElement.dataset.v8Prepaint === 'true') element.dataset.v8Armed = '';
       element.dataset.v8Phase = state.phase;
       element.dataset.v8Generation = String(state.generation);
     });
@@ -156,6 +164,15 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       // A physical alias may never introduce a second policy for one key.
       modes.set(id, group.every(alias => resolveV8Motion(alias.dataset.v8Motion) === mode) ? mode : 'immediate');
       if (modes.get(id) === 'immediate') finish(id, undefined, 'policy-immediate');
+      else if (group.some(alias => alias.dataset.v8Consumed === 'true')) finish(id, undefined, 'interaction-content');
+      else if (ledger.state(id) === 'unseen') {
+        const exposed = group.some(measurable);
+        // New/readable SSR units are ingested. Only genuinely unexposed units
+        // get armed; a later React commit must never hide something already read.
+        if (exposed && !group.some(alias => alias.hasAttribute('data-v8-armed'))) {
+          finish(id, undefined, 'already-exposed', false);
+        } else if (!motion?.matches) group.forEach(alias => { alias.dataset.v8Armed = ''; });
+      }
     });
     entries.forEach((element, id) => {
       if (!aliases.has(id) && !element.isConnected) {
@@ -201,7 +218,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     const result = ledger.begin(id);
     if (!result) return;
     const generation = result.generation;
-    timers.set(id, window.setTimeout(() => finish(id, generation, 'prepare-timeout'), PREPARE_TIMEOUT_MS));
+    timers.set(id, window.setTimeout(() => finish(id, generation, 'prepare-timeout'), element.hasAttribute('data-v8-initial') ? 500 : PREPARE_TIMEOUT_MS));
     notify(id, { reason: 'visible' });
   };
 
@@ -250,7 +267,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       entries.forEach((_, id) => {
         const phase = ledger.state(id);
         if (phase === 'preparing' || phase === 'fading') finish(id, undefined, 'reduced-motion');
-        else if (phase === 'unseen' && measurable(entries.get(id)!)) finish(id, undefined, 'reduced-motion');
+        else if (phase === 'unseen') finish(id, undefined, 'reduced-motion');
       });
       return;
     }
@@ -310,10 +327,11 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     if (started || disposed) return;
     started = true;
     refreshEntries();
+    document.documentElement.dataset.v8Arming = 'true';
     document.documentElement.dataset.v8EntriesReady = 'true';
     if (motion?.matches) {
-      entries.forEach((element, id) => {
-        if (measurable(element)) finish(id, undefined, 'reduced-motion-load', false);
+      entries.forEach((_, id) => {
+        finish(id, undefined, 'reduced-motion-load', false);
       });
     } else {
       // Late hydration must not hide a heading that the visitor already read.
@@ -349,6 +367,11 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       // selected effects still wait for the bounded viewport scan.
       refreshEntries();
       schedule();
+    }, { signal: listeners.signal });
+    document.addEventListener('portfolio:v8-entry-consume', (event) => {
+      refreshEntries();
+      const nodes = (event as CustomEvent<{ nodes: HTMLElement[] }>).detail?.nodes ?? [];
+      nodes.forEach(node => { if (node.dataset.v8Entry) finish(node.dataset.v8Entry, undefined, 'interaction-content'); });
     }, { signal: listeners.signal });
     document.addEventListener('portfolio:v8-entry-finish', (event) => {
       const id = (event as CustomEvent<{ id: string }>).detail?.id;
@@ -386,6 +409,8 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     if (disposed) return;
     finishAllActive('controller-dispose');
     disposed = true;
+    delete document.documentElement.dataset.v8Arming;
+    aliases.forEach(group => group.forEach(alias => { delete alias.dataset.v8Armed; }));
     listeners.abort();
     if (scanFrame !== undefined) window.cancelAnimationFrame(scanFrame);
     timers.forEach(timer => window.clearTimeout(timer));
