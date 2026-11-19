@@ -1,14 +1,16 @@
 # Component redesign implementation — 19 November 2026
 
-## Current candidate
+## Released candidate
 
-Resumed under `ctx_24df8508695a` on GPT-6.2 Sol high. The frozen application source is `a6b091fe505370b49fdc820077cbfbd54dd5ffd624e4279567c86c85f8b9040f` and its build is `e472eb96cbe2de33402f450ab2e0c88e8b5af71d4e18cbeb0874900aed654a28`. The frozen manifest records 295 application inputs and 152 matching local build and preview responses. All baseline paths outside the explicit 24-path application delta matched byte-for-byte. The source index records exact user-provided component hashes and the proposed staging scope. Current candidate verification is recorded in [QA](COMPONENT-REDESIGN-QA.md).
+Release commit `f8430bbe7424f0750c8f75362b6cfd989935cb0a` was deployed by Pages run 44456776538. All 152 public responses match the artifact, and three production browser cases pass. [Release verification](COMPONENT-REDESIGN-RELEASE.md)
+
+Resumed under `ctx_24df8508695a` on GPT-6.2 Sol high. The frozen application source is `a6b091fe505370b49fdc820077cbfbd54dd5ffd624e4279567c86c85f8b9040f` and its build is `e472eb96cbe2de33402f450ab2e0c88e8b5af71d4e18cbeb0874900aed654a28`. The frozen manifest records 295 application inputs and 152 matching local build and preview responses. All baseline paths outside the explicit 24-path application delta matched byte-for-byte. The source index records exact user-provided component hashes and the 27 paths in the source release. [QA](COMPONENT-REDESIGN-QA.md)
 
 The certificate viewer now zooms full-size source pages from fit to 400% in 50-point steps. It uses one native scroll viewport for mouse drag, touch pan, scrollbars and arrow keys. It keeps the image's aspect ratio and zoom anchor, clears zoom when a new page replaces the image, and starts at the first page on reopen. Zoom keys consumed within the enlarged image leave document-page navigation intact elsewhere in the dialog. The original download remains available, and the existing native close, focus trap and focus-restoration flow is reused.
 
 Spotlight exit now follows elapsed time even when frames are slow, while its position spring keeps a bounded step. Cards keep the user's inside-only hover policy. Keyboard focus-visible retains an independent light cue. The CV's text label participates in the existing locale updater during hydration, and the existing native PDF path remains canonical.
 
-The sections below retain phase history, including the read-only audit and preliminary measurements.
+The sections below describe earlier phases, including the read-only audit and preliminary measurements. They preserve the status at the time of each phase.
 
 ## Earlier implementation and QA
 
