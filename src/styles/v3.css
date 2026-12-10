@@ -655,7 +655,7 @@ html[data-theme='dark'] .copy-announcement[data-state='error'] { color: #f0a49b;
 .social-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .social-links a { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 999px; padding: .42rem .8rem; color: var(--muted); background: var(--surface); font-size: .78rem; font-weight: 560; text-decoration: none; }
 .social-links a:hover { color: var(--accent-strong); border-color: var(--line-strong); }
-.social-links svg { width: 17px; height: 17px; }
+.social-links svg { flex: none; width: 17px; height: 17px; }
 .page-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-block: 1.3rem 2rem; color: var(--muted); font-size: .78rem; }
 .page-footer a { display: inline-flex; align-items: center; gap: .45rem; color: var(--accent-strong); font-weight: 600; text-decoration: none; }
 .page-footer a svg { width: 16px; height: 16px; }
@@ -1257,6 +1257,10 @@ html.js .experience-slide__copy[data-active='true'] { position: relative; opacit
   html.js .skills-strip { height: 360px; }
   .education-columns { gap: 1.5rem; }
   .credential-grid { gap: 12px; }
+}
+@media (max-width: 35rem) {
+  /* The V8 wrappers inherit every flex property except direction, so the filters collapsed into a one-chip column. */
+  .project-toolbar > .v8-entry__row, .project-toolbar > .v8-entry__row > .v8-entry__mist { flex-direction: inherit; }
 }
 @media (max-width: 60rem) {
   html.js .skills-strip { height: auto; display: flex; flex-direction: column; overflow: visible; padding: 0; }

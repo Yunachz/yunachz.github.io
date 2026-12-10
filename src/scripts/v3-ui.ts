@@ -1421,5 +1421,21 @@ if ('ResizeObserver' in window && projectSlides.length > 3) {
   projectCopies.forEach(({ element }) => projectGeometryObserver.observe(element));
 }
 root.classList.add('js');
+// Phone CSS reserves the hydrated Experience layout while JS is on. If the island never hydrates, restore every no-JS record.
+{
+  const experience = document.querySelector<HTMLElement>('.portfolio-experience');
+  const restoreExperience = () => { root.dataset.experienceFallback = ''; };
+  if (experience && !experience.hasAttribute('data-prism-ready')) {
+    if (!('IntersectionObserver' in window)) restoreExperience();
+    else {
+      const experienceWatch = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        experienceWatch.disconnect();
+        window.setTimeout(() => { if (!experience.hasAttribute('data-prism-ready')) restoreExperience(); }, 8000);
+      });
+      experienceWatch.observe(experience);
+    }
+  }
+}
 applyLocale(locale);
 initializeV6Entrances();

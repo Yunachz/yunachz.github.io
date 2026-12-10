@@ -34,7 +34,8 @@ html[data-theme='dark'] .about-effects > .dot-grid { opacity: .12; }
 .competition-row__copy > astro-island { display: block; }
 .competition-spotlight { border-radius: 18px; padding: clamp(1.25rem, 2.5vw, 2rem); }
 .competition-row__copy-visual { padding: 0; }
-.portfolio-experience__optics { height: 540px; }
+.portfolio-experience { --exp-optics-h: 540px; }
+.portfolio-experience__optics { height: var(--exp-optics-h); }
 .portfolio-experience__controls { display: none; align-items: center; justify-content: center; gap: 1rem; margin: 0 0 1.25rem; font-variant-numeric: tabular-nums; }
 .portfolio-experience[data-prism-ready] .portfolio-experience__controls { display: flex; }
 .portfolio-experience__controls button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); background: var(--solid-surface); cursor: pointer; transition: background .2s ease, transform .2s ease; }
@@ -60,17 +61,17 @@ html[data-v8-arming='true'] [data-v8-armed][data-v8-heading] > .v6-heading__sour
 }
 @media (max-width: 48rem) {
   .hero > astro-island { grid-area: copy; margin-top: 2rem; }
-  .portfolio-experience__optics { height: 440px; }
+  .portfolio-experience { --exp-optics-h: 440px; }
   .education-columns { grid-template-columns: minmax(0, 1fr); }
   .competition-row__media { padding: .4rem .6rem; }
 }
 @media (max-width: 40rem) {
-  .portfolio-experience__optics { height: 360px; }
+  .portfolio-experience { --exp-optics-h: 360px; }
   .hero__copy.about-spotlight-card { padding: 1.5rem; }
   .hero__actions { gap: .85rem; }
 }
 @media (max-width: 350px) {
-  .portfolio-experience__optics { height: 320px; }
+  .portfolio-experience { --exp-optics-h: 320px; }
   .hero__copy.about-spotlight-card { padding: 1.25rem; }
   .portfolio-cv-button { padding-inline: 20px; }
 }
@@ -90,7 +91,7 @@ html:not(.js) .pill-nav__glide, html:not(.js) .pill-nav__ink { display: none; }
   #experience.section-block { padding-block: 1.5rem; }
   #experience .section-heading { margin-bottom: 1rem; }
   .portfolio-experience { display: block; }
-  .portfolio-experience__optics { height: 420px; }
+  .portfolio-experience { --exp-optics-h: 420px; }
   .portfolio-experience__controls { margin-bottom: 1.25rem; }
   .portfolio-experience__captions { max-width: 74ch; margin-inline: auto; }
   .portfolio-experience__record h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
@@ -130,4 +131,31 @@ html:not(.js) [data-cv-open] { display: none; }
   .credential-dialog figure.credential-zoom { height: 54svh; }
   .credential-zoom__toolbar { gap: .4rem; }
   .credential-zoom__toolbar .button { padding-inline: .6rem; }
+}
+
+/* Mobile optimization 2026-12-10. Each rule is scoped to the phone case it fixes. Desktop geometry is unchanged. */
+/* Collapsed PillNav: PillNav.css loads later and wins the equal-specificity justify-content tie, which put the
+   toggle beside the brand while the panel stayed right-anchored to the nav and opened off the left edge.
+   Keep the shipped toggle position and anchor the panel to the header row instead of the nav. */
+@media (max-width: 48rem), (max-width: 60rem) and (hover: none) and (pointer: coarse) {
+  .site-header .portfolio-pill-nav.pill-nav[data-collapsed] { position: static; }
+  .portfolio-pill-nav[data-collapsed] .pill-nav__panel { left: 0; right: auto; width: min(21rem, 100%); }
+}
+@media (max-width: 40rem) {
+  .portfolio-pill-nav[data-collapsed] .pill-nav__panel { right: 0; width: auto; }
+}
+/* Phone landscape: the Prism stage may not exceed the visible height below the sticky header. */
+@media (max-width: 60rem) and (max-height: 30rem) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .portfolio-experience { --exp-optics-h: max(176px, calc(100svh - 9rem)); }
+  .portfolio-experience__optics .prism-carousel { min-height: 0; }
+}
+/* Phone browsers: Experience hydrates on first view (client:visible) and then hides five of six records, which shrank
+   the page under an in-flight anchor scroll. With JS on, reserve the hydrated layout up front: show one record, hide
+   the no-JS image and hold the Prism and counter space. data-experience-fallback (set by v3-ui.ts when hydration
+   does not arrive) restores the full no-JS record list. */
+@media (max-width: 48rem), (max-width: 60rem) and (hover: none) and (pointer: coarse) {
+  html.js:not([data-experience-fallback]) .portfolio-experience:not([data-prism-ready])::before { content: ''; display: block; height: calc(var(--exp-optics-h) + 46px + 1.25rem); }
+  html.js:not([data-experience-fallback]) .portfolio-experience:not([data-prism-ready]) [data-experience-record]:not([data-active='true']) { display: none; }
+  html.js:not([data-experience-fallback]) .portfolio-experience:not([data-prism-ready]) .portfolio-experience__nojs-image { display: none; }
+  html.js:not([data-experience-fallback]) .portfolio-experience:not([data-prism-ready]) .portfolio-experience__record { margin-bottom: 0; }
 }
