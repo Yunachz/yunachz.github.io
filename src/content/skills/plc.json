@@ -4,7 +4,7 @@
     "id": {
       "title": "Pemrograman PLC",
       "shortLabel": "PLC",
-      "summary": "Menyusun logika LAD untuk simulasi satu elevator tiga lantai memakai Siemens S7-1200, TIA Portal V21, S7-PLCSIM, dan Factory I/O.",
+      "summary": "Menyusun logika LAD untuk simulasi satu lift tiga lantai memakai Siemens S7-1200, TIA Portal V21, S7-PLCSIM, dan Factory I/O.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {

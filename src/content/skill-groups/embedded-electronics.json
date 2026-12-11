@@ -2,7 +2,7 @@
   "copy": {
     "id": {
       "title": "Embedded & Elektronika",
-      "shortLabel": "Embedded Sistem",
+      "shortLabel": "Sistem Embedded",
       "summary": "Mikrokontroler, sensor, aktuator, komunikasi IoT, dan desain skematik PCB dengan Altium."
     },
     "en": {

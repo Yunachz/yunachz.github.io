@@ -3,7 +3,7 @@
     "id": {
       "title": "Otomasi & Instrumentasi",
       "shortLabel": "Otomasi & Instrumentasi",
-      "summary": "Pemrograman LAD untuk simulasi satu elevator tiga lantai dengan Siemens S7-1200 virtual, TIA Portal V21, S7-PLCSIM, dan Factory I/O."
+      "summary": "Pemrograman LAD untuk simulasi satu lift tiga lantai dengan Siemens S7-1200 virtual, TIA Portal V21, S7-PLCSIM, dan Factory I/O."
     },
     "en": {
       "title": "Automation & Instrumentation",

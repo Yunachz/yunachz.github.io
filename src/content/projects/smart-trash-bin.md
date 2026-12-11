@@ -16,7 +16,7 @@ copy:
         kompartemen.
       - >-
         Sistem juga mencakup pemantauan kapasitas menggunakan sensor ultrasonik
-        dan load cell, dengan dashboard Flask untuk menampilkan informasi.
+        dan load cell, serta dashboard Flask untuk menampilkan informasinya.
     imageAlt: >-
       Kolase tempat sampah dengan kamera pada wadah dan rangkaian sensor di
       dalamnya.

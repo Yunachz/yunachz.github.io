@@ -7,6 +7,8 @@ type Change = {
   id: string;
   element: HTMLElement;
   elements: HTMLElement[];
+  /** Every physical instance of the logical key, including hidden rail aliases. */
+  aliases: HTMLElement[];
   phase: Phase;
   generation: number;
   motion: Motion;
@@ -138,6 +140,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       id,
       element,
       elements: exposed ?? elements,
+      aliases: elements,
       phase: state.phase as Phase,
       generation: state.generation,
       motion: modes.get(id) ?? 'immediate',
@@ -303,7 +306,8 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     const measurements = Array.from(pending, (id) => {
       const phase = ledger.state(id);
       const group = aliases.get(id) ?? [];
-      const visible = phase === 'unseen' ? group.filter(exposed) : group.filter(element => element === entries.get(id) && exposed(element));
+      // A rail key stays in view while any of its physical copies is. Loop copies swap at the wrap seam mid-fade.
+      const visible = group.filter(exposed);
       return { id, phase, visible };
     });
     measurements.forEach(({ id, phase, visible }) => {

@@ -4,7 +4,7 @@
     "id": {
       "title": "Sistem kendali",
       "shortLabel": "Kendali",
-      "summary": "Menerapkan logika fuzzy Mamdani, pulse dosing, hysteresis, dan interlock pada prototipe kendali berbasis sensor.",
+      "summary": "Menerapkan logika fuzzy Mamdani, pulse dosing, histeresis, dan interlock pada prototipe kendali berbasis sensor.",
       "imageAlt": "Ilustrasi sementara dengan karakter bergaya anime dalam pencahayaan abstrak."
     },
     "en": {

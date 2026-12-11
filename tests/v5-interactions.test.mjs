@@ -30,10 +30,7 @@ import {
   tickProjectMotion,
   toggleProjectPaused,
 } from '../src/lib/project-motion.ts';
-import {
-  resolveSkillSelection,
-  toggleTouchSkillSelection,
-} from '../src/lib/skills-state.ts';
+import { resolveSkillSelection } from '../src/lib/skills-state.ts';
 import { loadV3Content } from '../scripts/v3-content-validation.mjs';
 
 test('rapid project toggle parity never reconstructs phase from a rounded card index', () => {
@@ -221,13 +218,19 @@ test('frame owner ignores a cancelled callback after a newer motion owns the fra
   assert.deepEqual(cancelled, [1]);
 });
 
-test('skills select by keyboard focus, touch state, then hover and touch can collapse', () => {
-  assert.equal(resolveSkillSelection({ keyboardFocusId: null, touchSelectionId: null, pointerHoverId: null }), null);
-  assert.equal(resolveSkillSelection({ keyboardFocusId: null, touchSelectionId: null, pointerHoverId: 'python' }), 'python');
-  assert.equal(resolveSkillSelection({ keyboardFocusId: null, touchSelectionId: 'plc', pointerHoverId: 'python' }), 'plc');
-  assert.equal(resolveSkillSelection({ keyboardFocusId: 'circuit-analysis', touchSelectionId: 'plc', pointerHoverId: 'python' }), 'circuit-analysis');
-  assert.equal(toggleTouchSkillSelection(null, 'python'), 'python');
-  assert.equal(toggleTouchSkillSelection('python', 'python'), null);
+test('skills keep exactly one card open: first by default, last hovered, focused or tapped afterwards', () => {
+  const ids = ['electrical-control', 'embedded-electronics', 'automation-instrumentation', 'programming-data'];
+  assert.equal(resolveSkillSelection(null, null, ids), 'electrical-control');
+  assert.equal(resolveSkillSelection(undefined, undefined, ids), 'electrical-control');
+  assert.equal(resolveSkillSelection('electrical-control', 'programming-data', ids), 'programming-data');
+  // Leaving or blurring requests nothing, so the previous card stays open.
+  assert.equal(resolveSkillSelection('programming-data', null, ids), 'programming-data');
+  // Repeat activation is idempotent: it never collapses the open card.
+  assert.equal(resolveSkillSelection('programming-data', 'programming-data', ids), 'programming-data');
+  // Unknown ids fall back instead of leaving zero or two cards open.
+  assert.equal(resolveSkillSelection('programming-data', 'missing', ids), 'programming-data');
+  assert.equal(resolveSkillSelection('missing', 'missing', ids), 'electrical-control');
+  assert.equal(resolveSkillSelection(null, 'x', []), null);
 });
 
 test('ambient scroll interpolation is continuous at page top, midpoint, and bottom', () => {

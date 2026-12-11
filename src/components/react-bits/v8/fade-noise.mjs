@@ -22,8 +22,9 @@ const noiseFor = (kind, size) => {
   return { frequency: 0.6, octaves: 1, edge: 0.15, blur: 0, block: 0 };
 };
 
-export const createNoiseMask = (target, kind, floor, extraBlur, initialProgress = 0) => {
-  const box = target.getBoundingClientRect();
+// sizeFrom lets a currently hidden rail alias take its noise scale from a measured sibling.
+export const createNoiseMask = (target, kind, floor, extraBlur, initialProgress = 0, sizeFrom = target) => {
+  const box = sizeFrom.getBoundingClientRect();
   const { frequency, octaves, edge, blur, block } = noiseFor(kind, Math.sqrt(Math.max(box.width * box.height, 1)));
   const originalFilter = target.style.filter;
   const originalVisibility = target.style.visibility;

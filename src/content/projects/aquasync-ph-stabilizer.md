@@ -6,16 +6,16 @@ categoryIds:
 copy:
   id:
     summary: >-
-      Pemantauan pH air berbasis ESP32 dengan dua pompa asam/basa yang diatur
-      melalui pulse dosing dan hysteresis.
+      Sistem pemantau pH air berbasis ESP32 yang mengatur dua pompa asam dan
+      basa dengan pulse dosing dan histeresis.
     paragraphs:
       - >-
-        Sistem ini membaca pH air melalui ESP32 dan mengatur dua pompa asam/basa
-        memakai pulse dosing serta hysteresis. Rancangannya juga mencakup
-        interlock pompa dan kalibrasi sensor.
+        ESP32 membaca pH air dan mengatur dua pompa, satu untuk asam dan satu
+        untuk basa, memakai pulse dosing dan histeresis. Rancangannya juga
+        mencakup interlock pompa dan kalibrasi sensor.
       - >-
-        Dashboard Flask menampilkan pembacaan pH dan status aktuator untuk
-        memantau sistem.
+        Dashboard Flask menampilkan pembacaan pH dan status aktuator sehingga
+        sistem dapat dipantau.
     imageAlt: 'Rangkaian sensor, ESP32, dan pompa pada meja kerja.'
   en:
     summary: >-

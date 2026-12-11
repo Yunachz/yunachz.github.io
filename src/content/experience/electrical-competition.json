@@ -10,11 +10,11 @@
     "id": {
       "category": "Kepanitiaan",
       "role": "Staf Divisi Mobile Legends",
-      "summary": "Mendukung pendaftaran, menjadi caster, dan mendampingi peserta melalui Discord saat pertandingan.",
+      "summary": "Mendukung pendaftaran, menjadi caster pertandingan, dan mendampingi peserta melalui Discord selama pertandingan.",
       "details": [
         "Membuat formulir pendaftaran melalui Google Forms.",
-        "Menjadi caster.",
-        "Mendampingi peserta melalui Discord saat bermain."
+        "Menjadi caster pertandingan.",
+        "Mendampingi peserta melalui Discord selama pertandingan."
       ],
       "imageAlt": "Ilustrasi sementara; bukan dokumentasi kegiatan."
     },

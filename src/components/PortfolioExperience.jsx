@@ -10,7 +10,7 @@ export default function PortfolioExperience({ records }) {
   useEffect(() => { setReady(true); }, []);
   const images = useMemo(() => records.map(record => ({ src: record.src, alt: record.copy[locale].imageAlt, title: record.organization, fit: record.fit, focusY: record.focusY })), [records, locale]);
   return <div className="portfolio-experience" data-prism-ready={ready ? 'true' : undefined} data-experience-display={display}>
-    <div className="portfolio-experience__optics" data-v8-entry="experience:prism" data-v8-motion="fade" data-v8-fade-target>
+    <div className="portfolio-experience__optics" data-v8-entry="experience:prism" data-v8-motion="fade" data-v8-fade-target data-v8-initial>
       <PrismCarousel items={images} captions={false} controls={false} controlsRef={controls} onIndexChange={setDisplay}
         autoplay={false} wheel={false} aspect={1.5} size={.82} neighborScale={.66} gap={14} radius={18}
         aria-label={locale === 'en' ? 'Experience photos. Drag or use left and right arrow keys.' : 'Foto pengalaman. Geser atau gunakan tombol panah kiri dan kanan.'} />

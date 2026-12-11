@@ -11,9 +11,9 @@ copy:
     paragraphs:
       - >-
         Node sensor DHT22 mengirim data suhu dan kelembapan melalui LoRa menuju
-        gateway ESP32. Alur komunikasinya mencakup koreksi galat Reed–Solomon
-        dan penerusan data melalui UDP.
-      - Dashboard FastAPI menjadi antarmuka untuk menampilkan data telemetri.
+        gateway ESP32. Alur komunikasinya mencakup koreksi kesalahan
+        Reed–Solomon dan penerusan data melalui UDP.
+      - Dashboard FastAPI menampilkan data telemetri tersebut.
     imageAlt: Modul Ra-02 dan papan ESP32 yang dipasang pada perfboard.
   en:
     summary: >-

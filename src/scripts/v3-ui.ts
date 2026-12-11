@@ -3,7 +3,7 @@ import { consumeV8Entries } from './v8-entry';
 import { messages, translate, type Locale, type MessageKey } from '../lib/i18n';
 import { clampPageIndex, paginateRecords } from '../lib/credential-pagination';
 import { ambientGradientWeights, ambientOrbPositions, clampScrollProgress } from '../lib/ambient-gradient';
-import { resolveSkillSelection, toggleTouchSkillSelection } from '../lib/skills-state';
+import { resolveSkillSelection } from '../lib/skills-state';
 import { finishV6Entrance, initializeV6Entrances, scheduleV6EntranceScan, syncV6HeadingText } from './v6-entrance';
 import {
   beginProjectTransition,
@@ -1094,31 +1094,18 @@ document.addEventListener('click', (event) => {
 });
 
 const skillCards = [...document.querySelectorAll<HTMLElement>('[data-skill-card]')];
-const skillStrip = document.querySelector<HTMLElement>('.skills-strip');
-const skillSelection = { keyboardFocusId: null as string | null, touchSelectionId: null as string | null, pointerHoverId: null as string | null };
-let lastSkillInput: 'keyboard' | 'mouse' | 'touch' | 'pen' = 'keyboard';
-document.addEventListener('keydown', () => { lastSkillInput = 'keyboard'; }, true);
-skillStrip?.addEventListener('pointerdown', (event) => {
-  lastSkillInput = event.pointerType === 'touch' ? 'touch' : event.pointerType === 'pen' ? 'pen' : 'mouse';
-  if (lastSkillInput === 'touch') {
-    skillSelection.keyboardFocusId = null;
-    skillSelection.pointerHoverId = null;
-  }
-  if (lastSkillInput === 'mouse' || lastSkillInput === 'pen') {
-    skillSelection.keyboardFocusId = null;
-    skillSelection.touchSelectionId = null;
-    updateSkillState();
-  }
-});
-skillStrip?.addEventListener('pointerleave', (event) => {
-  if (event.pointerType === 'touch') return;
-  skillSelection.pointerHoverId = null;
+const skillIds = skillCards.map((card) => card.dataset.skillId ?? '');
+// One card is always open. The server renders the first card open, so adopt whatever it marked.
+let activeSkillId = resolveSkillSelection(skillCards.find((card) => card.dataset.active === 'true')?.dataset.skillId, null, skillIds) ?? '';
+
+function selectSkill(requestedId: string | null): void {
+  const nextId = resolveSkillSelection(activeSkillId, requestedId, skillIds) ?? '';
+  if (nextId === activeSkillId && skillCards.every((card) => card.dataset.active === String(card.dataset.skillId === nextId))) return;
+  activeSkillId = nextId;
   updateSkillState();
-});
-let activeSkillId = '';
+}
 
 function updateSkillState(): void {
-  activeSkillId = resolveSkillSelection(skillSelection) ?? '';
   skillCards.forEach((card) => {
     const active = card.dataset.skillId === activeSkillId;
     if (active && card.dataset.active !== 'true' && card.dataset.v8Entry) finishV6Entrance(card.dataset.v8Entry);
@@ -1132,10 +1119,8 @@ function updateSkillState(): void {
       detail.setAttribute('aria-hidden', String(!active));
       (detail as HTMLElement & { inert: boolean }).inert = !active;
     }
-    const idTitle = title.dataset.copyId ?? title.textContent ?? '';
-    const enTitle = title.dataset.copyEn ?? title.textContent ?? '';
-    const idLabel = translate('id', active ? 'skills.collapse' : 'skills.expand', { title: idTitle });
-    const enLabel = translate('en', active ? 'skills.collapse' : 'skills.expand', { title: enTitle });
+    const idLabel = translate('id', 'skills.expand', { title: title.dataset.copyId ?? title.textContent ?? '' });
+    const enLabel = translate('en', 'skills.expand', { title: title.dataset.copyEn ?? title.textContent ?? '' });
     button.dataset.ariaId = idLabel;
     button.dataset.ariaEn = enLabel;
     button.setAttribute('aria-label', locale === 'id' ? idLabel : enLabel);
@@ -1146,41 +1131,13 @@ function updateSkillState(): void {
 skillCards.forEach((card) => {
   const button = card.querySelector<HTMLButtonElement>('[data-skill-activate]');
   const skillId = card.dataset.skillId ?? '';
+  // Touch screens synthesize hover; taps are handled by click/focus instead.
   card.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'touch') return;
-    lastSkillInput = event.pointerType === 'pen' ? 'pen' : 'mouse';
-    skillSelection.keyboardFocusId = null;
-    skillSelection.touchSelectionId = null;
-    skillSelection.pointerHoverId = skillId;
-    updateSkillState();
+    selectSkill(skillId);
   });
-  card.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'touch' || skillSelection.pointerHoverId !== skillId) return;
-    skillSelection.pointerHoverId = null;
-    updateSkillState();
-  });
-  button?.addEventListener('focus', () => {
-    if (lastSkillInput !== 'keyboard') return;
-    skillSelection.keyboardFocusId = skillId;
-    updateSkillState();
-  });
-  button?.addEventListener('blur', (event) => {
-    const related = event.relatedTarget instanceof HTMLElement ? event.relatedTarget.closest('[data-skill-activate]') : null;
-    if (related) return;
-    skillSelection.keyboardFocusId = null;
-    updateSkillState();
-  });
-  button?.addEventListener('click', () => {
-    if (lastSkillInput === 'touch') {
-      skillSelection.touchSelectionId = toggleTouchSkillSelection(skillSelection.touchSelectionId, skillId);
-      updateSkillState();
-      return;
-    }
-    if (lastSkillInput === 'keyboard') {
-      skillSelection.keyboardFocusId = skillId;
-      updateSkillState();
-    }
-  });
+  button?.addEventListener('focus', () => selectSkill(skillId));
+  button?.addEventListener('click', () => selectSkill(skillId));
   button?.addEventListener('keydown', (event) => {
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
@@ -1416,6 +1373,8 @@ if ('ResizeObserver' in window) {
 }
 renderAmbientGradient();
 
+// The carousel CSS only applies once html.js is set. Measure after it, not in the no-JS grid.
+root.classList.add('js');
 updateProjectState(false);
 window.addEventListener('resize', () => {
   updateProjectState(false, 'resize');
@@ -1427,7 +1386,6 @@ if ('ResizeObserver' in window && projectStage) {
   });
   projectGeometryObserver.observe(projectStage);
 }
-root.classList.add('js');
 // Phone CSS reserves the hydrated Experience layout while JS is on. If the island never hydrates, restore every no-JS record.
 {
   const experience = document.querySelector<HTMLElement>('.portfolio-experience');

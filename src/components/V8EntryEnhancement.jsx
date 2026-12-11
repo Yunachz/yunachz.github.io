@@ -18,7 +18,10 @@ function ownedTargets(owners, attribute) {
     : Array.from(owner.querySelectorAll(selector)).filter(target => target.closest('[data-v8-entry]') === owner));
 }
 
-function startMist({ id, generation, element, elements }, controller) {
+function startMist({ id, generation, element, elements, aliases }, controller) {
+  // Every physical instance of the key (rail loop copies included) joins this one reveal. An instance that
+  // scrolls into view mid-fade then already carries the shared mask instead of appearing sharp.
+  const owners = [...elements, ...aliases.filter(alias => !elements.includes(alias))];
   const targets = ownedTargets(elements, 'data-v8-fade-target');
   if (!targets.length) {
     controller.finish(id, generation, 'missing-fade-targets');
@@ -38,7 +41,12 @@ function startMist({ id, generation, element, elements }, controller) {
   try {
     // Install a partly revealed mist in the same turn that clears arming.
     // The first painted frame already has content, even if GSAP's tick is late.
-    targets.forEach(target => masks.push(createNoiseMask(target, 'mist', 0, 0, MIST_FIRST_PROGRESS)));
+    const reference = ownedTargets([elements[0]], 'data-v8-fade-target');
+    const staged = owners.flatMap(owner => ownedTargets([owner], 'data-v8-fade-target').map((target, index) => {
+      const mask = createNoiseMask(target, 'mist', 0, 0, MIST_FIRST_PROGRESS, reference[index] ?? target);
+      masks.push(mask);
+      return { owner, mask, index };
+    }));
     timeline = gsap.timeline({
       paused: true,
       onComplete: () => {
@@ -46,12 +54,13 @@ function startMist({ id, generation, element, elements }, controller) {
         controller.finish(id, generation, 'fade-complete');
       },
     });
-    masks.forEach((mask, index) => {
+    staged.forEach(({ owner, mask, index }) => {
       timeline.to(mask.state, {
         progress: 1,
         duration: MIST_DURATION,
         ease: 'power2.out',
-        onUpdate: mask.render,
+        // Off-rail copies keep their progress but skip the filter write until they are shown.
+        onUpdate: () => { if (!owner.hidden) mask.render(); },
       }, index * 0.1);
     });
     const duration = timeline.totalDuration();

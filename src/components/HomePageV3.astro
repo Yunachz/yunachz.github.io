@@ -222,7 +222,7 @@ const navItems = [
             url: sitePath(`/projects/${data.slug}/`),
           });
           return (
-            <article class="project-slide" data-project-slide data-v8-motion="fade" data-v8-entry={`project:${data.slug}`} data-project-id={data.slug} data-project-payload={payload} data-categories={data.categoryIds.join(' ')} data-position={index}>
+            <article class="project-slide" data-project-slide data-v8-motion="fade" data-v8-initial data-v8-entry={`project:${data.slug}`} data-project-id={data.slug} data-project-payload={payload} data-categories={data.categoryIds.join(' ')} data-position={index}>
               <div class="project-slide__visual" data-v8-fade-target>
               <a class="project-card" href={sitePath(`/projects/${data.slug}/`)} data-project-open {...ariaAttrs(id('projects.openDetail', { title: data.title }), en('projects.openDetail', { title: data.title }))} aria-label={id('projects.openDetail', { title: data.title })}>
                 <div class="project-card__entry" data-v8-animated-target><div class="v8-entry__mist">
@@ -276,15 +276,16 @@ const navItems = [
     </div></div></div>
     <div class="skills-panel" id="skills-panel" role="tabpanel" aria-labelledby="skills-tab" data-skill-panel="skills">
       <div class="skills-strip" data-skills-strip data-skill-group-count={skillGroups.length} data-canonical-skill-count={skills.length}>
-        {skillGroups.map((group) => {
+        {skillGroups.map((group, groupIndex) => {
+          const isDefaultOpen = groupIndex === 0;
           const representativeSkill = skills.find(({ id: skillId }) => group.data.skillIds.includes(skillId));
           const groupMedia = group.data.media ?? representativeSkill?.data.media;
           const ariaId = id('skills.expand', { title: group.data.copy.id.title });
           const ariaEn = en('skills.expand', { title: group.data.copy.en.title });
           return (
-            <article class="skill-card" data-skill-card data-v8-motion="fade" data-v8-entry={`skill:${group.id}`} data-skill-id={group.id} data-skill-ids={group.data.skillIds.join(' ')} data-chip-count={group.data.chips.length} data-active="false" style={groupMedia ? `--skill-art: url('${sitePath(groupMedia.src)}')` : undefined}><div class="v8-entry__animated v8-entry__skill" data-v8-fade-target data-v8-animated-target><div class="v8-entry__mist">
+            <article class="skill-card" data-skill-card data-v8-motion="fade" data-v8-entry={`skill:${group.id}`} data-skill-id={group.id} data-skill-ids={group.data.skillIds.join(' ')} data-chip-count={group.data.chips.length} data-active={String(isDefaultOpen)} style={groupMedia ? `--skill-art: url('${sitePath(groupMedia.src)}')` : undefined}><div class="v8-entry__animated v8-entry__skill" data-v8-fade-target data-v8-animated-target><div class="v8-entry__mist">
               {groupMedia?.alt && <span class="visually-hidden" role="img" aria-label={groupMedia.alt.id} {...ariaAttrs(groupMedia.alt.id, groupMedia.alt.en)}></span>}
-              <button class="skill-card__button" type="button" data-skill-activate disabled aria-expanded="false" aria-controls={`skill-copy-${group.id}`} aria-label={ariaId} data-aria-id={ariaId} data-aria-en={ariaEn}>
+              <button class="skill-card__button" type="button" data-skill-activate disabled aria-expanded={isDefaultOpen ? 'true' : 'false'} aria-controls={`skill-copy-${group.id}`} aria-label={ariaId} data-aria-id={ariaId} data-aria-en={ariaEn}>
                 <span class="skill-card__label" data-copy-id={group.data.copy.id.shortLabel} data-copy-en={group.data.copy.en.shortLabel}>{group.data.copy.id.shortLabel}</span>
                 <span class="skill-card__detail" id={`skill-copy-${group.id}`}>
                   <span data-v8-skill-detail><span class="v8-entry__animated" data-v8-animated-target><span class="v8-entry__mist"><span class="skill-card__detail-inner">

@@ -7,20 +7,21 @@ categoryIds:
 copy:
   id:
     summary: >-
-      Simulasi satu elevator tiga lantai dengan logika LAD pada Siemens S7-1200,
-      S7-PLCSIM, dan Factory I/O.
+      Simulasi satu lift yang melayani tiga lantai, dengan logika LAD untuk
+      Siemens S7-1200 di S7-PLCSIM dan model lift di Factory I/O.
     paragraphs:
       - >-
-        Program LAD di TIA Portal V21 mengendalikan satu elevator yang melayani
-        tiga lantai. CPU Siemens S7-1200 diemulasikan melalui S7-PLCSIM; tombol,
-        sensor posisi, penggerak, dan aktuator pintu dimodelkan dalam Factory
-        I/O.
+        Program LAD di TIA Portal V21 mengendalikan satu lift yang melayani
+        tiga lantai. CPU Siemens S7-1200 diemulasikan di S7-PLCSIM, sedangkan
+        tombol, sensor posisi, penggerak, dan aktuator pintu dimodelkan di
+        Factory I/O.
       - >-
         Logika mencakup enable START/STOP, penyimpanan permintaan lantai,
-        pemeriksaan arah berlawanan, dan jeda aktuasi pintu. Urutan layanan
-        untuk permintaan bersamaan masih memerlukan pengujian simulasi.
+        pemeriksaan arah berlawanan, dan jeda aktuasi pintu. Urutan pelayanan
+        untuk permintaan yang datang bersamaan masih perlu diuji lewat
+        simulasi.
     imageAlt: >-
-      Tangkapan layar Factory I/O yang menampilkan model simulasi satu elevator
+      Tangkapan layar Factory I/O yang menampilkan model simulasi satu lift
       dengan tiga lantai.
   en:
     summary: >-
