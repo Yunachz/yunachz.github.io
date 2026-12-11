@@ -1,35 +1,15 @@
-import { Component, useEffect, useMemo, useRef, useState } from 'react';
-import FadeContent from './react-bits/v8/FadeContent.jsx';
+import { useLayoutEffect } from 'react';
+import { gsap } from 'gsap';
+import { createNoiseMask } from './react-bits/v8/fade-noise.mjs';
 import { finishV6HeadingTyping, startV6HeadingTyping } from '../scripts/v6-entrance';
 import { createV8EntryController } from '../scripts/v8-entry';
 
-const FADE_SETTINGS = Object.freeze({
-  effect: 'mist',
-  duration: 1.8,
-  ease: 'power2.out',
-  stagger: 0.1,
-  threshold: 0.1,
-});
+const MIST_DURATION = 1.8;
+const MIST_FIRST_PROGRESS = 0.28;
 
 function trace(element, id, generation, type, detail = {}) {
   const eventDetail = { id, generation, type, at: performance.now(), ...detail };
   element.dispatchEvent(new CustomEvent('portfolio:v8-entry-trace', { bubbles: true, detail: eventDetail }));
-}
-
-class EntryErrorBoundary extends Component {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch(error) {
-    this.props.onError(error);
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
 }
 
 function ownedTargets(owners, attribute) {
@@ -38,91 +18,81 @@ function ownedTargets(owners, attribute) {
     : Array.from(owner.querySelectorAll(selector)).filter(target => target.closest('[data-v8-entry]') === owner));
 }
 
-function FadeEntryRunner({ change, controller }) {
-  const { id, generation, element } = change;
-  const targets = useMemo(() => ownedTargets(change.elements?.length ? change.elements : [element], 'data-v8-fade-target'), [element, generation]);
-  const fadeRef = useRef(null);
-  // A coherent card can own its heading's typing clock and one whole-card
-  // mist effect. The nested heading must not acquire another entry or mask.
-  const headings = useMemo(() => element.matches('[data-v8-heading]') ? [element]
-    : Array.from(element.querySelectorAll('[data-v8-heading]')).filter(heading => heading.closest('[data-v8-entry]') === element), [element]);
-  const headingStarted = useRef(false);
+function startMist({ id, generation, element, elements }, controller) {
+  const targets = ownedTargets(elements, 'data-v8-fade-target');
+  if (!targets.length) {
+    controller.finish(id, generation, 'missing-fade-targets');
+    return;
+  }
+
+  // A coherent card owns its heading's typing clock and one whole-card mist.
+  const headings = ownedTargets([element], 'data-v8-heading');
+  const masks = [];
+  let timeline;
   const settle = () => {
-    fadeRef.current?.finish?.();
-    headings.forEach(heading => { heading.dataset.v8Phase = 'done'; finishV6HeadingTyping(heading); });
+    timeline?.kill();
+    masks.splice(0).forEach(mask => mask.remove());
   };
-  useEffect(() => {
-    if (!targets.length) controller.finish(id, generation, 'missing-fade-targets', false);
-  }, [targets, controller, id, generation]);
-  if (!targets.length || change.phase === 'done') return null;
-  return (
-    <EntryErrorBoundary onError={() => controller.finish(id, generation, 'component-error')}>
-      <FadeContent
-        {...FADE_SETTINGS}
-        trigger="mount"
-        once
-        externalTargets={targets}
-        controlRef={fadeRef}
-        onStart={() => {
-          if (!controller.bindControl(id, generation, { finish: settle })) return;
-          const duration = fadeRef.current?.timeline?.totalDuration?.() ?? FADE_SETTINGS.duration;
-          if (!controller.startFade(id, generation, duration)) return;
-          trace(element, id, generation, 'fade-start', { fadeDuration: duration, targetCount: targets.length, motion: 'fade' });
-          if (headings.length && !headingStarted.current) {
-            headingStarted.current = true;
-            const locale = document.documentElement.dataset.locale === 'en' ? 'en' : 'id';
-            headings.forEach(heading => {
-              heading.dataset.v8Motion = 'fade';
-              heading.dataset.v8Phase = 'fading';
-              startV6HeadingTyping(
-              heading, locale,
-              () => trace(element, id, generation, 'heading-typed'),
-              () => controller.finish(id, generation, 'heading-layout-change'),
-              );
-            });
-          }
-        }}
-        onComplete={() => {
-          trace(element, id, generation, 'fade-complete', { targetProgress: fadeRef.current?.getTargetProgress?.() ?? [], motion: 'fade' });
-          // Upstream settles its masks after this callback; dispose only after it
-          // returns, and reject callbacks from interrupted/replaced bindings.
-          queueMicrotask(() => {
-            const current = controller.state(id);
-            if (current?.generation === generation && current.phase === 'fading') controller.finish(id, generation, 'fade-complete', false);
-          });
-        }}
-      />
-    </EntryErrorBoundary>
-  );
+  if (!controller.bindControl(id, generation, { finish: settle })) return;
+
+  try {
+    // Install a partly revealed mist in the same turn that clears arming.
+    // The first painted frame already has content, even if GSAP's tick is late.
+    targets.forEach(target => masks.push(createNoiseMask(target, 'mist', 0, 0, MIST_FIRST_PROGRESS)));
+    timeline = gsap.timeline({
+      paused: true,
+      onComplete: () => {
+        trace(element, id, generation, 'fade-complete', { targetProgress: masks.map(mask => mask.state.progress), motion: 'fade' });
+        controller.finish(id, generation, 'fade-complete');
+      },
+    });
+    masks.forEach((mask, index) => {
+      timeline.to(mask.state, {
+        progress: 1,
+        duration: MIST_DURATION,
+        ease: 'power2.out',
+        onUpdate: mask.render,
+      }, index * 0.1);
+    });
+    const duration = timeline.totalDuration();
+    if (!controller.startFade(id, generation, duration) || controller.state(id)?.phase !== 'fading') {
+      settle();
+      return;
+    }
+    trace(element, id, generation, 'fade-start', { fadeDuration: duration, targetCount: targets.length, motion: 'fade' });
+
+    const locale = document.documentElement.dataset.locale === 'en' ? 'en' : 'id';
+    headings.forEach(heading => {
+      heading.dataset.v8Motion = 'fade';
+      heading.dataset.v8Phase = 'fading';
+      startV6HeadingTyping(
+        heading, locale,
+        () => trace(element, id, generation, 'heading-typed'),
+        () => controller.finish(id, generation, 'heading-layout-change'),
+      );
+    });
+    timeline.play();
+  } catch {
+    controller.finish(id, generation, 'component-error');
+  }
 }
 
 export default function V8EntryEnhancement() {
-  const controllerRef = useRef(null);
-  const [activeEntries, setActiveEntries] = useState([]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     const controller = createV8EntryController({
       onChange(change) {
+        if (change.phase === 'preparing') startMist(change, controller);
         if (change.phase === 'done') {
-          const headings = change.element.matches('[data-v8-heading]') ? [change.element]
-            : change.element.querySelectorAll('[data-v8-heading]');
-          headings.forEach(heading => { heading.dataset.v8Phase = 'done'; finishV6HeadingTyping(heading); });
+          ownedTargets([change.element], 'data-v8-heading').forEach(heading => {
+            heading.dataset.v8Phase = 'done';
+            finishV6HeadingTyping(heading);
+          });
         }
-        setActiveEntries((current) => {
-          const remaining = current.filter((entry) => entry.id !== change.id);
-          return change.phase === 'done' ? remaining : [...remaining, change];
-        });
       },
     });
-    controllerRef.current = controller;
     controller.start();
-    return () => {
-      controller.dispose();
-      controllerRef.current = null;
-    };
+    return controller.dispose;
   }, []);
 
-  return activeEntries.map((change) => (
-    <FadeEntryRunner key={`${change.id}:${change.generation}`} change={change} controller={controllerRef.current} />
-  ));
+  return null;
 }

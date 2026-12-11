@@ -679,10 +679,24 @@ let filteredProjectSlides = [...projectSlides];
 let currentProjectIndex = 0;
 let currentFilter = 'all';
 // Motion and pause state share one owner so automatic and manual frames cannot race.
-const projectCopies: Array<{ element: HTMLElement; source: HTMLElement; repeat: number }> = [];
+type ProjectInstance = {
+  element: HTMLElement;
+  source: HTMLElement;
+  repeat: number;
+  visible: boolean;
+  x?: number;
+};
+const projectCopies: ProjectInstance[] = [];
 const projectCountElement = document.querySelector<HTMLElement>('[data-project-count]');
+let projectIndexBySlide = new Map(filteredProjectSlides.map((slide, index) => [slide, index]));
+let projectStageWidth = 0;
+let projectCardWidth = 380;
+let projectLayoutGap = 24;
 let projectStep = 404;
 let projectFrame: number | undefined;
+let projectHighlight: HTMLElement | undefined;
+let projectPointer: { x: number; y: number } | undefined;
+let projectPointerRect: DOMRect | undefined;
 
 function makeProjectCopy(source: HTMLElement, sourceIndex: number, repeat: number): HTMLElement {
   const copy = source.cloneNode(true) as HTMLElement;
@@ -723,12 +737,12 @@ projectSlides.forEach((source, sourceIndex) => {
   source.dataset.projectInstance = '';
   for (let repeat = -2; repeat <= 2; repeat += 1) {
     if (repeat === 0) {
-      projectCopies.push({ element: source, source, repeat });
+      projectCopies.push({ element: source, source, repeat, visible: false });
       continue;
     }
     const copy = makeProjectCopy(source, sourceIndex, repeat);
     projectStage?.append(copy);
-    projectCopies.push({ element: copy, source, repeat });
+    projectCopies.push({ element: copy, source, repeat, visible: false });
   }
 });
 
@@ -737,108 +751,89 @@ function projectGap(): number {
   return Number.isFinite(declared) && declared > 0 ? declared : 24;
 }
 
-function projectPitch(): number {
-  const visibleInstance = projectCopies.find(({ element, source }) => filteredProjectSlides.includes(source) && !element.hidden)?.element;
-  const sample = visibleInstance ?? filteredProjectSlides.find((slide) => !slide.hidden) ?? filteredProjectSlides[0] ?? projectSlides[0];
-  const physicalWidth = sample?.getBoundingClientRect().width ?? 0;
-  const cardWidth = physicalWidth > 0 ? physicalWidth : sample ? Number.parseFloat(window.getComputedStyle(sample).width) || sample.offsetWidth : 380;
-  return cardWidth + projectGap();
-}
-
-function renderProjectPositions(): void {
+function measureProjectLayout(): void {
   if (!projectStage) return;
   const count = filteredProjectSlides.length;
-  const stageWidth = projectStage.clientWidth;
-  if (count > 3) {
-    const measuredStep = projectPitch();
-    if (measuredStep > 0 && Math.abs(measuredStep - projectStep) > 0.5) {
-      scaleProjectMotion(projectMotion, measuredStep / projectStep);
-      projectStep = measuredStep;
-    }
-  }
-  const cardWidth = projectStep - projectGap();
-  const cycle = count * projectStep;
-  const center = stageWidth / 2 - cardWidth / 2;
-  const indexBySlide = new Map(filteredProjectSlides.map((slide, index) => [slide, index]));
-  const staticLayout = count > 0 && count <= 3;
-  projectStage.dataset.static = String(staticLayout);
+  projectStage.dataset.static = String(count > 0 && count <= 3);
   projectStage.dataset.count = String(count);
-  projectStage.dataset.cardWidth = String(cardWidth);
-  projectStage.dataset.pitch = String(projectStep);
-  currentProjectIndex = getProjectIndex(projectMotion.phase, projectStep, count);
-
-  projectCopies.forEach(({ element, source, repeat }) => {
-    const index = indexBySlide.get(source);
-    element.dataset.position = index === undefined ? '-1' : String(index - currentProjectIndex);
-    element.dataset.active = String(index !== undefined && index === currentProjectIndex);
-    if (index === undefined || staticLayout) {
-      element.hidden = element !== source || index === undefined;
-      element.setAttribute('aria-hidden', String(element !== source || index === undefined));
-      if (element === source) {
-        source.dataset.position = String(index ?? -1);
-        source.dataset.active = String(index === currentProjectIndex);
-        source.removeAttribute('style');
-        source.setAttribute('aria-hidden', String(index === undefined));
-        (source as HTMLElement & { inert: boolean }).inert = index === undefined;
-      }
-      return;
-    }
-    const base = positiveModulo(index * projectStep - projectMotion.phase, cycle);
-    const x = center + base + repeat * cycle;
-    const visible = x < stageWidth && x + cardWidth > 0;
-    const inOverscan = x > -cardWidth - projectStep && x < stageWidth + projectStep;
-    element.hidden = element === source ? !visible : !inOverscan;
-    element.style.setProperty('--slide-x', `${x}px`);
-    element.setAttribute('aria-hidden', String(element !== source || !visible));
-    if (element === source) {
-      (source as HTMLElement & { inert: boolean }).inert = !visible;
-    }
-  });
-  if (staticLayout) {
-    const physicalWidth = filteredProjectSlides[0]?.getBoundingClientRect().width ?? 0;
-    if (physicalWidth > 0) {
-      projectStage.dataset.cardWidth = String(physicalWidth);
-      projectStage.dataset.pitch = String(physicalWidth + projectGap());
-    }
-  } else if (count === 0) {
-    projectStage.dataset.cardWidth = '0';
-    projectStage.dataset.pitch = '0';
-  }
-  updateProjectHighlight();
-  scheduleV6EntranceScan();
+  const sample = projectCopies.find(({ element, source }) => projectIndexBySlide.has(source) && !element.hidden)?.element
+    ?? filteredProjectSlides[0];
+  if (sample?.hidden) sample.hidden = false;
+  projectStageWidth = projectStage.clientWidth;
+  projectLayoutGap = projectGap();
+  projectCardWidth = sample?.getBoundingClientRect().width || 380;
+  projectStep = projectCardWidth + projectLayoutGap;
+  if (projectPointer) projectPointerRect = projectStage.getBoundingClientRect();
 }
 
-let projectPointer: { x: number; y: number } | undefined;
+function setProjectHighlight(element: HTMLElement | undefined): void {
+  if (element === projectHighlight) return;
+  projectHighlight?.removeAttribute('data-highlighted');
+  element?.setAttribute('data-highlighted', 'true');
+  projectHighlight = element;
+}
 
-function updateProjectHighlight(): void {
-  const stageRect = projectStage?.getBoundingClientRect();
-  const hit = projectPointer && stageRect
-    && projectPointer.x >= stageRect.left && projectPointer.x <= stageRect.right
-    && projectPointer.y >= stageRect.top && projectPointer.y <= stageRect.bottom
-    ? document.elementFromPoint(projectPointer.x, projectPointer.y)?.closest<HTMLElement>('[data-project-instance]')
-    : null;
-  const hovered = hit && projectStage?.contains(hit) && !hit.hidden && stageRect
-    && hit.getBoundingClientRect().right > stageRect.left
-    && hit.getBoundingClientRect().left < stageRect.right
-    && hit.getBoundingClientRect().bottom > stageRect.top
-    && hit.getBoundingClientRect().top < stageRect.bottom
-    ? hit
-    : null;
-  const activeSource = filteredProjectSlides[currentProjectIndex];
-  const centerX = stageRect ? stageRect.left + stageRect.width / 2 : 0;
-  const automatic = projectCopies
-    .filter(({ element, source }) => {
-      if (source !== activeSource || element.hidden || !stageRect) return false;
-      const rect = element.getBoundingClientRect();
-      return rect.right > stageRect.left && rect.left < stageRect.right && rect.bottom > stageRect.top && rect.top < stageRect.bottom;
-    })
-    .sort((a, b) => {
-      const aRect = a.element.getBoundingClientRect();
-      const bRect = b.element.getBoundingClientRect();
-      return Math.abs(aRect.left + aRect.width / 2 - centerX) - Math.abs(bRect.left + bRect.width / 2 - centerX);
-    })[0]?.element;
-  const highlighted = hovered ?? automatic;
-  projectCopies.forEach(({ element }) => { element.dataset.highlighted = String(element === highlighted); });
+function renderProjectPositions(filterChanged = false): void {
+  if (!projectStage) return;
+  const count = filteredProjectSlides.length;
+  const cycle = count * projectStep;
+  const center = (projectStageWidth - projectCardWidth) / 2;
+  const staticLayout = count > 0 && count <= 3;
+  currentProjectIndex = getProjectIndex(projectMotion.phase, projectStep, count);
+
+  const pointerX = projectPointer && projectPointerRect
+    && projectPointer.y >= projectPointerRect.top && projectPointer.y < projectPointerRect.bottom
+    && projectPointer.x >= projectPointerRect.left && projectPointer.x < projectPointerRect.right
+    ? projectPointer.x - projectPointerRect.left : undefined;
+  let hovered: HTMLElement | undefined;
+  let automatic: HTMLElement | undefined;
+  let automaticDistance = Infinity;
+  let visibilityChanged = filterChanged;
+
+  // Motion frames use the measured pitch and projected x coordinates. Reading
+  // layout after each transform used to force style and layout every frame.
+  projectCopies.forEach(copy => {
+    const { element, source, repeat } = copy;
+    const index = projectIndexBySlide.get(source);
+    const active = index !== undefined && index === currentProjectIndex;
+    const moving = index !== undefined && !staticLayout;
+    const x = moving ? center + positiveModulo(index * projectStep - projectMotion.phase, cycle) + repeat * cycle : 0;
+    const visible = moving ? x < projectStageWidth && x + projectCardWidth > 0 : index !== undefined && element === source;
+    const shown = moving && element !== source
+      ? x > -projectCardWidth - projectStep && x < projectStageWidth + projectStep
+      : visible;
+    const position = String(index === undefined ? -1 : staticLayout && element === source ? index : index - currentProjectIndex);
+    if (element.dataset.position !== position) element.dataset.position = position;
+    if (element.dataset.active !== String(active)) element.dataset.active = String(active);
+    if (element.hidden === shown) element.hidden = !shown;
+    if (copy.visible !== visible) {
+      copy.visible = visible;
+      visibilityChanged = true;
+    }
+    if (moving && shown && copy.x !== x) {
+      element.style.transform = `translate3d(${x}px, 0, 0)`;
+      copy.x = x;
+    } else if (!moving && copy.x !== undefined) {
+      element.style.removeProperty('transform');
+      delete copy.x;
+    }
+    if (element === source) {
+      if (element.getAttribute('aria-hidden') !== String(!visible)) element.setAttribute('aria-hidden', String(!visible));
+      if (element.inert === visible) element.inert = !visible;
+    }
+    if (!visible) return;
+    if (moving && pointerX !== undefined && pointerX >= x && pointerX < x + projectCardWidth) hovered = element;
+    if (active && Math.abs(x - center) < automaticDistance) {
+      automaticDistance = Math.abs(x - center);
+      automatic = element;
+    }
+  });
+  if (staticLayout && projectPointer) {
+    const hit = document.elementFromPoint(projectPointer.x, projectPointer.y)?.closest<HTMLElement>('[data-project-instance]');
+    if (hit && projectStage.contains(hit) && !hit.hidden) hovered = hit;
+  }
+  setProjectHighlight(hovered ?? automatic);
+  if (visibilityChanged) scheduleV6EntranceScan();
 }
 
 function projectMotionAllowed(): boolean {
@@ -872,19 +867,19 @@ function renderProjectAnnouncement(): void {
 }
 
 updateProjectState = (announce: boolean, mode: 'filter' | 'resize' | 'render' = 'filter'): void => {
-  if (mode === 'filter' && announce) consumeV8Entries(document.querySelector<HTMLElement>('.project-section'));
+  const filterChanged = mode === 'filter' && announce;
+  if (filterChanged) consumeV8Entries(document.querySelector<HTMLElement>('.project-section'));
   if (mode !== 'render') {
     const previousId = filteredProjectSlides[currentProjectIndex]?.dataset.projectId;
-    const previousStep = projectStep || 404;
+    const previousStep = projectStep;
     const previousPosition = projectMotion.phase / previousStep;
     const centeredIndex = Math.round(previousPosition);
     const fractionalOffset = previousPosition - centeredIndex;
-    filteredProjectSlides = projectSlides.filter((slide) => currentFilter === 'all' || (slide.dataset.categories ?? '').split(' ').includes(currentFilter));
-    if (projectStage) projectStage.dataset.static = 'false';
-    const measureSlide = filteredProjectSlides[0];
-    if (measureSlide) measureSlide.hidden = false;
-    projectStep = projectPitch();
-    if (projectStep <= 0) projectStep = 404;
+    if (mode === 'filter') {
+      filteredProjectSlides = projectSlides.filter((slide) => currentFilter === 'all' || (slide.dataset.categories ?? '').split(' ').includes(currentFilter));
+      projectIndexBySlide = new Map(filteredProjectSlides.map((slide, index) => [slide, index]));
+    }
+    measureProjectLayout();
     if (mode === 'resize') {
       const ratio = projectStep / previousStep;
       scaleProjectMotion(projectMotion, ratio);
@@ -895,21 +890,27 @@ updateProjectState = (announce: boolean, mode: 'filter' | 'resize' | 'render' = 
     }
     if (filteredProjectSlides.length > 0) projectMotion.phase = positiveModulo(projectMotion.phase, filteredProjectSlides.length * projectStep);
   }
-  renderProjectPositions();
+  renderProjectPositions(filterChanged);
+  if (mode !== 'render' && projectStage) {
+    const count = filteredProjectSlides.length;
+    const cardWidth = count > 3 ? projectCardWidth : filteredProjectSlides[0]?.getBoundingClientRect().width ?? 0;
+    projectStage.dataset.cardWidth = String(cardWidth);
+    projectStage.dataset.pitch = String(cardWidth > 0 ? cardWidth + projectLayoutGap : 0);
+  }
   const empty = filteredProjectSlides.length === 0;
   if (projectEmpty) projectEmpty.hidden = !empty;
   if (projectControls) projectControls.hidden = empty || filteredProjectSlides.length <= 3;
   if (projectToggle) {
     if (projectCarousel) projectCarousel.dataset.userPaused = String(projectMotion.userPaused);
     projectToggle.disabled = reduceMotion.matches || filteredProjectSlides.length <= 3;
-      projectToggle.setAttribute('aria-pressed', String(projectMotion.userPaused));
-      const key: MessageKey = reduceMotion.matches ? 'projects.motionUnavailable' : projectMotion.userPaused ? 'projects.play' : 'projects.pause';
+    projectToggle.setAttribute('aria-pressed', String(projectMotion.userPaused));
+    const key: MessageKey = reduceMotion.matches ? 'projects.motionUnavailable' : projectMotion.userPaused ? 'projects.play' : 'projects.pause';
     projectToggle.setAttribute('aria-label', messages[locale][key]);
     projectToggle.title = messages[locale][key];
     projectToggle.dataset.ariaId = messages.id[key];
     projectToggle.dataset.ariaEn = messages.en[key];
-      if (projectPauseIcon) projectPauseIcon.style.display = !reduceMotion.matches && !projectMotion.userPaused ? 'block' : 'none';
-      if (projectPlayIcon) projectPlayIcon.style.display = !reduceMotion.matches && projectMotion.userPaused ? 'block' : 'none';
+    if (projectPauseIcon) projectPauseIcon.style.display = !reduceMotion.matches && !projectMotion.userPaused ? 'block' : 'none';
+    if (projectPlayIcon) projectPlayIcon.style.display = !reduceMotion.matches && projectMotion.userPaused ? 'block' : 'none';
   }
   if (projectPrevious) projectPrevious.disabled = filteredProjectSlides.length <= 3;
   if (projectNext) projectNext.disabled = filteredProjectSlides.length <= 3;
@@ -944,14 +945,15 @@ projectToggle?.addEventListener('click', () => {
   updateProjectState(false, 'render');
 });
 filterButtons.forEach((button) => button.addEventListener('click', () => {
-  currentFilter = button.dataset.projectFilter ?? 'all';
+  const nextFilter = button.dataset.projectFilter ?? 'all';
+  if (currentFilter === nextFilter) return;
+  currentFilter = nextFilter;
   filterButtons.forEach((filter) => {
     const active = filter === button;
     filter.classList.toggle('is-active', active);
     filter.setAttribute('aria-pressed', String(active));
   });
   updateProjectState(true, 'filter');
-  scheduleV6EntranceScan();
 }));
 projectCarousel?.addEventListener('pointerdown', () => addProjectPauseReason('keyboard-card', false));
 projectCarousel?.addEventListener('focusin', (event) => {
@@ -989,13 +991,19 @@ if (projectCarousel && 'IntersectionObserver' in window) {
 }
 projectStage?.addEventListener('pointermove', (event) => {
   if (event.pointerType === 'touch') return;
+  if (!projectPointer) projectPointerRect = projectStage.getBoundingClientRect();
   projectPointer = { x: event.clientX, y: event.clientY };
-  updateProjectHighlight();
+  if (projectFrame === undefined) renderProjectPositions();
 });
 projectStage?.addEventListener('pointerleave', () => {
   projectPointer = undefined;
-  updateProjectHighlight();
+  if (projectFrame === undefined) renderProjectPositions();
 });
+window.addEventListener('scroll', () => {
+  if (!projectPointer || !projectStage) return;
+  projectPointerRect = projectStage.getBoundingClientRect();
+  if (projectFrame === undefined) renderProjectPositions();
+}, { passive: true });
 
 document.addEventListener('click', (event) => {
   const target = event.target instanceof HTMLElement ? event.target : null;
@@ -1412,13 +1420,12 @@ updateProjectState(false);
 window.addEventListener('resize', () => {
   updateProjectState(false, 'resize');
 });
-if ('ResizeObserver' in window && projectSlides.length > 3) {
+if ('ResizeObserver' in window && projectStage) {
   const projectGeometryObserver = new ResizeObserver(() => {
-    if (filteredProjectSlides.length <= 3) return;
-    const measuredStep = projectPitch();
-    if (measuredStep > 0 && Math.abs(measuredStep - projectStep) > 0.5) updateProjectState(false, 'resize');
+    if (projectStage.clientWidth !== projectStageWidth) updateProjectState(false, 'resize');
+    else if (projectPointer) projectPointerRect = projectStage.getBoundingClientRect();
   });
-  projectCopies.forEach(({ element }) => projectGeometryObserver.observe(element));
+  projectGeometryObserver.observe(projectStage);
 }
 root.classList.add('js');
 // Phone CSS reserves the hydrated Experience layout while JS is on. If the island never hydrates, restore every no-JS record.

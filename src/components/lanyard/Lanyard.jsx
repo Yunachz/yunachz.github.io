@@ -13,6 +13,7 @@ const CARD_SIZES = {
 const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };
 const THICKNESS = 0.018;
 const BEVEL = 0.007;
+const CARD_FACE_Z = THICKNESS / 2 + BEVEL;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
 const MAX_STEP = 1 / 960;
@@ -253,6 +254,10 @@ const buildCardGeometry = layout => {
     curveSegments: 24
   });
   body.translate(0, 0, -THICKNESS / 2);
+  // ExtrudeGeometry puts the bevel and walls in material group 1.
+  // The textured faces close the shell without overlapping extrusion caps.
+  const sides = body.groups.find(group => group.materialIndex === 1);
+  body.setDrawRange(sides.start, sides.count);
   const face = new THREE.ShapeGeometry(outline, 24);
   const position = face.getAttribute('position');
   const uv = face.getAttribute('uv');
@@ -989,9 +994,9 @@ const Lanyard = ({
         bodyMesh.geometry = geometry.body;
         frontMesh.geometry = geometry.face;
         backMesh.geometry = geometry.face.clone();
-        frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0006;
+        frontMesh.position.z = CARD_FACE_Z;
         backMesh.rotation.y = Math.PI;
-        backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
+        backMesh.position.z = -CARD_FACE_Z;
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }

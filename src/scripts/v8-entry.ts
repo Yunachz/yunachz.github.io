@@ -44,61 +44,76 @@ function visibleTop(): number {
   return rect.top <= 1 && rect.bottom > 0 ? Math.min(window.innerHeight, rect.bottom) : 0;
 }
 
-function measurable(entry: HTMLElement): boolean {
-  if (entry.closest('dialog, [role="dialog"], [popover], .site-header')) return false;
-  if (!entry.isConnected || entry.closest('[hidden], [inert]')) return false;
-  if (entry.hasAttribute('data-v8-portrait-live') && entry.dataset.lanyardState !== 'ready') return false;
-  // Rail copies are decorative accessible-tree aliases, but can be the visible physical card.
-  const hiddenAncestor = entry.closest('[aria-hidden="true"]');
-  if (hiddenAncestor && !((entry.hasAttribute('data-v8-alias') || entry.hasAttribute('data-v8-decoration')) && hiddenAncestor === entry)) return false;
-  const details = entry.closest('details:not([open])');
-  if (details && !entry.closest('summary')) return false;
-  const skill = entry.closest<HTMLElement>('[data-skill-card]');
-  if (entry.hasAttribute('data-v8-skill-detail') && skill?.dataset.active !== 'true') return false;
-  const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
-  if (dialog && !dialog.contains(entry)) return false;
-  const box = entry.getBoundingClientRect();
-  if (box.width <= 0 || box.height <= 0 || entry.getClientRects().length === 0) return false;
+function createExposureCheck(root: Document) {
+  const viewportRight = root.documentElement.clientWidth;
+  const viewportTop = visibleTop();
+  const viewportBottom = window.innerHeight;
+  const modalOpen = root.querySelector('dialog[open]') !== null;
+  const styles = new Map<HTMLElement, CSSStyleDeclaration>();
+  const boxes = new Map<HTMLElement, DOMRect>();
+  const boxFor = (node: HTMLElement) => {
+    let box = boxes.get(node);
+    if (!box) boxes.set(node, box = node.getBoundingClientRect());
+    return box;
+  };
 
-  let left = Math.max(0, box.left);
-  let right = Math.min(document.documentElement.clientWidth, box.right);
-  let top = Math.max(entry.closest('.site-header') ? 0 : visibleTop(), box.top);
-  let bottom = Math.min(window.innerHeight, box.bottom);
-  for (let node: HTMLElement | null = entry; node; node = node.parentElement) {
-    const style = getComputedStyle(node);
-    // Whole-card Fade owns its temporary concealment. Eligibility continues to
-    // use this stable, untransformed box and the real native ancestor clipping;
-    // the effect's own hidden first frame must not cancel itself as left-view.
-    const ownFadeConcealment = node === entry && entry.dataset.v8Motion === 'fade'
-      && entry.hasAttribute('data-v8-fade-target')
-      && (entry.hasAttribute('data-v8-armed') || ['preparing', 'fading'].includes(entry.dataset.v8Phase ?? ''));
-    if (style.display === 'none' || (!ownFadeConcealment
-      && (style.visibility === 'hidden' || style.visibility === 'collapse' || Number.parseFloat(style.opacity) <= 0.001))) return false;
-    if (node === entry) continue;
-    if (!clips(style.overflowX) && !clips(style.overflowY)) continue;
-    const rect = node.getBoundingClientRect();
-    const clipLeft = rect.left + node.clientLeft;
-    const clipTop = rect.top + node.clientTop;
-    if (clips(style.overflowX)) {
-      left = Math.max(left, clipLeft);
-      right = Math.min(right, clipLeft + node.clientWidth);
+  return (entry: HTMLElement): boolean => {
+    if (modalOpen || !entry.isConnected) return false;
+    const box = boxFor(entry);
+    let left = Math.max(0, box.left);
+    let right = Math.min(viewportRight, box.right);
+    let top = Math.max(viewportTop, box.top);
+    let bottom = Math.min(viewportBottom, box.bottom);
+    if (right <= left || bottom <= top) return false;
+
+    if (entry.closest('dialog, [role="dialog"], [popover], .site-header')) return false;
+    if (entry.closest('[hidden], [inert]')) return false;
+    if (entry.hasAttribute('data-v8-portrait-live') && entry.dataset.lanyardState !== 'ready') return false;
+    // Rail copies are decorative accessible-tree aliases, but can be the visible physical card.
+    const hiddenAncestor = entry.closest('[aria-hidden="true"]');
+    if (hiddenAncestor && !((entry.hasAttribute('data-v8-alias') || entry.hasAttribute('data-v8-decoration')) && hiddenAncestor === entry)) return false;
+    const details = entry.closest('details:not([open])');
+    if (details && !entry.closest('summary')) return false;
+    const skill = entry.closest<HTMLElement>('[data-skill-card]');
+    if (entry.hasAttribute('data-v8-skill-detail') && skill?.dataset.active !== 'true') return false;
+    for (let node: HTMLElement | null = entry; node; node = node.parentElement) {
+      let style = styles.get(node);
+      if (!style) styles.set(node, style = getComputedStyle(node));
+      // Whole-card Fade owns its temporary concealment. Eligibility continues to
+      // use this stable, untransformed box and the real native ancestor clipping;
+      // the effect's own hidden first frame must not cancel itself as left-view.
+      const ownFadeConcealment = node === entry && entry.dataset.v8Motion === 'fade' && (
+        (entry.hasAttribute('data-v8-initial') && root.documentElement.dataset.v8Prepaint === 'true')
+        || (entry.hasAttribute('data-v8-fade-target') && (
+          entry.hasAttribute('data-v8-armed') || ['preparing', 'fading'].includes(entry.dataset.v8Phase ?? '')
+        ))
+      );
+      if (style.display === 'none' || (!ownFadeConcealment
+        && (style.visibility === 'hidden' || style.visibility === 'collapse' || Number.parseFloat(style.opacity) <= 0.001))) return false;
+      if (node === entry) continue;
+      if (!clips(style.overflowX) && !clips(style.overflowY)) continue;
+      const rect = boxFor(node);
+      const clipLeft = rect.left + node.clientLeft;
+      const clipTop = rect.top + node.clientTop;
+      if (clips(style.overflowX)) {
+        left = Math.max(left, clipLeft);
+        right = Math.min(right, clipLeft + node.clientWidth);
+      }
+      if (clips(style.overflowY)) {
+        top = Math.max(top, clipTop);
+        bottom = Math.min(bottom, clipTop + node.clientHeight);
+      }
     }
-    if (clips(style.overflowY)) {
-      top = Math.max(top, clipTop);
-      bottom = Math.min(bottom, clipTop + node.clientHeight);
-    }
-  }
-  const width = right - left;
-  const height = bottom - top;
-  // Eligibility is first positive clipped exposure. Waiting for an area or a
-  // 90%-viewport line lets already-readable SSR content get hidden on scroll.
-  return width > 0 && height > 0;
+    // Eligibility is first positive clipped exposure.
+    return right > left && bottom > top;
+  };
 }
 
 export function createV8EntryController({ root = document, onChange = () => {} }: ControllerOptions = {}) {
   const ledger = createV8EntryLedger();
   const entries = new Map<string, HTMLElement>();
   const aliases = new Map<string, HTMLElement[]>();
+  const pending = new Set<string>();
   const modes = new Map<string, Motion>();
   const controls = new Map<string, { generation: number; control: EntryControl }>();
   const timers = new Map<string, number>();
@@ -109,7 +124,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
   let disposed = false;
   let started = false;
 
-  const notify = (id: string, detail: Record<string, unknown> = {}) => {
+  const notify = (id: string, detail: Record<string, unknown> = {}, exposed?: HTMLElement[]) => {
     const state = ledger.snapshot(id);
     const element = entries.get(id);
     if (!state || !element) return;
@@ -122,7 +137,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     const change: Change = {
       id,
       element,
-      elements: elements.filter(measurable),
+      elements: exposed ?? elements,
       phase: state.phase as Phase,
       generation: state.generation,
       motion: modes.get(id) ?? 'immediate',
@@ -141,45 +156,60 @@ export function createV8EntryController({ root = document, onChange = () => {} }
   };
 
   const refreshEntries = () => {
-    aliases.clear();
+    const discovered = new Map<string, HTMLElement[]>();
     root.querySelectorAll<HTMLElement>(ENTRY_SELECTOR).forEach((element) => {
       if (element.closest('dialog, [role="dialog"], [popover], .site-header')) return;
       const id = element.dataset.v8Entry?.trim();
       if (!id) return;
-      const group = aliases.get(id) ?? [];
+      const group = discovered.get(id) ?? [];
       group.push(element);
-      aliases.set(id, group);
-      const state = ledger.register(id)!;
-      if (state.phase === 'unseen' && element.hasAttribute('data-v8-initial') && document.documentElement.dataset.v8Prepaint === 'true') element.dataset.v8Armed = '';
-      element.dataset.v8Phase = state.phase;
-      element.dataset.v8Generation = String(state.generation);
+      discovered.set(id, group);
     });
-    aliases.forEach((group, id) => {
+
+    const exposed = createExposureCheck(root);
+    const updates = [...discovered].flatMap(([id, group]) => {
+      const previous = aliases.get(id);
+      if (previous?.length === group.length && group.every((node, index) => node === previous[index])) return [];
+      const initial = root.documentElement.dataset.v8Prepaint === 'true' && group.some(node => node.hasAttribute('data-v8-initial'));
+      const armed = initial || group.some(node => node.hasAttribute('data-v8-armed'));
+      return [{ id, group, initial, alreadyExposed: !armed && group.some(exposed) }];
+    });
+
+    updates.forEach(({ id, group, alreadyExposed, initial }) => {
       const old = entries.get(id);
-      // Finish the old binding before attaching a replacement dialog node.
-      const phase = ledger.state(id);
-      if (old && !old.isConnected && phase !== 'unseen' && phase !== 'done') finish(id, undefined, 'node-replaced');
-      entries.set(id, group.find(measurable) ?? group[0]!);
+      const state = ledger.register(id)!;
+      if (old && !group.includes(old) && state.phase !== 'unseen' && state.phase !== 'done') finish(id, undefined, 'node-replaced');
+      aliases.set(id, group);
+      if (!old || !group.includes(old)) entries.set(id, group[0]!);
       const mode = resolveV8Motion(group[0]?.dataset.v8Motion) as Motion;
       // A physical alias may never introduce a second policy for one key.
       modes.set(id, group.every(alias => resolveV8Motion(alias.dataset.v8Motion) === mode) ? mode : 'immediate');
+      const current = ledger.snapshot(id)!;
+      group.forEach(node => {
+        node.dataset.v8Phase = current.phase;
+        node.dataset.v8Generation = String(current.generation);
+        if (current.phase === 'done') delete node.dataset.v8Armed;
+      });
       if (modes.get(id) === 'immediate') finish(id, undefined, 'policy-immediate');
       else if (group.some(alias => alias.dataset.v8Consumed === 'true')) finish(id, undefined, 'interaction-content');
-      else if (ledger.state(id) === 'unseen') {
-        const exposed = group.some(measurable);
-        // New/readable SSR units are ingested. Only genuinely unexposed units
-        // get armed; a later React commit must never hide something already read.
-        if (exposed && !group.some(alias => alias.hasAttribute('data-v8-armed'))) {
-          finish(id, undefined, 'already-exposed', false);
-        } else if (!motion?.matches) group.forEach(alias => { alias.dataset.v8Armed = ''; });
+      else if (motion?.matches) finish(id, undefined, 'reduced-motion');
+      else if (current.phase === 'unseen') {
+        if (alreadyExposed && !initial) finish(id, undefined, 'already-exposed', false);
+        else {
+          pending.add(id);
+          group.forEach(node => { node.dataset.v8Armed = ''; });
+        }
       }
     });
-    entries.forEach((element, id) => {
-      if (!aliases.has(id) && !element.isConnected) {
-        const phase = ledger.state(id);
-        if (phase !== 'unseen' && phase !== 'done') finish(id, undefined, 'node-removed');
-        entries.delete(id);
-      }
+
+    entries.forEach((_, id) => {
+      if (discovered.has(id)) return;
+      const phase = ledger.state(id);
+      if (phase !== 'unseen' && phase !== 'done') finish(id, undefined, 'node-removed');
+      pending.delete(id);
+      entries.delete(id);
+      aliases.delete(id);
+      modes.delete(id);
     });
   };
 
@@ -196,11 +226,12 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     controls.delete(id);
     const result = ledger.finish(id, current.generation, reason);
     if (!result) return false;
+    pending.delete(id);
     notify(id, { reason });
     return true;
   };
 
-  const begin = (id: string) => {
+  const begin = (id: string, exposed: HTMLElement[]) => {
     const element = entries.get(id);
     if (!element) return;
     // An already exposed descendant belongs to its whole parent's entrance.
@@ -219,7 +250,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     if (!result) return;
     const generation = result.generation;
     timers.set(id, window.setTimeout(() => finish(id, generation, 'prepare-timeout'), element.hasAttribute('data-v8-initial') ? 500 : PREPARE_TIMEOUT_MS));
-    notify(id, { reason: 'visible' });
+    notify(id, { reason: 'visible' }, exposed);
   };
 
   const startFade = (id: string, generation: number, fadeDuration: number) => {
@@ -245,7 +276,7 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       document.fonts.ready.then(() => {
         waitingForFonts.delete(id);
         const element = entries.get(id);
-        if (performance.now() > PREPAINT_DEADLINE_MS && element && measurable(element)) {
+        if (performance.now() > PREPAINT_DEADLINE_MS && element && createExposureCheck(root)(element)) {
           finish(id, undefined, 'late-font-bootstrap', false);
         }
         schedule();
@@ -259,32 +290,36 @@ export function createV8EntryController({ root = document, onChange = () => {} }
 
   const scan = () => {
     scanFrame = undefined;
-    if (disposed) return;
-    refreshEntries();
-    if (document.hidden) return;
+    if (disposed || document.hidden) return;
 
     if (motion?.matches) {
-      entries.forEach((_, id) => {
-        const phase = ledger.state(id);
-        if (phase === 'preparing' || phase === 'fading') finish(id, undefined, 'reduced-motion');
-        else if (phase === 'unseen') finish(id, undefined, 'reduced-motion');
-      });
+      pending.forEach(id => finish(id, undefined, 'reduced-motion'));
       return;
     }
 
-    entries.forEach((element, id) => {
+    // Read geometry for pending entries before any fade mutates style. Done
+    // entries leave this set, and scroll never performs registry discovery.
+    const exposed = createExposureCheck(root);
+    const measurements = Array.from(pending, (id) => {
       const phase = ledger.state(id);
-      if ((phase === 'preparing' || phase === 'fading') && !measurable(element)) {
-        finish(id, undefined, 'left-view');
-      } else if (phase === 'unseen' && measurable(element)) {
-        if (modes.get(id) === 'fade' && element.matches('[data-v8-heading]') && waitForHeadingFonts(id)) return;
-        begin(id);
+      const group = aliases.get(id) ?? [];
+      const visible = phase === 'unseen' ? group.filter(exposed) : group.filter(element => element === entries.get(id) && exposed(element));
+      return { id, phase, visible };
+    });
+    measurements.forEach(({ id, phase, visible }) => {
+      if (phase === 'preparing' || phase === 'fading') {
+        if (!visible.length) finish(id, undefined, 'left-view');
+      } else if (phase === 'unseen' && ledger.state(id) === 'unseen' && visible[0]) {
+        const element = visible[0];
+        entries.set(id, element);
+        if (element.matches('[data-v8-heading]') && waitForHeadingFonts(id)) return;
+        begin(id, visible);
       }
     });
   };
 
   const schedule = () => {
-    if (disposed || document.hidden || scanFrame !== undefined) return;
+    if (disposed || document.hidden || !pending.size || scanFrame !== undefined) return;
     scanFrame = window.requestAnimationFrame(scan);
   };
 
@@ -337,14 +372,13 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       // Late hydration must not hide a heading that the visitor already read.
       if (performance.now() > PREPAINT_DEADLINE_MS) {
         entries.forEach((element, id) => {
-          if (element.matches('[data-v8-heading]') && measurable(element)) {
+          if (element.matches('[data-v8-heading]') && createExposureCheck(root)(element)) {
             finish(id, undefined, 'late-bootstrap', false);
           }
         });
       }
       schedule();
     }
-    window.addEventListener('scroll', schedule, { passive: true, signal: listeners.signal });
     document.addEventListener('scroll', schedule, { capture: true, passive: true, signal: listeners.signal });
     window.addEventListener('resize', schedule, { passive: true, signal: listeners.signal });
     window.addEventListener('hashchange', schedule, { signal: listeners.signal });
@@ -362,14 +396,8 @@ export function createV8EntryController({ root = document, onChange = () => {} }
     document.addEventListener('pointerdown', finishInteraction, { capture: true, signal: listeners.signal });
     document.addEventListener('focusin', finishInteraction, { capture: true, signal: listeners.signal });
     document.addEventListener('click', finishInteraction, { capture: true, signal: listeners.signal });
-    document.addEventListener('portfolio:v8-entry-scan', () => {
-      // Inserted native content publishes immediate readiness in this event turn;
-      // selected effects still wait for the bounded viewport scan.
-      refreshEntries();
-      schedule();
-    }, { signal: listeners.signal });
+    document.addEventListener('portfolio:v8-entry-scan', schedule, { signal: listeners.signal });
     document.addEventListener('portfolio:v8-entry-consume', (event) => {
-      refreshEntries();
       const nodes = (event as CustomEvent<{ nodes: HTMLElement[] }>).detail?.nodes ?? [];
       nodes.forEach(node => { if (node.dataset.v8Entry) finish(node.dataset.v8Entry, undefined, 'interaction-content'); });
     }, { signal: listeners.signal });
@@ -397,9 +425,20 @@ export function createV8EntryController({ root = document, onChange = () => {} }
       schedule();
     }, { signal: listeners.signal });
     if ('MutationObserver' in window) {
-      const observer = new MutationObserver(schedule);
+      const hasEntry = (node: Node) => node instanceof Element
+        && (node.matches(ENTRY_SELECTOR) || node.querySelector(ENTRY_SELECTOR));
+      const observer = new MutationObserver(records => {
+        if (records.some(record => record.type === 'childList'
+          && [...record.addedNodes, ...record.removedNodes].some(hasEntry))) refreshEntries();
+        schedule();
+      });
       observer.observe(root.body, { subtree: true, childList: true, attributes: true,
         attributeFilter: ['hidden', 'inert', 'open', 'aria-hidden', 'data-active', 'data-menu-open'] });
+      listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    }
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(schedule);
+      observer.observe(root.body);
       listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
     document.fonts?.ready.then(schedule).catch(() => {});
